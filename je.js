@@ -164,11 +164,12 @@ window.JE = (function () {
   }
   function reveals() {
     var els = $$(".reveal"); if (!els.length) return;
-    if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.className += " rv";
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach(function (e, i) { e.style.transitionDelay = (e.dataset.d || 0) + "ms"; io.observe(e); });
   }
-  function boot() { header(); footer(); reveals(); }
+  function boot() { try { header(); } catch (e) {} try { footer(); } catch (e) {} try { reveals(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
   return { sb: sb, ready: ready, $: $, $$: $$, esc: esc, money: money, day: day, time: time, toast: toast, call: call, setAccent: setAccent, style: function () { return style; } };

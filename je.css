@@ -42,9 +42,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .rise{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.rv .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv .reveal{opacity:1;transform:none}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 24px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-weight:600;font-size:15px;cursor:pointer;transition:transform .2s,box-shadow .3s,background .2s,border-color .2s;white-space:nowrap}
@@ -72,7 +72,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
 @media (max-width:960px){
   .menu{display:none}.burger{display:grid}.nav .acts .hide-m{display:none}
-  .menu.open{display:flex;position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;padding:12px 5% 24px;background:rgba(7,8,12,.97);border-bottom:1px solid var(--line);font-size:18px}
+  .menu.open{display:flex;position:fixed;top:76px;left:0;right:0;flex-direction:column;gap:0;padding:12px 5% 24px;background:rgba(7,8,12,.97);border-bottom:1px solid var(--line);font-size:18px}
   .menu.open a{padding:14px 0;border-bottom:1px solid #141a30}
   .menu.open a[aria-current]:after{display:none}
 }
