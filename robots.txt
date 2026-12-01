@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /hq.html
+Disallow: /account.html
+Disallow: /quote.html
+Sitemap: https://je-design.co.uk/sitemap.xml

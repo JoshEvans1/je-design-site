@@ -1,0 +1,31 @@
+(function () {
+  var J = window.JE, box = J.$("#qBox"), t = new URLSearchParams(location.search).get("t") || "";
+  var paid = new URLSearchParams(location.search).get("paid");
+  async function load() {
+    if (!J.sb || !/^[0-9a-f-]{36}$/i.test(t)) { box.innerHTML = '<p class="mute">We couldn\'t find that quote. Check the link in your email.</p>'; return; }
+    var r = await J.sb.rpc("quote_by_token", { t: t }); var q = r.data;
+    if (!q) { box.innerHTML = '<p class="mute">We couldn\'t find that quote. Check the link in your email.</p>'; return; }
+    var dep = Math.round(q.total_pence * q.deposit_pct / 100);
+    var expired = q.valid_until && new Date(q.valid_until + "T23:59:59") < new Date() && q.status === "sent";
+    var st = { sent: '<span class="pill ac">Waiting for you</span>', accepted: '<span class="pill warn">Accepted · deposit due</span>', paid: '<span class="pill ok">Deposit paid</span>', declined: '<span class="pill">Declined</span>' }[q.status] || "";
+    box.innerHTML =
+      '<div class="row between"><a href="index.html" class="logo"><i>JE</i>' + J.esc(q.business || "JE Design") + "</a>" + st + "</div>" +
+      '<h1 class="h2" style="margin:30px 0 6px">' + J.esc(q.title) + "</h1>" +
+      '<p class="mute">For ' + J.esc(q.to_name || "you") + " · " + J.day(q.created_at) + (q.valid_until ? " · valid until " + J.day(q.valid_until) : "") + "</p>" +
+      (paid ? '<div class="banner info" style="margin-top:20px">Thanks, your payment went through. We\'ll be in touch to get started.</div>' : "") +
+      '<div class="scroll" style="margin-top:26px"><table class="tbl"><thead><tr><th>Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Total</th></tr></thead><tbody>' +
+      (q.items || []).map(function (i) { var qty = +i.qty || 1; return "<tr><td>" + J.esc(i.desc) + '</td><td style="text-align:right">' + qty + '</td><td style="text-align:right">' + J.money(i.pence, true) + '</td><td style="text-align:right">' + J.money(qty * i.pence, true) + "</td></tr>"; }).join("") +
+      '</tbody><tfoot><tr><td colspan="3" style="text-align:right;padding-top:16px"><b>Total</b></td><td style="text-align:right;padding-top:16px"><b style="font-family:var(--h);font-size:22px">' + J.money(q.total_pence, true) + "</b></td></tr>" +
+      (q.monthly_pence ? '<tr><td colspan="3" style="text-align:right">Then monthly</td><td style="text-align:right">' + J.money(q.monthly_pence, true) + "/month</td></tr>" : "") +
+      "</tfoot></table></div>" +
+      (q.notes ? '<div style="margin-top:22px;white-space:pre-wrap" class="mute">' + J.esc(q.notes) + "</div>" : "") +
+      (q.status === "sent" || q.status === "accepted" ? (expired ? '<p class="banner" style="margin-top:26px">This quote has expired. Get in touch and we\'ll update it.</p>' :
+        '<div class="row between" style="margin-top:30px;padding-top:24px;border-top:1px solid var(--line)"><div><b>' + (dep ? "Deposit to start: " + J.money(dep, true) + " (" + q.deposit_pct + "%)" : "No deposit needed") + '</b><p class="dim small">Paid securely by card through Stripe.</p></div><div class="row">' +
+        (q.status === "sent" ? '<button class="btn" id="qNo">Decline</button>' : "") + '<button class="btn pri big" id="qYes">' + (dep ? "Accept and pay deposit" : "Accept quote") + "</button></div></div><p class=\"msg err\" id=\"qMsg\"></p>") : "") +
+      (q.company_number ? '<p class="tiny dim" style="margin-top:30px">JE Design Ltd · Company no. ' + J.esc(q.company_number) + "</p>" : "");
+    var y = J.$("#qYes"), n = J.$("#qNo");
+    if (y) y.onclick = async function () { y.disabled = true; y.textContent = "Opening payment…"; var r = await J.call("hq-billing", { action: "quote_accept", token: t }); if (r.error) { y.disabled = false; y.textContent = "Try again"; J.$("#qMsg").textContent = r.error.message; return; } if (r.data.url) location.href = r.data.url; else load(); };
+    if (n) n.onclick = async function () { if (!confirm("Decline this quote?")) return; await J.call("hq-public", { action: "quote_decline", token: t }); load(); };
+  }
+  load();
+})();
