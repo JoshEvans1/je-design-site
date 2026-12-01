@@ -9,7 +9,7 @@
     var expired = q.valid_until && new Date(q.valid_until + "T23:59:59") < new Date() && q.status === "sent";
     var st = { sent: '<span class="pill ac">Waiting for you</span>', accepted: '<span class="pill warn">Accepted · deposit due</span>', paid: '<span class="pill ok">Deposit paid</span>', declined: '<span class="pill">Declined</span>' }[q.status] || "";
     box.innerHTML =
-      '<div class="row between"><a href="index.html" class="logo"><i>JE</i>' + J.esc(q.business || "JE Design") + "</a>" + st + "</div>" +
+      '<div class="row between"><a href="index.html" class="logo"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg>' + J.esc(q.business || "JE Design") + "</a>" + st + "</div>" +
       '<h1 class="h2" style="margin:30px 0 6px">' + J.esc(q.title) + "</h1>" +
       '<p class="mute">For ' + J.esc(q.to_name || "you") + " · " + J.day(q.created_at) + (q.valid_until ? " · valid until " + J.day(q.valid_until) : "") + "</p>" +
       (paid ? '<div class="banner info" style="margin-top:20px">Thanks, your payment went through. We\'ll be in touch to get started.</div>' : "") +

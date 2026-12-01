@@ -143,7 +143,7 @@ window.JE = (function () {
     var h = $("header[data-je]"); if (!h) return;
     var cur = here();
     h.className = "nav";
-    h.innerHTML = '<div class="wrap"><a href="index.html" class="logo" aria-label="JE Design home"><i>JE</i>JE Design</a>' +
+    h.innerHTML = '<div class="wrap"><a href="index.html" class="logo" aria-label="JE Design home"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg><span class="lw">Design</span></a>' +
       '<nav class="menu" id="menu" aria-label="Main">' + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") + "</nav>" +
       '<div class="acts"><a href="login.html" class="btn sm hide-m">Log in</a><a href="call.html" class="btn sm pri">Book a call</a>' +
       '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div></div>';
@@ -156,7 +156,7 @@ window.JE = (function () {
     var f = $("footer[data-je]"); if (!f) return;
     f.className = "foot";
     f.innerHTML = '<div class="wrap">' +
-      '<div><a href="index.html" class="logo" style="margin-bottom:12px"><i>JE</i>JE Design</a><p class="dim small" style="max-width:260px">Websites and booking systems, built and looked after in South Wales.</p></div>' +
+      '<div><a href="index.html" class="logo" style="margin-bottom:12px"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg><span class="lw">Design</span></a><p class="dim small" style="max-width:260px">Websites and booking systems, built and looked after in South Wales.</p></div>' +
       '<div><h4>Products</h4><a href="booking-system.html">Booking system</a><a href="websites.html">Custom websites</a><a href="websites.html#systems">Bespoke systems</a><a href="pricing.html">Pricing</a></div>' +
       '<div><h4>Company</h4><a href="about.html">About us</a><a href="work.html">Our work</a><a href="faq.html">FAQ</a></div>' +
       '<div><h4>Get started</h4><a href="brief.html">Start your brief</a><a href="call.html">Book a free call</a><a href="login.html">Customer login</a></div>' +

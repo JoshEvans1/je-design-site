@@ -62,7 +62,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav.solid{background:rgba(7,8,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#141a30}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:700;font-size:20px;letter-spacing:-.02em}
-.logo i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--ac);color:var(--ac-ink);font-size:14px;font-style:normal}
+.logo .mk{height:21px;width:auto;display:block;color:#eef0f7;flex:none}.logo .lw{font-weight:500;color:#9aa3bd;letter-spacing:-.01em}
 .menu{display:flex;gap:26px;font-size:14.5px;color:var(--mute)}
 .menu a{position:relative;padding:6px 0}
 .menu a:hover,.menu a[aria-current]{color:var(--ink)}
