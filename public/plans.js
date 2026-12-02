@@ -11,9 +11,9 @@
   function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month." + setupLine() + " No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront." + setupLine() + " No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice." + setupLine(); }
   var DEMOS = { starter: "https://demo-nails.je-design.co.uk", plus: "https://demo-barber.je-design.co.uk", pro: "https://demo-salon.je-design.co.uk" };
   var FEATS = {
-    starter: ["Booking website on your domain", "Online diary and client records", "Consultation forms and patch tests", "Email confirmations", "Client app: My bookings, rebooking and free notifications", "1 person", "2 website changes a month", "Small “Powered by JE Design” badge (remove for £3/month)"],
+    starter: ["Booking website on your domain", "Online diary and client records", "Consultation forms and patch tests", "Email confirmations", "Card payments by QR code or text link, with tips", "Client app: My bookings, rebooking and free notifications", "1 person", "2 website changes a month", "Small “Powered by JE Design” badge (remove for £3/month)"],
     plus: ["Everything in Starter", "Up to 3 staff", "Reviews, with a nudge to Google", "Waiting list and rebooking reminders", "Gift vouchers, packages and offers", "Stamp card loyalty", "Team pay: commission, wages, tips and chair rent", "Birthday, “we miss you” and last-minute gap offers", "Phone calendar sync and your own app", "Choose your own colours", "No JE Design badge", "3 website changes a month"],
-    pro: ["Everything in Plus", "Up to 20 staff", "Take payment by QR code or card machine, with tips", "No-show protection with saved cards", "Deposits and payment requests", "Sell vouchers and packages online", "4 website changes a month", "Every new feature we make"]
+    pro: ["Everything in Plus", "Up to 20 staff", "Card machine payments, with tips on the machine", "No-show protection with saved cards", "Deposits and payment requests", "Sell vouchers and packages online", "4 website changes a month", "Every new feature we make"]
   };
   function draw() {
     if (!plans) return;

@@ -141,10 +141,10 @@ window.JE = (function () {
   }
   var style = {}; try { style = JSON.parse(localStorage.getItem("je-style") || "{}"); } catch (e) {}
   setAccent(style.accent);
-  if (sb) sb.rpc("public_style").then(function (r) { if (r.data) { style = r.data; try { localStorage.setItem("je-style", JSON.stringify(style)); } catch (e) {} setAccent(style.accent); var cn = $("#coNum"); if (cn) cn.textContent = legal(); } });
+  if (sb) sb.rpc("public_style").then(function (r) { if (r.data) { style = r.data; try { localStorage.setItem("je-style", JSON.stringify(style)); } catch (e) {} setAccent(style.accent); var cn = $("#coNum"); if (cn) cn.textContent = legal(); contacts(); } });
 
   // ---------- header + footer ----------
-  var NAV = [["booking-system.html", "Booking system"], ["websites.html", "Websites"], ["work.html", "Work"], ["pricing.html", "Pricing"], ["about.html", "About"], ["faq.html", "FAQ"]];
+  var NAV = [["booking-system.html", "Booking system"], ["websites.html", "Websites"], ["work.html", "Work"], ["pricing.html", "Pricing"], ["about.html", "About"], ["faq.html", "FAQ"], ["contact.html", "Contact"]];
   function here() { var p = location.pathname.split("/").pop() || "index.html"; return p.indexOf(".") < 0 ? p + ".html" : p; }
   // ---- Currency menu: prices are charged in GBP; other currencies are shown as a rough guide ----
   var FX = { GBP: { f: "🇬🇧", n: "Pound", s: "£", r: 1 }, EUR: { f: "🇪🇺", n: "Euro", s: "€", r: 1.17 }, USD: { f: "🇺🇸", n: "US dollar", s: "$", r: 1.27 }, AUD: { f: "🇦🇺", n: "Australian dollar", s: "A$", r: 1.93 }, CAD: { f: "🇨🇦", n: "Canadian dollar", s: "C$", r: 1.74 } };
@@ -197,9 +197,31 @@ window.JE = (function () {
       '<div><a href="index.html" class="logo" style="margin-bottom:12px"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg><span class="lw">Design</span></a><p class="dim small" style="max-width:260px">Websites and booking systems, built and looked after in South Wales.</p></div>' +
       '<div><h4>Products</h4><a href="booking-system.html">Booking system</a><a href="websites.html">Custom websites</a><a href="websites.html#systems">Bespoke systems</a><a href="pricing.html">Pricing</a></div>' +
       '<div><h4>Company</h4><a href="about.html">About us</a><a href="work.html">Our work</a><a href="faq.html">FAQ</a></div>' +
-      '<div><h4>Get started</h4><a href="trial.html">Free 14-day trial</a><a href="brief.html">Start your brief</a><a href="call.html">Book a free call</a><a href="compare.html">Compare us</a><a href="login.html">Log in or create an account</a></div>' +
+      '<div><h4>Contact us</h4><a href="contact.html">Send us a message</a><a href="call.html">Book a free call</a><span id="footContact"></span></div>' +
+      '<div><h4>Get started</h4><a href="trial.html">Free 7-day trial</a><a href="brief.html">Start your brief</a><a href="call.html">Book a free call</a><a href="compare.html">Compare us</a><a href="login.html">Log in or create an account</a></div>' +
       '<div class="legal"><span id="coNum">' + esc(legal()) + '</span><span style="display:flex;gap:20px"><a href="privacy.html" style="display:inline;padding:0">Privacy</a><a href="terms.html" style="display:inline;padding:0">Terms</a></span></div></div>';
   }
+  // Your public email, phone and WhatsApp (HQ → Settings → Your contact details)
+  function waLink(n) { var d = String(n || "").replace(/\D/g, ""); if (d.charAt(0) === "0") d = "44" + d.slice(1); return d.length > 9 ? "https://wa.me/" + d : ""; }
+  function contacts() {
+    var s = style || {}, html = (s.contact_email ? '<a href="mailto:' + esc(s.contact_email) + '">' + esc(s.contact_email) + "</a>" : "") + (s.contact_phone ? '<a href="tel:' + esc(String(s.contact_phone).replace(/\s/g, "")) + '">' + esc(s.contact_phone) + "</a>" : "") + (waLink(s.whatsapp) ? '<a href="' + waLink(s.whatsapp) + '" target="_blank" rel="noopener">WhatsApp us</a>' : "");
+    $$("#footContact").forEach(function (el) { el.innerHTML = html; });
+    $$("[data-contacts]").forEach(function (el) { el.innerHTML = html || '<a href="call.html">Book a free call</a><a href="brief.html">Start your brief</a>'; });
+  }
+  // Show / hide password, on every password box
+  function eyes(root) {
+    $$('input[type="password"]:not([data-eye])', root || document).forEach(function (i) {
+      i.setAttribute("data-eye", "1");
+      var w = document.createElement("span"); w.className = "pw-wrap"; i.parentNode.insertBefore(w, i); w.appendChild(i);
+      var b = document.createElement("button"); b.type = "button"; b.className = "pw-eye"; b.setAttribute("aria-label", "Show password"); b.innerHTML = EYE;
+      b.onclick = function () { var show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.innerHTML = show ? EYE_OFF : EYE; };
+      w.appendChild(b);
+    });
+  }
+  var EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0112 5c6.4 0 10 7 10 7a17.6 17.6 0 01-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 005.4-1.6"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
+  if (window.MutationObserver) new MutationObserver(function () { eyes(); }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () { eyes(); contacts(); });
   // Legal line required on a trading name's website, emails and paperwork
   function legal() {
     var s = style || {}, co = s.business && !/^JE Design/i.test(s.business) ? s.business : "JE Group Ltd", tn = s.trading_name || "JE Design";
