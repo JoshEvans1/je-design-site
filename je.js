@@ -134,7 +134,7 @@ window.JE = (function () {
   }
   var style = {}; try { style = JSON.parse(localStorage.getItem("je-style") || "{}"); } catch (e) {}
   setAccent(style.accent);
-  if (sb) sb.rpc("public_style").then(function (r) { if (r.data) { style = r.data; try { localStorage.setItem("je-style", JSON.stringify(style)); } catch (e) {} setAccent(style.accent); var cn = $("#coNum"); if (cn) cn.textContent = style.company_number ? "Company no. " + style.company_number : ""; } });
+  if (sb) sb.rpc("public_style").then(function (r) { if (r.data) { style = r.data; try { localStorage.setItem("je-style", JSON.stringify(style)); } catch (e) {} setAccent(style.accent); var cn = $("#coNum"); if (cn) cn.textContent = legal(); } });
 
   // ---------- header + footer ----------
   var NAV = [["booking-system.html", "Booking system"], ["websites.html", "Websites"], ["work.html", "Work"], ["pricing.html", "Pricing"], ["about.html", "About"], ["faq.html", "FAQ"]];
@@ -160,7 +160,13 @@ window.JE = (function () {
       '<div><h4>Products</h4><a href="booking-system.html">Booking system</a><a href="websites.html">Custom websites</a><a href="websites.html#systems">Bespoke systems</a><a href="pricing.html">Pricing</a></div>' +
       '<div><h4>Company</h4><a href="about.html">About us</a><a href="work.html">Our work</a><a href="faq.html">FAQ</a></div>' +
       '<div><h4>Get started</h4><a href="brief.html">Start your brief</a><a href="call.html">Book a free call</a><a href="login.html">Customer login</a></div>' +
-      '<div class="legal"><span>© ' + new Date().getFullYear() + ' JE Design Ltd · <span id="coNum">' + (style.company_number ? "Company no. " + esc(style.company_number) : "") + '</span></span><span style="display:flex;gap:20px"><a href="privacy.html" style="display:inline;padding:0">Privacy</a><a href="terms.html" style="display:inline;padding:0">Terms</a></span></div></div>';
+      '<div class="legal"><span id="coNum">' + esc(legal()) + '</span><span style="display:flex;gap:20px"><a href="privacy.html" style="display:inline;padding:0">Privacy</a><a href="terms.html" style="display:inline;padding:0">Terms</a></span></div></div>';
+  }
+  // Legal line required on a trading name's website, emails and paperwork
+  function legal() {
+    var s = style || {}, co = s.business && !/^JE Design/i.test(s.business) ? s.business : "JE Group Ltd", tn = s.trading_name || "JE Design";
+    return "© " + new Date().getFullYear() + " " + tn + " is a trading name of " + co + ", registered in " + (s.registered_in || "England and Wales") +
+      (s.company_number ? ", company no. " + s.company_number : "") + (s.registered_office ? ". Registered office: " + s.registered_office : "") + ".";
   }
   function reveals() {
     var els = $$(".reveal"); if (!els.length) return;
@@ -172,5 +178,5 @@ window.JE = (function () {
   function boot() { try { header(); } catch (e) {} try { footer(); } catch (e) {} try { reveals(); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
-  return { sb: sb, ready: ready, $: $, $$: $$, esc: esc, money: money, day: day, time: time, toast: toast, call: call, setAccent: setAccent, style: function () { return style; } };
+  return { legal: legal, sb: sb, ready: ready, $: $, $$: $$, esc: esc, money: money, day: day, time: time, toast: toast, call: call, setAccent: setAccent, style: function () { return style; } };
 })();

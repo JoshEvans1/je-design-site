@@ -22,7 +22,7 @@
       (q.status === "sent" || q.status === "accepted" ? (expired ? '<p class="banner" style="margin-top:26px">This quote has expired. Get in touch and we\'ll update it.</p>' :
         '<div class="row between" style="margin-top:30px;padding-top:24px;border-top:1px solid var(--line)"><div><b>' + (dep ? "Deposit to start: " + J.money(dep, true) + " (" + q.deposit_pct + "%)" : "No deposit needed") + '</b><p class="dim small">Paid securely by card through Stripe.</p></div><div class="row">' +
         (q.status === "sent" ? '<button class="btn" id="qNo">Decline</button>' : "") + '<button class="btn pri big" id="qYes">' + (dep ? "Accept and pay deposit" : "Accept quote") + "</button></div></div><p class=\"msg err\" id=\"qMsg\"></p>") : "") +
-      (q.company_number ? '<p class="tiny dim" style="margin-top:30px">JE Design Ltd · Company no. ' + J.esc(q.company_number) + "</p>" : "");
+      ('<p class="tiny dim" style="margin-top:30px">' + J.esc(J.legal()) + "</p>");
     var y = J.$("#qYes"), n = J.$("#qNo");
     if (y) y.onclick = async function () { y.disabled = true; y.textContent = "Opening payment…"; var r = await J.call("hq-billing", { action: "quote_accept", token: t }); if (r.error) { y.disabled = false; y.textContent = "Try again"; J.$("#qMsg").textContent = r.error.message; return; } if (r.data.url) location.href = r.data.url; else load(); };
     if (n) n.onclick = async function () { if (!confirm("Decline this quote?")) return; await J.call("hq-public", { action: "quote_decline", token: t }); load(); };
