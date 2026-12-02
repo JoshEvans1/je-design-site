@@ -135,7 +135,7 @@
   function checkDone(c) { var k = c.checklist || {}; return STEPS.filter(function (x) { return k[x[0]]; }).length; }
   var PANES = {
     setup: function (c) {
-      var k = c.checklist || {}, link = location.origin + location.pathname.replace(/hq\.html$/, "") + "setup.html?t=" + c.setup_token;
+      var k = c.checklist || {}, link = location.origin + location.pathname.replace(/hq(\.html)?$/, "") + "setup.html?t=" + c.setup_token;
       return '<div class="panel stack"><div class="row between"><b>Setup checklist</b><span class="dim small">' + checkDone(c) + " of " + STEPS.length + " done</span></div>" +
         '<div class="progress" aria-hidden="true"><i style="width:' + Math.round(checkDone(c) / STEPS.length * 100) + '%"></i></div>' +
         '<div class="stack" style="gap:6px">' + STEPS.map(function (x) { return '<label class="row small"><input type="checkbox" data-step="' + x[0] + '"' + (k[x[0]] ? " checked" : "") + "> " + esc(x[1]) + "</label>"; }).join("") + "</div>" +
@@ -368,7 +368,7 @@
       else { var cu = cust(from); if (cu) { x.customer_id = cu.id; x.to_name = cu.contact_name; x.to_email = cu.email; x.title = "Quote for " + cu.business_name; } }
     }
     var ro = !seller() || x.status === "paid";
-    var link = x.token ? location.origin + location.pathname.replace(/hq\.html$/, "") + "quote.html?t=" + x.token : "";
+    var link = x.token ? location.origin + location.pathname.replace(/hq(\.html)?$/, "") + "quote.html?t=" + x.token : "";
     return '<p style="margin-bottom:16px"><a href="#quotes" class="link">← All quotes</a></p>' + (x.signed_name ? '<div class="banner info" style="margin-bottom:16px">Accepted and signed by <b>' + esc(x.signed_name) + "</b>" + (x.signed_at ? " on " + when(x.signed_at) : "") + ".</div>" : "") + '<form class="panel stack" id="qEd"><div class="form2">' +
       '<label class="field full"><span>Title</span><input class="inp" name="title" value="' + esc(x.title) + '" required></label>' +
       '<label class="field"><span>Customer</span><select class="inp" name="customer_id"><option value="">Not a customer yet</option>' + D.cust.map(function (c) { return '<option value="' + c.id + '"' + (c.id === x.customer_id ? " selected" : "") + ">" + esc(c.business_name) + "</option>"; }).join("") + "</select></label>" +
