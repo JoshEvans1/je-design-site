@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Make notification keys – JE Design</title>
+<style>
+body{font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;background:#07080c;color:#e8ecf6;margin:0;padding:28px 18px}
+main{max-width:640px;margin:0 auto}h1{font-size:26px;margin:0 0 8px}p{color:#b9c0d6}
+button{font:700 16px Inter,system-ui,sans-serif;padding:13px 22px;border-radius:99px;border:0;background:#7c8cff;color:#07080c;cursor:pointer}
+label{display:block;margin:18px 0 6px;font-weight:700}textarea{width:100%;box-sizing:border-box;font:14px ui-monospace,monospace;padding:10px;border-radius:12px;border:1px solid #2a2f45;background:#0c0e15;color:#e8ecf6;resize:none}
+.row{display:flex;gap:8px;align-items:center;margin-top:6px}.row button{padding:8px 14px;font-size:14px;background:#171a26;color:#e8ecf6;border:1px solid #2a2f45}
+.warn{background:#2a1f10;border:1px solid #6b4e1e;color:#f3d9a8;padding:12px 14px;border-radius:12px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Make notification keys</h1>
+<p>Makes the two keys that let customers’ booking apps send free notifications. Everything happens in this browser – nothing is sent anywhere.</p>
+<p class="warn">Do this once. Put both keys straight into Supabase (each booking project → Edge Functions → Secrets) and your password manager. Never email or message the private key.</p>
+<button id="go" type="button">Make keys</button>
+<div id="out" hidden>
+  <label for="pub">VAPID_PUBLIC_KEY</label><textarea id="pub" rows="3" readonly></textarea><div class="row"><button type="button" data-c="pub">Copy</button></div>
+  <label for="priv">VAPID_PRIVATE_KEY (secret)</label><textarea id="priv" rows="2" readonly></textarea><div class="row"><button type="button" data-c="priv">Copy</button></div>
+  <p>Also add <b>VAPID_EMAIL</b> = your email address (Apple and Google use it to contact you if something goes wrong).</p>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+function b64u(buf){var s="",a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+document.getElementById("go").addEventListener("click",async function(){
+  var k=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+  var raw=await crypto.subtle.exportKey("raw",k.publicKey),jwk=await crypto.subtle.exportKey("jwk",k.privateKey);
+  document.getElementById("pub").value=b64u(raw);document.getElementById("priv").value=jwk.d;
+  document.getElementById("out").hidden=false;this.textContent="Make new keys";
+});
+document.addEventListener("click",function(e){var c=e.target.getAttribute&&e.target.getAttribute("data-c");if(!c)return;var t=document.getElementById(c);t.select();navigator.clipboard.writeText(t.value).then(function(){e.target.textContent="Copied";setTimeout(function(){e.target.textContent="Copy"},1500)})});
+})();
+</script>
+</body>
+</html>

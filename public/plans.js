@@ -3,15 +3,17 @@
   var J = window.JE, box = document.getElementById("homePlans") || document.getElementById("plans");
   if (!box || !J.sb) return;
   var full = box.id === "plans", term = "monthly", plans = null, disc = 10, free = 2, setup = 14900, texts = 1000;
-  function deal() { var st = J.style ? J.style() : {}; if (st.contract_discount_pct != null) disc = +st.contract_discount_pct; if (st.prepaid_months_free != null) free = +st.prepaid_months_free; }
+  var sdC = 25, sdA = 50;
+  function deal() { var st = J.style ? J.style() : {}; if (st.contract_discount_pct != null) disc = +st.contract_discount_pct; if (st.prepaid_months_free != null) free = +st.prepaid_months_free; if (st.setup_fee_pence != null) setup = +st.setup_fee_pence; if (st.setup_disc_contract_pct != null) sdC = +st.setup_disc_contract_pct; if (st.setup_disc_annual_pct != null) sdA = +st.setup_disc_annual_pct; }
+  function setupLine() { var pct = term === "contract12" ? sdC : term === "prepaid" ? sdA : 0, p = Math.round(setup * (100 - pct) / 100); return pct ? " Setup " + pct + "% off: from " + J.money(p) + " (usually " + J.money(setup) + ")." : " Setup from " + J.money(setup) + "."; }
   function priceFor(p) { return term === "contract12" ? Math.round(p * (100 - disc) / 100) : term === "prepaid" ? Math.round(p * (12 - free) / 12) : p; }
   function yearOf(p) { return Math.round(p * (12 - free) / 100) * 100; }
-  function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month. No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront. No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice."; }
+  function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month." + setupLine() + " No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront." + setupLine() + " No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice." + setupLine(); }
   var DEMOS = { starter: "https://demo-nails.je-design.co.uk", plus: "https://demo-barber.je-design.co.uk", pro: "https://demo-salon.je-design.co.uk" };
   var FEATS = {
-    starter: ["Booking website on your domain", "Online diary and client records", "Consultation forms and patch tests", "Email confirmations", "1 person", "2 website changes a month"],
-    plus: ["Everything in Starter", "Up to 3 staff", "Reviews, with a nudge to Google", "Waiting list and rebooking reminders", "Gift vouchers, packages and offers", "Phone calendar sync and your own app", "Choose your own colours", "3 website changes a month"],
-    pro: ["Everything in Plus", "Up to 20 staff", "Deposits and payment requests", "Sell vouchers and packages online", "4 website changes a month", "Every new feature we make"]
+    starter: ["Booking website on your domain", "Online diary and client records", "Consultation forms and patch tests", "Email confirmations", "Client app: My bookings, rebooking and free notifications", "1 person", "2 website changes a month", "Small “Powered by JE Design” badge (remove for £3/month)"],
+    plus: ["Everything in Starter", "Up to 3 staff", "Reviews, with a nudge to Google", "Waiting list and rebooking reminders", "Gift vouchers, packages and offers", "Stamp card loyalty", "Team pay: commission, wages, tips and chair rent", "Birthday, “we miss you” and last-minute gap offers", "Phone calendar sync and your own app", "Choose your own colours", "No JE Design badge", "3 website changes a month"],
+    pro: ["Everything in Plus", "Up to 20 staff", "Take payment by QR code or card machine, with tips", "No-show protection with saved cards", "Deposits and payment requests", "Sell vouchers and packages online", "4 website changes a month", "Every new feature we make"]
   };
   function draw() {
     if (!plans) return;

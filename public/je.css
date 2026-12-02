@@ -336,3 +336,17 @@ select.inp{background-color:var(--panel);color:inherit}
 .linkbtn{background:none;border:0;padding:0;color:var(--ac,#9aa6ff);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lseg button{white-space:nowrap}
+/* Compare page */
+.cmp-calc{display:grid;gap:18px}.cmp-calc input[type=range]{width:100%;accent-color:#7c8cff}
+.cmp-out{display:grid;gap:10px;margin-top:6px}
+.cmp-row{display:grid;grid-template-columns:minmax(160px,260px) 1fr 110px;gap:14px;align-items:center;padding:10px 12px;border-radius:12px}
+.cmp-row.me{background:rgba(124,140,255,.1);outline:1px solid rgba(124,140,255,.45)}
+.cmp-row .cn{display:flex;flex-direction:column}.cmp-row .cn small{color:var(--dim);font-size:12.5px}
+.cmp-row .cb{height:12px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}.cmp-row .cb i{display:block;height:100%;border-radius:99px;background:#5b6178}.cmp-row.me .cb i{background:linear-gradient(90deg,#7c8cff,#b98cff)}
+.cmp-row .cv{text-align:right;font-size:18px}.cmp-row .cv small{font-size:12px;color:var(--dim);font-weight:500}
+.cmp-tbl td.y{color:#7fe0b5;font-weight:600}.cmp-tbl td.n{color:#ff9aa2}.cmp-tbl td,.cmp-tbl th{font-size:14px;vertical-align:top}
+@media(max-width:640px){.cmp-row{grid-template-columns:1fr 90px}.cmp-row .cb{grid-column:1/-1;order:3}}
+/* Trial page */
+.tsw{display:flex;flex-wrap:wrap;gap:8px}.tsw button{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}.tsw button i{width:18px;height:18px;border-radius:50%}.tsw button[aria-pressed=true]{border-color:#7c8cff;box-shadow:0 0 0 2px rgba(124,140,255,.35)}
+.tsv,.tsv-h{display:grid;grid-template-columns:1fr 90px 90px 28px;gap:8px;align-items:center;margin-bottom:8px}.tsv-h span:nth-child(n+2){padding-left:4px}
+fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:10px;font-weight:600;font-size:14px}

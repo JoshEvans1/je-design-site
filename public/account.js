@@ -123,18 +123,22 @@
   // Add-ons they can switch on themselves
   async function addons() {
     var box = J.$("#addons"); if (!box || free()) return;
-    var r = await J.sb.rpc("my_addons"), a = (r && r.data) || {}, price = J.money(a.price_pence == null ? 500 : a.price_pence, true);
+    var r = await J.sb.rpc("my_addons"), a = (r && r.data) || {}, price = J.money(a.price_pence == null ? 500 : a.price_pence);
     var want = /add=reports/.test(location.search);
     box.innerHTML = '<div class="panel addon' + (want && !a.reports ? " hl" : "") + '" style="margin-top:20px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>Accountant reports</b> <span class="pill ' + (a.reports ? "ok" : "ac") + '">' + (a.reports ? "On" : price + "/month") + '</span><p class="dim small" style="margin:6px 0 0">Month, quarter and tax-year totals, online vs in-salon payments, vouchers and packages, ready to send to your accountant.</p></div>' +
       (a.reports ? "" : a.can_add ? '<button class="btn pri" id="addRep">Add to my plan</button>' : '<a class="btn" href="#messages">Ask us to add it</a>') + '</div><span class="msg" id="addMsg"></span></div>';
-    var b = J.$("#addRep"); if (!b) return;
-    b.onclick = async function () {
-      if (!confirm("Add accountant reports for " + price + " a month? It's added to your monthly bill and switches on in your diary straight away.")) return;
-      b.disabled = true; b.textContent = "Adding…";
-      var x = await J.call("hq-billing", { action: "add_reports" });
-      if (x.error) { b.disabled = false; b.textContent = "Add to my plan"; J.$("#addMsg").textContent = x.error.message; return; }
-      J.toast("Reports added. Open the Reports tab in your diary."); addons();
-    };
+
+    if (a.plan === "starter") box.insertAdjacentHTML("beforeend", '<div class="panel addon' + (/add=nobadge/.test(location.search) && !a.nobadge ? " hl" : "") + '" style="margin-top:14px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>Remove “Powered by JE Design”</b> <span class="pill ' + (a.nobadge ? "ok" : "ac") + '">' + (a.nobadge ? "Removed" : J.money(a.nobadge_pence == null ? 300 : a.nobadge_pence) + "/month") + '</span><p class="dim small" style="margin:6px 0 0">Hides the small badge in the corner of your website.</p></div>' + (a.nobadge ? "" : a.can_add ? '<button class="btn pri" data-addon="nobadge">Remove the badge</button>' : '<a class="btn" href="#messages">Ask us to remove it</a>') + "</div></div>");
+    J.$$("[data-addon], #addRep", box).forEach(function (b) {
+      b.onclick = async function () {
+        var kind = b.id === "addRep" ? "reports" : b.dataset.addon, nm = kind === "reports" ? "accountant reports" : "removing the badge", pr = kind === "reports" ? price : J.money(a.nobadge_pence == null ? 300 : a.nobadge_pence);
+        if (!confirm("Add " + nm + " for " + pr + " a month? It's added to your monthly bill and switches on straight away. We'll email you a confirmation.")) return;
+        var t = b.textContent; b.disabled = true; b.textContent = "Adding…";
+        var x = await J.call("hq-billing", { action: "add_addon", addon: kind });
+        if (x.error) { b.disabled = false; b.textContent = t; J.$("#addMsg").textContent = x.error.message; return; }
+        J.toast(kind === "reports" ? "Reports added. Open the Reports tab in your diary." : "Done. The badge is gone from your website."); addons();
+      };
+    });
   }
   function bind(v) {
     J.$$("[data-act]", view).forEach(function (b) {
