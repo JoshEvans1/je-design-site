@@ -17,15 +17,44 @@
   } else if (J.sb) {
     J.sb.auth.getSession().then(function (s) { if (s.data.session) route(); });
   }
+  // Tabs: Log in / Create an account
+  var nf = J.$("#nForm");
+  function tab(t) { J.$$("[data-lt]").forEach(function (x) { if (x.closest(".lseg")) x.setAttribute("aria-pressed", String(x.dataset.lt === t)); }); lf.hidden = t !== "in"; nf.hidden = t !== "new"; rf.hidden = true; }
+  document.addEventListener("click", function (e) { var t = e.target.closest("[data-lt]"); if (t) tab(t.dataset.lt); });
+  if (/[?&]new=1/.test(location.search) || location.hash === "#new") tab("new");
+  var qe = new URLSearchParams(location.search).get("email"); if (qe) { lf.email.value = qe; nf.email.value = qe; }
+  var usePw = false, pwBox = J.$("#pwBox");
+  J.$("#pwToggle").onclick = function () { usePw = !usePw; pwBox.hidden = !usePw; J.$("#lForgot").hidden = !usePw; J.$("#pwToggle").textContent = usePw ? "Email me a link instead" : "Use my password instead"; J.$("#lGo").textContent = usePw ? "Log in" : "Email me a sign-in link"; lm.textContent = ""; };
   lf.onsubmit = async function (e) {
-    e.preventDefault(); lm.textContent = "";
+    e.preventDefault(); lm.className = "msg"; lm.textContent = "";
     if (!J.sb) { lm.textContent = "Not connected yet."; return; }
-    var b = J.$("#lGo"); b.disabled = true; b.textContent = "Logging in…";
-    var r = await J.sb.auth.signInWithPassword({ email: lf.email.value.trim(), password: lf.password.value });
-    if (r.error) { b.disabled = false; b.textContent = "Log in"; lm.textContent = "That email and password don't match."; return; }
-    if (!(await route())) { b.disabled = false; b.textContent = "Log in"; lm.textContent = "You're logged in, but there's no account linked to this email yet. Get in touch and we'll sort it."; await J.sb.auth.signOut(); }
+    var em = lf.email.value.trim(), b = J.$("#lGo");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { lm.className = "msg err"; lm.textContent = "Check your email address."; return; }
+    if (!usePw) {
+      b.disabled = true; b.textContent = "Sending…";
+      var x = await J.call("hq-public", { action: "login_link", email: em });
+      b.disabled = false; b.textContent = "Email me a sign-in link";
+      lm.className = x.error ? "msg err" : "msg ok"; lm.innerHTML = x.error ? J.esc(x.error.message) : 'Check your email: if you have an account, your sign-in link is there (have a look in junk too). No account yet? <button type="button" class="linkbtn" data-lt="new">Create one</button>.';
+      return;
+    }
+    b.disabled = true; b.textContent = "Logging in…";
+    var r = await J.sb.auth.signInWithPassword({ email: em, password: lf.password.value });
+    if (r.error) { b.disabled = false; b.textContent = "Log in"; lm.className = "msg err"; lm.textContent = "That email and password don't match."; return; }
+    if (!(await route())) { location.replace("account.html"); }
   };
-  J.$("#lForgot").onclick = function () { lf.hidden = true; rf.hidden = false; rf.email.value = lf.email.value; };
+  nf.onsubmit = async function (e) {
+    e.preventDefault(); var nm = J.$("#nMsg"), b = J.$("#nGo"); nm.className = "msg err";
+    var d = { name: nf.name.value.trim(), business: nf.business.value.trim(), email: nf.email.value.trim(), phone: nf.phone.value.trim(), website: nf.website.value };
+    if (d.name.length < 2) { nm.textContent = "Add your name."; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { nm.textContent = "Check your email address."; return; }
+    if (d.phone.replace(/\D/g, "").length < 10) { nm.textContent = "Add your mobile number."; return; }
+    b.disabled = true; b.textContent = "Creating…";
+    var r = await J.call("hq-public", Object.assign({ action: "signup" }, d));
+    b.disabled = false; b.textContent = "Create my account";
+    if (r.error) { nm.textContent = r.error.message; return; }
+    nf.innerHTML = '<div class="center stack" style="align-items:center;padding:10px 0"><span class="pill ok">Nearly done</span><h1 class="h2" style="font-size:30px">Check your email</h1><p class="mute">We\'ve sent a link to <b>' + J.esc(d.email) + '</b>. Tap it to finish and you\'re in. Have a look in junk if it\'s not there in a minute.</p></div>';
+  };
+  J.$("#lForgot").onclick = function () { lf.hidden = true; J.$("#nForm").hidden = true; rf.hidden = false; rf.email.value = lf.email.value; };
   J.$("#rBack").onclick = function () { rf.hidden = true; lf.hidden = false; };
   rf.onsubmit = async function (e) {
     e.preventDefault(); rm.className = "msg"; rm.textContent = "";

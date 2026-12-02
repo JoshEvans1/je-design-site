@@ -38,8 +38,13 @@
     try { localStorage.removeItem(KEY); } catch (e) {}
     f.hidden = true; J.$(".progress").hidden = true; J.$("#bStep").parentNode.hidden = true;
     document.getElementById("bDone").hidden = false;
-    var q = new URLSearchParams({ brief: r.data.id || "", name: d.name, email: d.email, phone: d.phone, business: d.business });
+    if (r.data.ref) { J.$("#bRef").textContent = r.data.ref; J.$("#bRefBox").hidden = false; }
+    J.$("#bTrack").href = "login.html?email=" + encodeURIComponent(d.email);
+    var q = new URLSearchParams({ brief: r.data.id || "", ref: r.data.ref || "", name: d.name, email: d.email, phone: d.phone, business: d.business });
     document.getElementById("bCall").href = "call.html?" + q.toString();
   };
   show();
+  // Signed in? Fill in their details for them
+  J.sb.auth.getSession().then(function (s) { if (!s.data.session) return; J.sb.rpc("my_projects").then(function (r) { var p = r.data || {}, em = s.data.session.user && s.data.session.user.email;
+    [["name", p.name], ["email", em], ["phone", p.phone], ["business", p.business]].forEach(function (x) { var el = f.querySelector('[name="' + x[0] + '"]'); if (el && !el.value && x[1]) el.value = x[1]; }); }); });
 })();

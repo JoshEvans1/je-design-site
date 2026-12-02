@@ -2,10 +2,33 @@
   var J = window.JE, A = null, view = J.$("#aView");
   var TERM = { monthly: "Monthly", contract12: "12-month contract", prepaid: "12 months paid upfront" };
   var PS = { paid: '<span class="pill ok">Paid up</span>', due: '<span class="pill warn">Payment due</span>', overdue: '<span class="pill bad">Overdue</span>', failed: '<span class="pill bad">Payment failed</span>', none: "" };
+  // Arriving from an emailed sign-in link: #access_token=…
+  var hh = new URLSearchParams(location.hash.slice(1));
+  if (hh.get("access_token")) { try { localStorage.setItem("je-session", JSON.stringify({ access_token: hh.get("access_token"), refresh_token: hh.get("refresh_token"), expires_at: Math.floor(Date.now() / 1000) + (+hh.get("expires_in") || 3600) })); } catch (e) {} history.replaceState(null, "", location.pathname + location.search); location.reload(); return; }
+  var STAGES = ["Received", "Quoted", "Accepted", "Building", "Live"];
+  function stageOf(b) { if (b.stage === "live") return 4; if (b.stage === "building") return 3; if (b.status === "won" || b.quote_status === "accepted" || b.quote_status === "paid") return 2; if (b.status === "quoted" || b.quote_status === "sent") return 1; return 0; }
+  function projects(P) {
+    var B = P.briefs || [], Q = P.quotes || [], C = P.calls || [];
+    if (!B.length && !Q.length && !C.length) return "";
+    return (B.length ? '<h2 class="h3" style="margin:6px 0 12px">Your briefs</h2>' + B.map(function (b) { var st = stageOf(b);
+        return '<div class="panel brief-t"><div class="row between"><div><span class="ref">' + J.esc(b.ref) + "</span> <b>" + J.esc(b.business || "Your project") + '</b><div class="dim small">' + J.esc([].concat(b.need || []).join(", ")) + " · sent " + J.day(b.created_at) + "</div></div>" + (b.status === "lost" ? '<span class="pill">Closed</span>' : "") + "</div>" +
+          (b.status === "lost" ? "" : '<ol class="track">' + STAGES.map(function (n, i) { return '<li class="' + (i < st ? "done" : i === st ? "now" : "") + '"><span></span>' + n + "</li>"; }).join("") + "</ol>") + "</div>"; }).join("") : "") +
+      (Q.length ? '<h2 class="h3" style="margin:22px 0 12px">Your quotes</h2><div class="panel">' + Q.map(function (q) { return '<a class="row between qrow" href="quote.html?t=' + J.esc(q.token) + '"><span><b>' + J.esc(q.title) + '</b><span class="dim small"> · ' + J.day(q.created_at) + "</span></span><span>" + J.money(q.total_pence, true) + ' <span class="pill ' + ({ sent: "ac", accepted: "warn", paid: "ok", declined: "bad" }[q.status] || "") + '">' + J.esc({ sent: "Waiting for you", accepted: "Accepted", paid: "Paid", declined: "Declined" }[q.status] || q.status) + "</span></span></a>"; }).join("") + "</div>" : "") +
+      (C.length ? '<h2 class="h3" style="margin:22px 0 12px">Your calls</h2><div class="panel">' + C.map(function (c) { return '<div class="row between qrow"><b>' + J.day(c.starts_at, { weekday: "long", day: "numeric", month: "long" }) + " · " + new Date(c.starts_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + '</b><span class="dim small">' + (c.method === "meet" ? "Google Meet" : "Phone call") + "</span></div>"; }).join("") + "</div>" : "");
+  }
   async function load() {
     var s = await J.sb.auth.getSession(); if (!s.data.session) { location.replace("login.html"); return; }
-    var r = await J.sb.rpc("my_account");
-    if (!r.data) { location.replace("login.html"); return; }
+    var r = await J.sb.rpc("my_account"), pr = await J.sb.rpc("my_projects"), P = (pr && pr.data) || {};
+    J.PROJ = P;
+    if (!r.data) {
+      // Not a customer yet: someone who's sent a brief, booked a call or had a quote
+      J.$("#aWho").textContent = P.business || P.name || "Your account";
+      J.$$(".side a.tab[data-v]").forEach(function (a) { a.hidden = true; }); J.$("#aTitle").textContent = "Hi" + (P.name ? " " + P.name.split(" ")[0] : "");
+      var empty = !(P.briefs || []).length && !(P.quotes || []).length && !(P.calls || []).length;
+      view.innerHTML = (empty ? '<div class="panel stack"><span class="pill ok" style="align-self:flex-start">Your account is ready</span><h2 class="h3">What would you like to do first?</h2><p class="mute">Tell us what you need and we\'ll send you ideas and a quote. Everything you send shows up here, with a reference number and a tracker so you can see where it\'s up to.</p></div>' : projects(P)) +
+        '<div class="row" style="margin-top:22px;flex-wrap:wrap"><a class="btn pri" href="brief.html">' + (empty ? "Send us a brief" : "Send another brief") + '</a><a class="btn" href="call.html">Book a free call</a><a class="btn" href="index.html#demos">Try the demos</a></div>';
+      return;
+    }
     A = r.data; J.$("#aWho").textContent = A.business_name; render();
     J.sb.rpc("my_call_request").then(function (q) { var d = q && q.data; if (!d || !d.token || J.$("#aCallReq")) return; var v = J.$("#aView"); if (!v) return; v.insertAdjacentHTML("beforebegin", '<a class="banner info" id="aCallReq" href="call.html?r=' + J.esc(d.token) + '" style="display:block;margin-bottom:18px"><b>We\'d like a quick call with you' + (d.note ? ": " + J.esc(d.note) : "") + '</b> · Pick a time that suits you →</a>'); });
   }
@@ -91,10 +114,27 @@
     J.$$(".side a.tab[data-v]").forEach(function (a) { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     J.$("#aTitle").textContent = { overview: "Hi" + (A.contact_name ? " " + A.contact_name.split(" ")[0] : ""), billing: "Billing", quotes: "Quotes", messages: "Messages", plan: "Your plan" }[v];
     J.$("#aPill").innerHTML = free() ? '<span class="pill ac">Free plan</span>' : PS[A.payment_status] || "";
-    view.innerHTML = V[v]();
+    view.innerHTML = V[v]() + (v === "overview" && J.PROJ ? '<div style="margin-top:26px">' + projects(J.PROJ) + "</div>" : "") + (v === "plan" ? '<div id="addons"></div>' : "");
     bind(v);
+    if (v === "plan") addons();
     var th = J.$("#thr"); if (th) th.scrollTop = th.scrollHeight;
     if (v === "messages") edits();
+  }
+  // Add-ons they can switch on themselves
+  async function addons() {
+    var box = J.$("#addons"); if (!box || free()) return;
+    var r = await J.sb.rpc("my_addons"), a = (r && r.data) || {}, price = J.money(a.price_pence == null ? 500 : a.price_pence, true);
+    var want = /add=reports/.test(location.search);
+    box.innerHTML = '<div class="panel addon' + (want && !a.reports ? " hl" : "") + '" style="margin-top:20px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>Accountant reports</b> <span class="pill ' + (a.reports ? "ok" : "ac") + '">' + (a.reports ? "On" : price + "/month") + '</span><p class="dim small" style="margin:6px 0 0">Month, quarter and tax-year totals, online vs in-salon payments, vouchers and packages, ready to send to your accountant.</p></div>' +
+      (a.reports ? "" : a.can_add ? '<button class="btn pri" id="addRep">Add to my plan</button>' : '<a class="btn" href="#messages">Ask us to add it</a>') + '</div><span class="msg" id="addMsg"></span></div>';
+    var b = J.$("#addRep"); if (!b) return;
+    b.onclick = async function () {
+      if (!confirm("Add accountant reports for " + price + " a month? It's added to your monthly bill and switches on in your diary straight away.")) return;
+      b.disabled = true; b.textContent = "Adding…";
+      var x = await J.call("hq-billing", { action: "add_reports" });
+      if (x.error) { b.disabled = false; b.textContent = "Add to my plan"; J.$("#addMsg").textContent = x.error.message; return; }
+      J.toast("Reports added. Open the Reports tab in your diary."); addons();
+    };
   }
   function bind(v) {
     J.$$("[data-act]", view).forEach(function (b) {

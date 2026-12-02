@@ -130,6 +130,7 @@
 
 <fieldset data-step="6" class="stack" hidden style="border:0;padding:0;margin:0" data-title="Your details">
 <legend class="h3" style="margin-bottom:18px">Where shall we send ideas?</legend>
+<p class="dim small" style="margin:-8px 0 14px">You'll get a reference number, and we aim to reply within 1 working day (up to 3 in busy weeks).</p>
 <div class="form2"><label class="field"><span>Your name</span><input class="inp" name="name" autocomplete="name" required></label>
 <label class="field"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
 <label class="field"><span>Phone</span><input class="inp" name="phone" type="tel" autocomplete="tel"></label>
@@ -142,8 +143,9 @@
 <div id="bDone" hidden class="center stack" style="align-items:center;padding:20px 0">
 <span class="pill ok">Brief sent</span>
 <h2 class="h2" style="font-size:36px">Thanks! We've got it.</h2>
-<p class="lead">We'll read through it and get back to you. Want to talk it through sooner? Book a free call.</p>
-<a href="call.html" class="btn pri big" id="bCall">Book a free call</a>
+<p class="refbox" id="bRefBox" hidden>Your reference <b id="bRef"></b></p>
+<p class="lead">We aim to reply within 1 working day, and within 3 in busy weeks. We've emailed you a copy. Want to talk it through sooner? Book a free call.</p>
+<div class="row" style="justify-content:center;flex-wrap:wrap"><a href="call.html" class="btn pri big" id="bCall">Book a free call</a><a href="login.html" class="btn big" id="bTrack">Follow your brief</a></div>
 </div>
 </div></div>
 </section>

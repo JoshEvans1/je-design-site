@@ -296,3 +296,43 @@ details.hsec>.bd{padding:4px 22px 22px;display:flex;flex-direction:column;gap:16
 @media (max-width:620px){.fx-b{padding:0 10px}}
 
 @media (max-width:620px){.fx-c{display:none}.fx-b{padding:0 10px;min-width:44px}.nav .acts{gap:6px}}
+/* Round 5: coloured tabs with counts, status pills, tidy customer buttons, overview graphs */
+.seg button .cnt{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.08)}
+.seg button[data-tone=ac] .cnt{background:rgba(124,140,255,.22);color:#b9c1ff}.seg button[data-tone=warn] .cnt{background:rgba(240,180,70,.2);color:#f3c876}.seg button[data-tone=pu] .cnt{background:rgba(190,120,255,.2);color:#d6b0ff}.seg button[data-tone=ok] .cnt{background:rgba(70,210,150,.18);color:#7fe0b5}.seg button[data-tone=bad] .cnt{background:rgba(255,100,110,.18);color:#ff9aa2}
+.seg button[data-tone=ac][aria-pressed=true]{background:#7c8cff;color:#07080c;border-color:#7c8cff}.seg button[data-tone=warn][aria-pressed=true]{background:#f0b446;color:#07080c;border-color:#f0b446}.seg button[data-tone=pu][aria-pressed=true]{background:#b98cff;color:#07080c;border-color:#b98cff}.seg button[data-tone=ok][aria-pressed=true]{background:#46d296;color:#07080c;border-color:#46d296}.seg button[data-tone=bad][aria-pressed=true]{background:#ff6b76;color:#07080c;border-color:#ff6b76}
+.seg button[aria-pressed=true] .cnt{background:rgba(7,8,12,.18);color:inherit}
+.pill.pu{background:rgba(190,120,255,.16);color:#d6b0ff}
+.ref{display:inline-block;font:600 12px/1 ui-monospace,Menlo,monospace;padding:4px 7px;border-radius:6px;background:rgba(124,140,255,.16);color:#b9c1ff;margin-right:4px;vertical-align:2px}
+.item .ttl .who{color:var(--dim);font-weight:500}
+.cacts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:14px;border-top:1px solid var(--line,#1a2036)}
+.ctabs{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line,#232a44);border-radius:12px;overflow:hidden}.ctabs .btn{border:0;border-radius:0;border-right:1px solid var(--line,#232a44)}.ctabs .btn:last-child{border-right:0}
+.ovcharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:20px}
+.hbar{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:12px;margin-top:12px;font-size:14px}.hbar .hl{color:var(--dim)}.hbar b{text-align:right}
+.ht{height:10px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}.ht i{display:block;height:100%;border-radius:99px;background:#7c8cff}.ht .t-ok{background:#46d296}.ht .t-bad{background:#ff6b76}.ht .t-warn{background:#f0b446}.ht .t-pu{background:#b98cff}
+/* Header menu: a glow under the link you hover, in the site colours */
+.menu a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#7c8cff,#b98cff);box-shadow:0 0 14px 2px rgba(124,140,255,.7);opacity:0;transform:scaleX(.3);transition:opacity .25s,transform .25s}
+.menu a:hover:after,.menu a[aria-current]:after{opacity:1;transform:scaleX(1)}
+/* Dropdowns match the other boxes everywhere */
+select.inp,select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239aa3bd' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;padding-right:42px;cursor:pointer}
+select.inp{background-color:var(--panel);color:inherit}
+.refbox{font-size:15px;color:var(--mute)}.refbox b{display:inline-block;margin-left:8px;font:700 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--ink);padding:8px 12px;border-radius:10px;background:rgba(124,140,255,.14);border:1px solid rgba(124,140,255,.4)}
+/* Client accounts: brief tracker, sign-in link box */
+.brief-t{margin-bottom:14px}
+.track{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin:18px 0 0;padding:0;counter-reset:t}
+.track li{position:relative;text-align:center;font-size:13px;color:var(--dim);padding-top:26px}
+.track li span{position:absolute;top:0;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#1a2036;border:2px solid #2a3150;z-index:1}
+.track li:before{content:"";position:absolute;top:7px;left:-50%;right:50%;height:2px;background:#2a3150}.track li:first-child:before{display:none}
+.track li.done span{background:#46d296;border-color:#46d296}.track li.done:before,.track li.now:before{background:#46d296}
+.track li.now span{background:#7c8cff;border-color:#7c8cff;box-shadow:0 0 0 5px rgba(124,140,255,.22)}.track li.now{color:var(--ink);font-weight:600}.track li.done{color:var(--ink)}
+.qrow{padding:12px 0;border-top:1px solid var(--line)}.qrow:first-child{border-top:0}
+.maglink{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid rgba(124,140,255,.35);border-radius:14px;background:rgba(124,140,255,.06)}
+.or{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.addon.hl{outline:2px solid #7c8cff;box-shadow:0 0 30px rgba(124,140,255,.35)}
+@media (max-width:560px){.track li{font-size:11px}}
+/* Quotes print cleanly as a PDF */
+@media print{body{background:#fff!important;color:#111!important}.nav,.foot,footer,.noprint,#qYes,#qNo,.glow,#cur{display:none!important}.panel,.tbl,.tbl td,.tbl th{background:#fff!important;color:#111!important;border-color:#ddd!important;box-shadow:none!important}.mute,.dim{color:#444!important}a{color:#111!important}.logo .mk path{fill:#111}}
+.ritual{background:linear-gradient(90deg,#9aa6ff,#d0a6ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;letter-spacing:.01em}
+.lseg{display:flex;margin-bottom:22px}.lseg button{flex:1;justify-content:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--ac,#9aa6ff);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lseg button{white-space:nowrap}

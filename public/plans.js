@@ -6,7 +6,7 @@
   function deal() { var st = J.style ? J.style() : {}; if (st.contract_discount_pct != null) disc = +st.contract_discount_pct; if (st.prepaid_months_free != null) free = +st.prepaid_months_free; }
   function priceFor(p) { return term === "contract12" ? Math.round(p * (100 - disc) / 100) : term === "prepaid" ? Math.round(p * (12 - free) / 12) : p; }
   function yearOf(p) { return Math.round(p * (12 - free) / 100) * 100; }
-  function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront (not refundable if you leave early)." : "Pay monthly. Cancel any time with 30 days' notice."; }
+  function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month. No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront. No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice."; }
   var DEMOS = { starter: "https://demo-nails.je-design.co.uk", plus: "https://demo-barber.je-design.co.uk", pro: "https://demo-salon.je-design.co.uk" };
   var FEATS = {
     starter: ["Booking website on your domain", "Online diary and client records", "Consultation forms and patch tests", "Email confirmations", "1 person", "2 website changes a month"],
