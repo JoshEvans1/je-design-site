@@ -817,3 +817,35 @@ input[type=range]{height:30px;cursor:pointer}
 .mdd-m .live span{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:livep 1.8s ease-out infinite}
 @keyframes livep{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 @media (prefers-reduced-motion:reduce){.mdd-m .live span{animation:none}}
+
+/* Home: product showcase under the hero */
+.show{position:relative;max-width:1040px;margin:64px auto 0;height:400px;text-align:left}
+.sh{position:absolute;border:1px solid var(--line2);background:#0d1020;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden}
+.sh-tag{position:absolute;bottom:12px;left:12px;font:700 12px/1 var(--h);letter-spacing:-.01em;background:rgba(7,8,12,.85);border:1px solid var(--line2);color:var(--ink);padding:7px 10px;border-radius:99px}.sh-tag i{font-style:normal;color:#14b8a6}.sh-tag.t-g i{color:#f59e0b}
+.sh-web{left:0;top:20px;width:600px;height:360px;border-radius:16px}
+.sh-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--faint)}.sh-bar b{width:9px;height:9px;border-radius:50%;background:var(--line2)}.sh-bar span{margin-left:10px}
+.sh-site{background:#f6efe9;height:100%;color:#3b2a22;padding:14px 18px}
+.sh-nav{display:flex;align-items:center;gap:12px;font-size:13px}.sh-nav strong{font-family:Georgia,serif;font-size:17px;margin-right:auto}.sh-nav i{width:34px;height:6px;border-radius:3px;background:#d9c6b9}.sh-nav em{font-style:normal;background:#8a5a44;color:#fff;border-radius:99px;padding:5px 11px;font-size:11px}
+.sh-hero{margin-top:26px;display:grid;gap:8px}.sh-hero span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a5a44}.sh-hero strong{font-family:Georgia,serif;font-size:34px;line-height:1.05;font-weight:400}.sh-hero em{font-style:normal;background:#3b2a22;color:#fff;border-radius:99px;padding:8px 14px;font-size:12px;width:max-content;margin-top:6px}
+.sh-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.sh-cards i{height:70px;border-radius:10px;background:linear-gradient(135deg,#e6d3c6,#cfae9b)}
+.sh-phone{left:520px;top:0;width:220px;height:400px;border-radius:30px;border:6px solid #1c2236;background:#0b0e1a;z-index:2}
+.sh-notch{width:70px;height:16px;border-radius:0 0 10px 10px;background:#1c2236;margin:0 auto}
+.sh-app{padding:14px 12px;display:grid;gap:8px;color:var(--ink)}.sh-app strong{font-family:var(--h);font-size:19px}.sh-app small{color:var(--dim);font-size:11px;margin-top:-6px}
+.sh-slot{display:grid;grid-template-columns:38px 1fr auto;gap:6px;align-items:center;font-size:11.5px;background:#121731;border-radius:10px;padding:9px 8px}.sh-slot b{font-weight:600}.sh-slot em{font-style:normal;font-size:9.5px;border:1px solid var(--line2);border-radius:99px;padding:2px 6px;color:var(--mute)}.sh-slot em.ok{border-color:rgba(20,184,166,.5);color:#5eead4}
+.sh-graft{right:0;top:70px;width:300px;height:250px;border-radius:16px;background:#0f1623}
+.sh-g{padding:16px;display:grid;gap:8px;filter:blur(1.5px);opacity:.55}.sh-g strong{font-family:var(--h);font-size:17px;color:#fff}.sh-job{display:flex;gap:10px;font-size:12px;background:#182133;border-radius:10px;padding:10px;border-left:3px solid #f59e0b;color:#cbd2de}
+.sh-soon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);background:#f59e0b;color:#1a1204;font:800 12px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:8px 14px;white-space:nowrap}
+@media (max-width:1060px){.show{height:auto;display:grid;grid-template-columns:1fr 220px;gap:16px;max-width:760px}.sh{position:relative;left:auto;right:auto;top:auto}.sh-web{width:auto;height:340px}.sh-graft{display:none}}
+@media (max-width:640px){.show{grid-template-columns:1fr;justify-items:center}.sh-web{display:none}.sh-phone{height:380px}}
+/* Home: product cards status, short FAQ */
+.prod .live{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:#3ee0b5;vertical-align:middle;margin-left:8px}
+.prod .live span{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:livep 1.8s ease-out infinite}
+.prod .soon{background:var(--pc);color:#1a1204;border:0}
+.qa details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);margin-bottom:10px}.qa summary{font-weight:600;cursor:pointer}.qa details p{color:var(--mute);margin-top:8px}
+
+/* Pricing: JE Booked vs custom switch */
+.pswitch{display:inline-grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px;padding:6px;border:1px solid var(--line2);border-radius:18px;background:rgba(12,15,30,.6)}
+.pswitch a{display:grid;gap:2px;padding:10px 16px;border-radius:13px;text-align:left}.pswitch a b{font-family:var(--h);font-size:16px}.pswitch a b i{font-style:normal;color:#14b8a6}.pswitch a span{font-size:12.5px;color:var(--dim)}
+.pswitch a.on{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line2)}.pswitch a:hover{background:var(--sunk)}
+@media (max-width:560px){.pswitch{grid-template-columns:1fr;width:100%}}
+.price .amt small.pre{font-size:15px;margin-right:4px}
