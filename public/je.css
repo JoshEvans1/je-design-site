@@ -859,3 +859,8 @@ input[type=range]{height:30px;cursor:pointer}
 @media (max-width:900px){.pswitch{grid-template-columns:1fr}}
 
 html{overflow-x:clip}
+
+/* plan cards: all equal until hovered or tapped */
+.card.price{transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.price:focus-within,.card.price:active{border-color:var(--ac);box-shadow:0 0 0 4px rgba(124,140,255,.16),0 24px 60px rgba(124,140,255,.25)}
+@media (hover:hover){.card.price:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 0 0 4px rgba(124,140,255,.16),0 24px 60px rgba(124,140,255,.25)}.card.price:hover .btn{background:var(--ac);border-color:var(--ac);color:#07080c}}

@@ -191,7 +191,7 @@
       '</div></div><div data-pane></div></div></details>';
   }
   // Setup checklist, ticked off as each customer goes live
-  var STEPS = [["call", "Call or brief done"], ["signed", "Quote accepted / signed up"], ["details", "Setup form received"], ["domain", "Domain connected"], ["brand", "Logo and colours on the site"], ["services", "Services, prices and hours added"], ["photos", "Photos and about text added"], ["payments", "Card payments set up (if Studio)"], ["texts", "Texts set up (if they have them)"], ["login", "Owner login sent and walkthrough done"], ["live", "Live and on Google"]];
+  var STEPS = [["call", "Call or brief done"], ["signed", "Quote accepted / signed up"], ["details", "Setup form received"], ["domain", "Domain connected"], ["brand", "Logo and colours on the site"], ["services", "Services, prices and hours added"], ["photos", "Photos and about text added"], ["payments", "Card payments set up (if Max)"], ["texts", "Texts set up (if they have them)"], ["login", "Owner login sent and walkthrough done"], ["live", "Live and on Google"]];
   function checkDone(c) { var k = c.checklist || {}; return STEPS.filter(function (x) { return k[x[0]]; }).length; }
   var PANES = {
     setup: function (c) {
@@ -229,7 +229,7 @@
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
-        '<label class="field"><span>Setup fee £ <span class="dim">(Studio: half price, 75% off on 12 months, free yearly)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
+        '<label class="field"><span>Setup fee £ <span class="dim">(Max: half price, 75% off on 12 months, free yearly)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
         '<label class="field"><span>Start date</span><input class="inp" type="date" name="start_date" value="' + (c.start_date || "") + '"></label>' +
         '<label class="field"><span>Contract end</span><input class="inp" type="date" name="contract_end" value="' + (c.contract_end || "") + '"></label>' +
         '<label class="field"><span>Next payment date</span><input class="inp" type="date" name="next_payment_date" value="' + (c.next_payment_date || "") + '"></label>' +
@@ -510,7 +510,7 @@
       '<label class="field"><span>Their email</span><input class="inp" name="to_email" type="email" value="' + esc(x.to_email) + '"></label>' +
       '<label class="field"><span>Valid until</span><input class="inp" type="date" name="valid_until" value="' + (x.valid_until || "") + '"></label></div>' +
       '<div class="scroll"><table class="tbl" id="qItems"><thead><tr><th>Item</th><th style="width:90px">Qty</th><th style="width:140px">Price £</th><th style="width:110px">Total</th><th style="width:60px"></th></tr></thead><tbody>' +
-      x.items.map(itemRow).join("") + '</tbody></table></div><div class="row between"><button type="button" class="btn sm" id="qAdd">+ Add a line</button> <button type="button" class="btn sm" data-qdisc="contract">Setup (12-month)</button> <button type="button" class="btn sm" data-qdisc="annual">Setup (yearly)</button><label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="qPro"> Studio plan</label> <button type="button" class="btn sm" data-qdisc="monthly">Setup (monthly)</button><b id="qTot" style="font-family:var(--h);font-size:24px"></b></div>' +
+      x.items.map(itemRow).join("") + '</tbody></table></div><div class="row between"><button type="button" class="btn sm" id="qAdd">+ Add a line</button> <button type="button" class="btn sm" data-qdisc="contract">Setup (12-month)</button> <button type="button" class="btn sm" data-qdisc="annual">Setup (yearly)</button><label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="qPro"> Max plan</label> <button type="button" class="btn sm" data-qdisc="monthly">Setup (monthly)</button><b id="qTot" style="font-family:var(--h);font-size:24px"></b></div>' +
       '<div class="form2"><label class="field"><span>Deposit %</span><input class="inp" type="number" name="deposit_pct" min="0" max="100" value="' + x.deposit_pct + '"></label><label class="field"><span>Then monthly £ (optional)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(x.monthly_pence) + '"></label>' +
       '<label class="field full"><span>Notes they\'ll see (what\'s included, timings…)</span><textarea class="inp" name="notes">' + esc(x.notes) + "</textarea></label></div>" +
       (link ? '<div class="banner info row between">Their link: <a class="link" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a><a class="btn sm" href="' + esc(link) + '&print=1" target="_blank" rel="noopener">View / save as PDF</a></div>' : "") +
@@ -529,7 +529,7 @@
       var tr = $$("#qItems tbody tr", f).filter(function (r) { return /^setup/i.test($('[data-k="desc"]', r).value); })[0];
       if (!tr) { $("#qItems tbody").insertAdjacentHTML("afterbegin", itemRow({ desc: "Setup", qty: 1, pence: full })); tr = $("#qItems tbody tr"); }
       $('[data-k="pence"]', tr).value = pounds(Math.round(full * (100 - pct) / 100));
-      $('[data-k="desc"]', tr).value = "Setup: branding, domain, loading your services and photos, moving your clients over, testing and a walkthrough" + (pct ? " (" + (pct >= 100 ? "free" : pct + "% off") + " with " + (pro ? "Studio" : "your plan") + (term === "prepaid" ? " paid yearly" : term === "contract12" ? " on a 12-month contract" : "") + ", usually " + money(full) + ")" : "");
+      $('[data-k="desc"]', tr).value = "Setup: branding, domain, loading your services and photos, moving your clients over, testing and a walkthrough" + (pct ? " (" + (pct >= 100 ? "free" : pct + "% off") + " with " + (pro ? "Max" : "your plan") + (term === "prepaid" ? " paid yearly" : term === "contract12" ? " on a 12-month contract" : "") + ", usually " + money(full) + ")" : "");
       tot(); J.toast(pct ? (pct >= 100 ? "Setup free" : pct + "% setup discount applied") : "Full setup price"); }; });
     $("#qAdd") && ($("#qAdd").onclick = function () { $("#qItems tbody").insertAdjacentHTML("beforeend", itemRow({ desc: "", qty: 1, pence: 0 })); });
     f.addEventListener("click", function (e) { if (e.target.closest("[data-rm]")) { e.target.closest("tr").remove(); tot(); } });
@@ -601,7 +601,7 @@
       D.plans.map(function (p) { return '<div class="form2 planrow" data-plan="' + p.id + '"><label class="field"><span>Name</span><input class="inp" data-k="name" value="' + esc(p.name) + '"></label><label class="field"><span>£ per month</span><input class="inp" data-k="price" value="' + pounds(p.monthly_pence) + '"></label><label class="field"><span>Website changes a month</span><input class="inp" data-k="edits_per_month" type="number" min="0" max="50" value="' + (p.edits_per_month == null ? "" : p.edits_per_month) + '"></label><label class="field"><span>Staff included</span><input class="inp" data-k="max_staff" type="number" min="1" max="500" value="' + (p.max_staff || "") + '" placeholder="No limit"></label><label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" data-k="is_public"' + (p.is_public ? " checked" : "") + "> Show on website</label><label class=\"field full\"><span>Description</span><input class=\"inp\" data-k=\"blurb\" value=\"" + esc(p.blurb) + '"></label></div>'; }).join("") +
         '<div class="row"><button class="btn pri">Save plans</button></div>') + "</form>" +
       // What's in each plan: one switch per feature per plan
-      '<form id="featF">' + sec("feats", "What's in each plan", "Switch features on or off for Solo, Team and Studio",
+      '<form id="featF">' + sec("feats", "What's in each plan", "Switch features on or off for Solo, Team and Max",
         '<p class="dim small" style="margin:0">This is what a customer gets when you put them on a plan. Paid add-ons (texts, accountant reports, hiding the badge) are set on each customer.</p>' +
         '<div class="scroll"><table class="pm"><thead><tr><th></th>' + D.plans.map(function (p) { return "<th>" + esc(p.name) + "</th>"; }).join("") + "</tr></thead><tbody>" +
         FGROUPS.filter(function (g) { return g[0] !== "Add-ons"; }).map(function (g) {

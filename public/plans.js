@@ -7,7 +7,7 @@
   function deal() { var st = J.style ? J.style() : {}; if (st.contract_discount_pct != null) disc = +st.contract_discount_pct; if (st.prepaid_months_free != null) free = +st.prepaid_months_free; if (st.setup_fee_pence != null) setup = +st.setup_fee_pence; if (st.setup_disc_contract_pct != null) sdC = +st.setup_disc_contract_pct; if (st.setup_disc_annual_pct != null) sdA = +st.setup_disc_annual_pct; }
   function setupLine() {
     var fs = function (p) { var v = J.setupFee(p, term); return v ? "from " + J.money(v) : "free"; };
-    return term === "monthly" ? " Setup from " + J.money(setup) + " one-off, or half price on Studio: " + fs("pro") + "." : " Setup on Solo and Team: " + fs("plus") + " (usually " + J.money(setup) + "). On Studio: " + fs("pro") + ".";
+    return term === "monthly" ? " Setup from " + J.money(setup) + " one-off, or half price on Max: " + fs("pro") + "." : " Setup on Solo and Team: " + fs("plus") + " (usually " + J.money(setup) + "). On Max: " + fs("pro") + ".";
   }
   function priceFor(p) { return term === "contract12" ? Math.round(p * (100 - disc) / 100) : term === "prepaid" ? Math.round(p * (12 - free) / 12) : p; }
   function yearOf(p) { return Math.round(p * (12 - free) / 100) * 100; }
@@ -24,13 +24,13 @@
       var m = priceFor(p.monthly_pence);
       var hot = p.id === "plus";
       var feats = FEATS[p.id];
-      return '<div class="card price' + (hot ? " hot" : "") + ' reveal in"><strong class="h3' + (hot ? ' row between' : "") + '">' + J.esc(p.name) + (hot ? ' <span class="chip-solid">Most popular</span>' : "") + "</strong>" +
+      return '<div class="card price reveal in"><strong class="h3' + (hot ? ' row between' : "") + '">' + J.esc(p.name) + (hot ? ' <span class="chip-solid">Most popular</span>' : "") + "</strong>" +
         '<span class="amt">' + J.money(m) + "<small>/month</small>" + (m !== p.monthly_pence ? '<span class="was">' + J.money(p.monthly_pence) + "</span>" : "") + "</span>" +
         (term === "prepaid" ? '<p class="small dim" style="margin:-6px 0 0">' + J.money(yearOf(p.monthly_pence)) + " a year, paid upfront</p>" : "") +
         "<p>" + J.esc(p.blurb) + "</p>" +
         (full && feats ? "<ul>" + feats.map(function (f) { return "<li>" + J.esc(f === "{SETUP_HALF}" ? "Setup half price, 75% off on a 12-month contract, free if you pay yearly" : f) + "</li>"; }).join("") + "</ul>" : "") +
         (DEMOS[p.id] ? '<a class="link small" href="' + DEMOS[p.id] + '" target="_blank" rel="noopener">Try the ' + J.esc(p.name) + ' demo →</a>' : "") +
-        (full ? '<a href="call.html?plan=' + encodeURIComponent(p.id) + '" class="btn' + (hot ? " pri" : "") + '" style="margin-top:auto">Get started</a>' : "") + "</div>";
+        (full ? '<a href="call.html?plan=' + encodeURIComponent(p.id) + '" class="btn" style="margin-top:auto">Get started</a>' : "") + "</div>";
     }).join("");
     if (J.fx) J.fx();
   }
@@ -54,7 +54,7 @@
   var DEF = { // used until the live plans load (and if they can't)
     starter: { name: "Solo", monthly_pence: 2900, max_staff: 1, edits_per_month: 2, features: { page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 0, tab_clients: 1, tab_reviews: 0, tab_services: 1, payments: 0, staff_accounts: 0, phone_calendar: 0, app: 0, forms: 1, rebooking: 0, waitlist: 0, vouchers: 0, packages: 0, offers: 0, colours: 0, loyalty: 0, staff_pay: 0, refer: 0, photos: 0, shop: 0, insights: 1, noshow: 0, take_payments: 1 } },
     plus: { name: "Team", monthly_pence: 4500, max_staff: 3, edits_per_month: 3, features: { page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 0, staff_accounts: 1, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 1, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 0, take_payments: 1 } },
-    pro: { name: "Studio", monthly_pence: 6500, max_staff: 20, edits_per_month: 4, features: { reports: 1, texts: 1, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 1, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 1, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } }
+    pro: { name: "Max", monthly_pence: 6500, max_staff: 20, edits_per_month: 4, features: { reports: 1, texts: 1, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 1, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 1, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } }
   };
   // [label, what it means, feature key | function(plan) giving true/false/text]
   var ROWS = [
@@ -67,7 +67,7 @@
       ["“Powered by JE Design” badge", "Small badge in the corner", function (p) { return p.id === "starter" ? "Shown · £2 to remove" : "None"; }]]],
     ["Diary & team", [
       ["Online diary and client records", "On your phone, tablet or laptop", "tab_clients"],
-      ["People taking bookings", "Each with their own diary", function (p) { return p.max_staff ? (p.max_staff === 1 ? "Just you" : "Up to " + p.max_staff) : "No limit"; }],
+      ["People taking bookings", "Each with their own diary", function (p) { return p.max_staff ? (p.max_staff === 1 ? "1 person" : "Up to " + p.max_staff) : "No limit"; }],
       ["Staff logins", "Everyone sees their own day", "staff_accounts"],
       ["Phone calendar sync", "Bookings appear in your iPhone or Android calendar", "phone_calendar"],
       ["Your own app", "Your diary on your home screen", "app"],
