@@ -11,9 +11,9 @@
   function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month." + setupLine() + " No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront." + setupLine() + " No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice." + setupLine(); }
   var DEMOS = { starter: "https://demo-nails.je-design.co.uk", plus: "https://demo-barber.je-design.co.uk", pro: "https://demo-salon.je-design.co.uk" };
   var FEATS = {
-    starter: ["Every feature, for one person", "Booking website on your domain", "Online diary and client records", "Card payments, deposits and no-show protection", "Reviews, gallery and your own colours", "Vouchers, packages, offers and stamp cards", "Waiting list and rebooking reminders", "Shop, consultation forms and client photos", "Phone calendar sync and your own app", "Text reminders: +£10/month", "2 website changes a month", "Small “Powered by JE Design” badge (remove for £2/month)"],
-    plus: ["Everything in Solo", "Up to 4 people: you plus 3 staff", "Staff logins: everyone sees their own day", "Team pay: commission, wages, tips and chair rent", "50 text reminders a month included", "3 website changes a month", "Small “Powered by JE Design” badge (remove for £2/month)"],
-    pro: ["Everything in Team", "Up to 10 people", "150 text reminders a month included", "Accountant reports included (worth £5/month)", "{SETUP_HALF}", "4 website changes a month", "No JE Design badge"]
+    starter: ["Every feature, for one person", "Booking website on your domain", "Online diary and client records", "Card payments, deposits and no-show protection", "Reviews, gallery and your own colours", "Vouchers, packages, offers and stamp cards", "Waiting list and rebooking reminders", "Shop, consultation forms and client photos", "Phone calendar sync and your own app", "30 text reminders a month included", "Accountant reports", "2 website changes a month", "Small “Powered by JE Design” badge (remove for £2/month)"],
+    plus: ["Everything in Solo", "Up to 4 people: you plus 3 staff", "Staff logins: everyone sees their own day", "Team pay: commission, wages, tips and chair rent", "100 text reminders a month included", "3 website changes a month"],
+    pro: ["Everything in Team", "Up to 10 people", "Staff logins and team pay for everyone", "250 text reminders a month included", "4 website changes a month"]
   };
   function draw() {
     if (!plans) return; deal();
@@ -49,8 +49,8 @@
   // ===== Compare plans: features down the side, plans across the top =====
   var MX = document.getElementById("planMatrix");
   var DEF = { // used until the live plans load (and if they can't)
-    starter: { name: "Solo", monthly_pence: 2900, max_staff: 1, edits_per_month: 2, features: { texts: 0, reports: 0, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 0, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 0, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } },
-    plus: { name: "Team", monthly_pence: 4500, max_staff: 4, edits_per_month: 3, features: { texts: 1, reports: 0, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 1, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 1, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } },
+    starter: { name: "Solo", monthly_pence: 2900, max_staff: 1, edits_per_month: 2, features: { texts: 1, reports: 1, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 0, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 0, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } },
+    plus: { name: "Team", monthly_pence: 4500, max_staff: 4, edits_per_month: 3, features: { texts: 1, reports: 1, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 1, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 1, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } },
     pro: { name: "Max", monthly_pence: 6500, max_staff: 10, edits_per_month: 4, features: { texts: 1, reports: 1, page_gallery: 1, page_about: 1, page_services: 1, home_reviews: 1, tab_clients: 1, tab_reviews: 1, tab_services: 1, payments: 1, staff_accounts: 1, phone_calendar: 1, app: 1, forms: 1, rebooking: 1, waitlist: 1, vouchers: 1, packages: 1, offers: 1, colours: 1, loyalty: 1, staff_pay: 1, refer: 1, photos: 1, shop: 1, insights: 1, noshow: 1, take_payments: 1 } }
   };
   // [label, what it means, feature key | function(plan) giving true/false/text]
@@ -61,7 +61,7 @@
       ["Reviews on your home page", "Star ratings from real clients", "home_reviews"],
       ["Choose your own colours", "Change your theme any time", "colours"],
       ["Website changes done for you", "Text, photos, prices and more", function (p) { return (p.edits_per_month || 0) + " a month"; }],
-      ["“Powered by JE Design” badge", "Small badge in the corner", function (p) { return p.id === "pro" ? "None" : "Shown · £2 to remove"; }]]],
+      ["“Powered by JE Design” badge", "Small badge in the corner", function () { return "Shown · £2 to remove"; }]]],
     ["Diary & team", [
       ["Online diary and client records", "On your phone, tablet or laptop", "tab_clients"],
       ["People taking bookings", "Each with their own diary", function (p) { return p.max_staff ? (p.max_staff === 1 ? "1 person" : "Up to " + p.max_staff) : "No limit"; }],
@@ -81,7 +81,7 @@
     ["Bringing clients back", [
       ["Email confirmations and reminders", "Sent automatically", function () { return true; }],
       ["Free app notifications", "Reminders straight to their phone", function () { return true; }],
-      ["Text reminders", "Sent automatically before each appointment", function (p) { return p.id === "pro" ? "150 a month included" : p.id === "plus" ? "50 a month included" : "+£10/month"; }],
+      ["Text reminders", "Sent automatically before each appointment", function (p) { return (p.id === "pro" ? 250 : p.id === "plus" ? 100 : 30) + " a month included"; }],
       ["Rebook reminders", "A nudge when they're due back", "rebooking"],
       ["Waiting list", "Fills cancellations for you", "waitlist"],
       ["Offers and last-minute gaps", "Fill quiet days, birthday treats, “we miss you”", "offers"],
@@ -93,9 +93,9 @@
       ["Photos when they book", "e.g. their hair before extensions", "photos"],
       ["Client app: My bookings", "Move, cancel and rebook in one tap", function () { return true; }]]],
     ["Extras", [
-      ["Accountant reports", "Takings by month, quarter or tax year", function (p, f) { return f.reports === true || f.reports === 1 ? true : "+£5/month"; }],
+      ["Accountant reports", "Takings by month, quarter or tax year", function () { return true; }],
       ["Setup", "Your site set up and ready to use", function () { return "Free"; }],
-      ["Done-for-you setup", "We load everything and move your clients over", function (p) { return p.id === "pro" ? true : "£149 one-off"; }],
+      ["Done-for-you setup", "We load everything and move your clients over", function () { return "Optional, £149"; }],
       ["New features as we make them", "", function () { return true; }]]]
   ];
   var TICK = '<span class="pmx-y" aria-label="Included"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
@@ -105,7 +105,7 @@
     var L = ["starter", "plus", "pro"].map(function (id) { var x = (live || []).filter(function (p) { return p.id === id; })[0]; var d = DEF[id]; x = x ? Object.assign({}, d, x, { features: Object.assign({}, d.features, x.features || {}) }) : Object.assign({ id: id }, d); x.id = id; return x; });
     var cell = function (row, p) { var f = p.features || {}, v = typeof row[2] === "function" ? row[2](p, f) : f[row[2]] !== false && f[row[2]] !== 0; return v === true ? TICK : v === false ? CROSS : '<span class="pmx-t">' + J.esc(v) + "</span>"; };
     MX.innerHTML = '<table class="pmx-t1"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"></colgroup><thead><tr><th class="pmx-f"><span class="sr">Feature</span></th>' + L.map(function (p) {
-      return '<th class="pmx-p' + (p.id === "plus" ? " hot" : p.id === "pro" ? " top" : "") + '"><div class="pmx-ph">' + (p.id === "plus" ? '<span class="pmx-pop">Most popular</span>' : p.id === "pro" ? '<span class="pmx-pop pro">Biggest teams</span>' : "") + "<b>" + J.esc(p.name) + '</b><span class="pmx-pr">' + J.money(p.monthly_pence) + "<small>/mo</small></span></div></th>";
+      return '<th class="pmx-p' + (p.id === "plus" ? " hot" : p.id === "pro" ? " top" : "") + '"><div class="pmx-ph">' + (p.id === "plus" ? '<span class="pmx-pop">Most popular</span>' : p.id === "pro" ? '<span class="pmx-pop pro">Up to 10 people</span>' : "") + "<b>" + J.esc(p.name) + '</b><span class="pmx-pr">' + J.money(p.monthly_pence) + "<small>/mo</small></span></div></th>";
     }).join("") + "</tr></thead><tbody>" + ROWS.map(function (g) {
       return '<tr class="pmx-g"><th colspan="4">' + J.esc(g[0]) + "</th></tr>" + g[1].map(function (r) {
         return '<tr><th class="pmx-f"><b>' + J.esc(r[0]) + "</b>" + (r[1] ? "<small>" + J.esc(r[1]) + "</small>" : "") + "</th>" + L.map(function (p) { return '<td class="' + (p.id === "plus" ? "hot" : p.id === "pro" ? "top" : "") + '">' + cell(r, p) + "</td>"; }).join("") + "</tr>";

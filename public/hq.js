@@ -15,7 +15,7 @@
     ["Getting paid", [["take_payments", "QR code and text link payments", "Clients pay on their phone, with tips"], ["payments", "Card machine and deposits", "Stripe card reader, deposits and payment requests"], ["noshow", "No-show protection", "Saved card, with a fee if they don't turn up"], ["vouchers", "Gift vouchers", "Sell and use gift vouchers"], ["packages", "Packages", "Courses of treatments"], ["shop", "Shop", "Sell products, collected in the salon"]]],
     ["Bringing clients back", [["texts", "Text messages", "Confirmations and reminders by text"], ["rebooking", "Rebook reminders", "A nudge when they're due back"], ["waitlist", "Waiting list", "Clients join a list when a day is full"], ["offers", "Offers", "Gap offers and offers to clients"], ["loyalty", "Stamp card", "Money off every few visits"], ["refer", "Refer a friend", "Both get money off"]]],
     ["Clients", [["forms", "Consultation forms", "Forms and patch tests before their visit"], ["photos", "Photos when booking", "Clients add a photo when they book"]]],
-    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide \u201cPowered by JE Design\u201d", "Paid add-on (Solo and Team)", 1]]]
+    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide \u201cPowered by JE Design\u201d", "Paid add-on (any plan)", 1]]]
   ];
   var FEATS = []; FGROUPS.forEach(function (g) { g[1].forEach(function (x) { FEATS.push(x); }); });
   function featOn(fe, x) { return x[3] ? fe[x[0]] === true : fe[x[0]] !== false; }
@@ -225,7 +225,7 @@
         '<label class="field"><span>Extra discount %</span><input class="inp" name="discount_pct" type="number" min="0" max="100" value="' + c.discount_pct + '"></label>' +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="texts_addon"' + (c.texts_addon ? " checked" : "") + "> Texts add-on</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="reports_addon"' + (c.reports_addon ? " checked" : "") + "> Reports add-on (£5)</label>" +
-        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2, Solo / Team)</label>" +
+        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
@@ -327,8 +327,8 @@
       ((st.files || []).length ? '<div class="row" style="flex-wrap:wrap;gap:10px">' + st.files.map(function (f, i) { return urls[i] ? '<a href="' + esc(urls[i]) + '" target="_blank" rel="noopener" class="setupfile" title="' + esc(f.name) + '">' + (/\.pdf$/i.test(f.path) ? '<span>PDF</span>' : '<img src="' + esc(urls[i]) + '" alt="' + esc(f.name) + '">') + "<small>" + esc(f.kind === "logo" ? "Logo" : f.kind === "prices" ? "Price list" : "Photo") + "</small></a>" : ""; }).join("") + "</div>" : "");
   }
   // What a plan (plus their paid add-ons) gives a customer
-  // Texts included: Team 50 a month, Max 150. The £10 add-on takes anyone to 150 (Team: 200).
-  function smsCap(id, addon) { return (id === "pro" ? 150 : id === "plus" ? 50 : 0) + (addon ? 150 : 0) || 150; }
+  // Texts included: Solo 30, Team 100, Max 250 a month. The £10 add-on adds 150 more.
+  function smsCap(id, addon) { return (id === "pro" ? 250 : id === "plus" ? 100 : 30) + (addon ? 150 : 0); }
   function planFeats(c, p) { if (!p) return null; return Object.assign({}, p.features || {}, { texts: !!c.texts_addon || (p.features || {}).texts === true, reports: !!c.reports_addon || (p.features || {}).reports === true, no_badge: !!c.nobadge_addon }); }
   // Live-on-Google dot: green and pulsing when showing on Google, red when hidden
   // Site up / down dot, same style

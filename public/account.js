@@ -235,9 +235,9 @@
     var box = J.$("#addons"); if (!box || free()) return;
     var r = await J.sb.rpc("my_addons"), a = (r && r.data) || {}, pf = a.plan_features || {};
     var X = [
-      ["texts", "Text reminders", "Around 150 texts a month: confirmations, reminders and review requests.", a.texts_pence == null ? 1000 : a.texts_pence, !!a.texts, pf.texts === true],
+      ["texts", "More text reminders", "150 extra texts a month, on top of the " + ({ starter: 30, plus: 100, pro: 250 }[a.plan] || 30) + " your plan includes.", a.texts_pence == null ? 1000 : a.texts_pence, !!a.texts, false],
       ["reports", "Accountant reports", "Month, quarter and tax-year totals, online vs in-salon payments, vouchers and packages, ready for your accountant.", a.price_pence == null ? 500 : a.price_pence, !!a.reports, pf.reports === true],
-      ["nobadge", "Remove “Powered by JE Design”", "Hides the small badge in the corner of your website.", a.nobadge_pence == null ? 200 : a.nobadge_pence, !!a.nobadge, a.plan !== "starter"]
+      ["nobadge", "Remove “Powered by JE Design”", "Hides the small badge in the corner of your website.", a.nobadge_pence == null ? 200 : a.nobadge_pence, !!a.nobadge, false]
     ];
     box.innerHTML = '<h2 class="h3" style="margin:24px 0 4px">Your extras</h2><p class="dim small" style="margin:0 0 12px">Switch extras on or off any time. Changes show on your next bill and on your website straight away.</p>' +
       X.map(function (x) {
