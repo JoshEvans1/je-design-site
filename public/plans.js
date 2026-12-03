@@ -5,7 +5,7 @@
   var full = box.id === "plans", term = "monthly", plans = null, disc = 10, free = 2, setup = 14900, texts = 1000;
   var sdC = 25, sdA = 50;
   function deal() { var st = J.style ? J.style() : {}; if (st.contract_discount_pct != null) disc = +st.contract_discount_pct; if (st.prepaid_months_free != null) free = +st.prepaid_months_free; if (st.setup_fee_pence != null) setup = +st.setup_fee_pence; if (st.setup_disc_contract_pct != null) sdC = +st.setup_disc_contract_pct; if (st.setup_disc_annual_pct != null) sdA = +st.setup_disc_annual_pct; }
-  function setupLine() { var pct = term === "contract12" ? sdC : term === "prepaid" ? sdA : 0, p = Math.round(setup * (100 - pct) / 100); return pct ? " Setup " + pct + "% off: from " + J.money(p) + " (usually " + J.money(setup) + ")." : " Setup from " + J.money(setup) + "."; }
+  function setupLine() { var pct = term === "contract12" ? sdC : term === "prepaid" ? sdA : 0, p = Math.round(setup * (100 - pct) / 100), half = J.money(Math.round(setup / 2)); return pct ? " Setup on Starter and Plus is " + pct + "% off: from " + J.money(p) + " instead of " + J.money(setup) + ". On Pro it's half price: from " + half + "." : " Setup from " + J.money(setup) + " one-off, or from " + half + " on Pro."; }
   function priceFor(p) { return term === "contract12" ? Math.round(p * (100 - disc) / 100) : term === "prepaid" ? Math.round(p * (12 - free) / 12) : p; }
   function yearOf(p) { return Math.round(p * (12 - free) / 100) * 100; }
   function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month." + setupLine() + " No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront." + setupLine() + " No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice." + setupLine(); }
@@ -13,10 +13,10 @@
   var FEATS = {
     starter: ["Booking website on your domain", "Online diary and client records", "Consultation forms and patch tests", "Email confirmations", "Card payments by QR code or text link, with tips", "Owner insights: busiest times, top treatments, ideas", "Client app: My bookings, rebooking and free notifications", "1 person", "2 website changes a month", "Small “Powered by JE Design” badge (remove for £2/month)"],
     plus: ["Everything in Starter", "Up to 3 staff", "Reviews, with a nudge to Google", "Waiting list and rebooking reminders", "Gift vouchers, packages and offers", "Stamp card loyalty", "Refer a friend: both get money off", "Shop: sell aftercare online, collect in salon", "Photos from clients when they book", "Team pay: commission, wages, tips and chair rent", "Birthday, “we miss you” and last-minute gap offers", "Phone calendar sync and your own app", "Choose your own colours", "No JE Design badge", "3 website changes a month"],
-    pro: ["Everything in Plus", "Up to 20 staff", "Card machine payments, with tips on the machine", "No-show protection with saved cards", "Deposits and payment requests", "Sell vouchers and packages online", "150 text reminders a month included (worth £10/month)", "Accountant reports included (worth £5/month)", "Half-price setup", "4 website changes a month", "Every new feature we make"]
+    pro: ["Everything in Plus", "Up to 20 staff", "Card machine payments, with tips on the machine", "No-show protection with saved cards", "Deposits and payment requests", "Sell vouchers and packages online", "150 text reminders a month included (worth £10/month)", "Accountant reports included (worth £5/month)", "{SETUP_HALF}", "4 website changes a month", "Every new feature we make"]
   };
   function draw() {
-    if (!plans) return;
+    if (!plans) return; deal();
     box.innerHTML = plans.map(function (p, i) {
       var m = priceFor(p.monthly_pence);
       var hot = p.id === "plus";
@@ -25,14 +25,14 @@
         '<span class="amt">' + J.money(m) + "<small>/month</small>" + (m !== p.monthly_pence ? '<span class="was">' + J.money(p.monthly_pence) + "</span>" : "") + "</span>" +
         (term === "prepaid" ? '<p class="small dim" style="margin:-6px 0 0">' + J.money(yearOf(p.monthly_pence)) + " a year, paid upfront</p>" : "") +
         "<p>" + J.esc(p.blurb) + "</p>" +
-        (full && feats ? "<ul>" + feats.map(function (f) { return "<li>" + J.esc(f) + "</li>"; }).join("") + "</ul>" : "") +
+        (full && feats ? "<ul>" + feats.map(function (f) { return "<li>" + J.esc(f === "{SETUP_HALF}" ? "Half-price setup: from " + J.money(Math.round(setup / 2)) : f) + "</li>"; }).join("") + "</ul>" : "") +
         (DEMOS[p.id] ? '<a class="link small" href="' + DEMOS[p.id] + '" target="_blank" rel="noopener">Try the ' + J.esc(p.name) + ' demo →</a>' : "") +
         (full ? '<a href="call.html?plan=' + encodeURIComponent(p.id) + '" class="btn' + (hot ? " pri" : "") + '" style="margin-top:auto">Get started</a>' : "") + "</div>";
     }).join("");
     if (J.fx) J.fx();
   }
   J.sb.from("hq_plans").select("id,name,monthly_pence,blurb,features,max_staff,edits_per_month").eq("is_public", true).order("sort").then(function (r) {
-    if (r.data && r.data.length) { plans = r.data; draw(); matrix(r.data); }
+    if (r.data && r.data.length) { plans = r.data; draw(); matrix(r.data); } var tn = document.getElementById("termNote"); if (tn) { deal(); tn.textContent = noteFor(); }
   });
   var tg = document.getElementById("termToggle");
   if (tg) tg.addEventListener("click", function (e) {
@@ -94,7 +94,7 @@
       ["Client app: My bookings", "Move, cancel and rebook in one tap", function () { return true; }]]],
     ["Extras", [
       ["Accountant reports", "Takings by month, quarter or tax year", function (p, f) { return f.reports === true || f.reports === 1 ? true : "+£5/month"; }],
-      ["Setup and moving your clients over", "We do it all for you", function (p) { return p.id === "pro" ? "Half price" : "From £149"; }],
+      ["Setup and moving your clients over", "We do it all for you", function (p) { deal(); return p.id === "pro" ? "From " + J.money(Math.round(setup / 2)) + " (half price)" : "From " + J.money(setup); }],
       ["New features as we make them", "", function (p) { return p.id === "pro" ? true : p.id === "plus" ? "Most" : "Some"; }]]]
   ];
   var TICK = '<span class="pmx-y" aria-label="Included"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';

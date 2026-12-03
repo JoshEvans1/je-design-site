@@ -19,7 +19,8 @@
     var max = Math.max.apply(null, rows.map(function (r) { return r[1] || 0; }));
     $("#cOut").innerHTML = rows.map(function (r) { return '<div class="cmp-row' + (r[3] ? " me" : "") + '"><span class="cn"><b>' + r[0] + "</b><small>" + r[2] + '</small></span><span class="cb"><i style="width:' + (r[1] ? Math.max(3, Math.round(r[1] / max * 100)) : 0) + '%"></i></span><b class="cv">' + (r[1] == null ? "Quoted" : J.money(r[1]) + "<small>/mo</small>") + "</b></div>"; }).join("");
     var mine = rows[0][1], others = rows.slice(1).map(function (r) { return r[1]; }), avg = others.reduce(function (a, b) { return a + b; }, 0) / others.length;
-    $("#cSave").textContent = mine ? "That's about " + J.money(Math.max(0, Math.round((avg - mine) * 12 / 100)) * 100) + " a year less than the average of the others, for a team of " + k + "." : "For more than 20 people we'll quote a custom plan.";
+    var save = Math.round((avg - mine) * 12 / 100) * 100;
+    $("#cSave").textContent = !mine ? "For more than 20 people we'll quote a custom plan." : save >= 1000 ? "That's about " + J.money(save) + " a year less than the average of the others, " + (k === 1 ? "for one person." : "for a team of " + k + ".") : "About the same as the others, but with your own website, your own name and no commission.";
   }
   [n, nw, av].forEach(function (x) { x.addEventListener("input", draw); });
   draw();
