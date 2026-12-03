@@ -121,6 +121,19 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 #prices .pt li:first-child{color:var(--c2)}
 #prices .btn{margin-top:6px;justify-content:center}
 #prices .fine{font-size:12.5px;color:var(--mute);text-align:center}
+
+/* quick questions */
+#faq .faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:32px auto 0;max-width:1000px;align-items:start}
+#faq details{border:1px solid var(--line);border-radius:16px;padding:0;background:#fff;transition:border-color .25s,box-shadow .25s}
+#faq details:hover{border-color:#9fd9d2}
+#faq details[open]{border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.10),0 16px 40px rgba(13,148,136,.14)}
+#faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;font-weight:700;font-size:16.5px}
+#faq summary::-webkit-details-marker{display:none}
+#faq .qi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e6f6f4;color:var(--c);flex:none;transition:transform .3s,background .25s,color .25s}
+#faq details[open] .qi{transform:rotate(45deg);background:var(--c);color:#fff}
+#faq details p{margin:0;padding:0 20px 18px;color:var(--mute);font-size:15.5px}
+#faq .sub a{color:var(--c2);font-weight:700}
+@media (max-width:760px){#faq .faq{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -182,10 +195,15 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <section class="sec band" style="padding-top:20px"><div class="wrap"><h2>Booking apps take a cut. We don't.</h2>
 <div class="big3"><div><b>£0</b><span>commission, ever</span></div><div><b>7 days</b><span>free to try</span></div><div><b>£29</b><span>a month, from</span></div></div></div></section>
 
-<section class="sec" id="faq"><div class="wrap"><h2>Quick questions</h2><div class="faq">
-<details><summary>Do you take a cut of my bookings?</summary><p>Never. One monthly price, and card payments go straight to you.</p></details>
-<details><summary>Can you move my clients across?</summary><p>Yes – send us an export and we'll bring your clients and bookings over.</p></details>
-<details><summary>Is there a contract?</summary><p>No. Monthly, cancel any time. Cheaper if you pay yearly.</p></details>
+<section class="sec" id="faq"><div class="wrap"><h2 style="text-align:center">Quick questions</h2><p class="sub" style="text-align:center;margin:8px auto 0">Anything else? <a href="https://je-design.co.uk/call.html">Book a free call</a> and ask us.</p><div class="faq">
+<details><summary><span>Do you take a cut of my bookings?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Never. You pay one monthly price, and card payments go straight into your own bank account.</p></details>
+<details><summary><span>Do I need to be good with tech?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not at all. We set everything up for you, from your logo and colours to your treatments and prices. Then you just use it on your phone.</p></details>
+<details><summary><span>Can you move my clients across?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. Send us your client list from Fresha, Booksy, Treatwell, Timely or a spreadsheet, and we'll usually have you moved over within 48 hours.</p></details>
+<details><summary><span>What about no-shows?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Every plan can take deposits when clients book, and save their card so you can charge a fee if they don't turn up.</p></details>
+<details><summary><span>What if I take on staff later?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Move up to Team or Max whenever you like. Everything carries over, and your new staff get their own logins.</p></details>
+<details><summary><span>Is there a contract?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. Pay monthly and cancel any time. Sign up for 12 months to save 10%, or pay yearly and get 2 months free.</p></details>
+<details><summary><span>What does it cost to get started?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>It's free for 7 days. After that it's your monthly plan, plus a one-off setup from £149 while we do all the work for you. Setup is half price on Max.</p></details>
+<details><summary><span>Who's behind JE Booked?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>JE Design, a small studio in South Wales, UK. When you get in touch you talk to a real person, not a call centre.</p></details>
 </div></div></section>
 
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="https://je-design.co.uk/call.html" style="background:transparent;color:#fff">Book a call</a></div></div></div></section>
