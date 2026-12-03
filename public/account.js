@@ -176,7 +176,7 @@
     },
     messages: function () {
       var m = A.messages || [];
-      return '<div class="panel stack" id="edBox" style="margin-bottom:20px"><p class="dim">Loading…</p></div><div class="panel stack"><div class="thread" id="thr">' + (m.length ? m.map(function (x) { return '<div class="bubble' + (x.from_customer ? " me" : "") + '">' + J.esc(x.body) + "<small>" + (x.from_customer ? "You" : "JE Design") + " · " + new Date(x.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + (x.kind !== "message" ? " · " + x.kind.replace("_", " ") : "") + "</small></div>"; }).join("") : '<p class="dim small">Send us a message about anything: a change to your site, a problem, an idea.</p>') +
+      return '<div class="panel stack" id="edBox" style="margin-bottom:20px"><p class="dim">Loading…</p></div><div class="panel stack"><div class="thread" id="thr">' + (m.length ? m.map(function (x) { return '<div class="bubble' + (x.from_customer ? " me" : "") + '">' + J.esc(x.body) + "<small>" + (x.from_customer ? "You" : "JE Design") + " · " + new Date(x.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + (x.kind && x.kind !== "message" ? " · " + String(x.kind).replace("_", " ") : "") + "</small></div>"; }).join("") : '<p class="dim small">Send us a message about anything: a change to your site, a problem, an idea.</p>') +
         '</div><form id="mForm" class="stack"><label class="field"><span>Message</span><textarea class="inp" name="body" required></textarea></label><div class="row between"><span class="msg" id="mMsg"></span><button class="btn pri">Send</button></div></form></div>';
     },
     plan: function () {
