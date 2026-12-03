@@ -134,6 +134,23 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 #faq details p{margin:0;padding:0 20px 18px;color:var(--mute);font-size:15.5px}
 #faq .sub a{color:var(--c2);font-weight:700}
 @media (max-width:760px){#faq .faq{grid-template-columns:1fr}}
+
+/* footer */
+.bkf{background:var(--dark);color:#9aa5b8;padding:64px 0 28px;font-size:15px;position:relative;overflow:hidden}
+.bkf:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0,rgba(13,148,136,.22),transparent 70%),radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/22px 22px;pointer-events:none}
+.bkf .wrap{display:block;position:relative}
+.bkf-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+.bkf-brand p{margin:12px 0 18px;max-width:320px;line-height:1.55}
+.bkf-col{display:flex;flex-direction:column;gap:10px}
+.bkf-col b{color:#fff;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.bkf a{color:#d7dde8;text-decoration:none}.bkf a:hover{color:#5eead4}
+.bkf .btn.pri{color:#fff}
+.bkf-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid #ffffff1a;font-size:13.5px}
+.bkf-lg{display:flex;gap:18px;flex-wrap:wrap}.bkf-lg i{font-style:normal;color:#7c8cff}
+@media (max-width:860px){.bkf-top{grid-template-columns:1fr 1fr}.bkf-brand{grid-column:1/-1}}
+@media (max-width:330px){.bkf-top{grid-template-columns:1fr}}
+.byje{transition:opacity .3s,transform .3s}.byje.away{opacity:0;transform:translateY(12px);pointer-events:none}
+@media (max-width:640px){.bkf-col{gap:6px}.bkf{padding-bottom:22px}}
 </style>
 </head>
 <body>
@@ -208,7 +225,17 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="https://je-design.co.uk/contact.html" style="background:transparent;color:#fff">Contact us</a></div></div></div></section>
 </main>
+<footer class="bkf"><div class="wrap">
+<div class="bkf-top">
+<div class="bkf-brand"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p>Booking websites for salons, barbers, nails and beauty. No commission, ever.</p><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a></div>
+<div class="bkf-col"><b>JE Booked</b><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Quick questions</a></div>
+<div class="bkf-col"><b>Compare</b><a href="https://je-design.co.uk/plans.html">Compare plans</a><a href="https://je-design.co.uk/compare.html">vs Fresha &amp; Booksy</a><a href="https://je-design.co.uk/pricing.html">Extras &amp; yearly prices</a></div>
+<div class="bkf-col"><b>Help</b><a href="https://je-design.co.uk/contact.html">Contact us</a><a href="https://je-design.co.uk/login.html">Log in</a><a href="https://je-design.co.uk/faq.html">All questions</a></div>
+</div>
+<div class="bkf-bot"><span>© <span id="bkYr">2026</span> JE Design · South Wales, UK</span><span class="bkf-lg"><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a><a href="https://je-design.co.uk">A JE<i>.</i> Design product</a></span></div>
+</div>
 <a class="byje" href="https://je-design.co.uk" aria-label="Powered by JE Design">Powered by <b>JE<i>.</i> Design</b></a></footer>
+<script>document.getElementById("bkYr").textContent=new Date().getFullYear();(function(){var b=document.querySelector(".byje"),f=document.querySelector(".bkf");if(b&&f&&"IntersectionObserver" in window)new IntersectionObserver(function(e){b.classList.toggle("away",e[0].isIntersecting)}).observe(f)})()</script>
 <script>
 // Hero phones change one at a time (never together): the new screen fades in over the old one, no blank gap
 (function () {
