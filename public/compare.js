@@ -2,7 +2,7 @@
 (function () {
   var J = window.JE;
   var $ = J.$, n = $("#cStaff"), nw = $("#cNew"), av = $("#cAvg");
-  var JE = [["Solo", 2900, 1], ["Team", 4500, 3], ["Max", 6500, 10]];
+  var JE = [["Solo", 2900, 1], ["Team", 4500, 4], ["Max", 6500, 10]];
   function je(k) { for (var i = 0; i < JE.length; i++) if (k <= JE[i][2]) return JE[i]; return null; }
   function draw() {
     var k = +n.value, m = +nw.value, a = +av.value * 100, p = je(k);
