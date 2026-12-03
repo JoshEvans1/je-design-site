@@ -797,3 +797,8 @@ fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:1
 @media (max-width:860px){.app{align-content:flex-start}.app .side{align-items:center;align-self:flex-start}}
 .card>:first-child,.xcard .xb>:first-child{margin-top:0}
 @media(max-width:600px){.xcard{flex-direction:column;gap:12px}}
+/* Easier tapping on phones */
+input[type=range]{height:30px;cursor:pointer}
+#tAdd{padding:10px 6px;min-height:44px}
+.linkbtn[data-lt]{display:inline-block;padding:10px 2px}
+@media(max-width:700px){.pmx-pop{font-size:10px!important;padding:3px 7px}}
