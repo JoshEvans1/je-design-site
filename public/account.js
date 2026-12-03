@@ -84,14 +84,14 @@
     J.PROJ = P;
     if (!r.data) {
       // Not a customer yet: someone who's sent a brief, booked a call or had a quote
-      J.$("#aWho").textContent = P.business || P.name || "Your account";
+      J.$("#aWho").textContent = P.business || P.name || "Your account"; document.title = "My Account – JE Design";
       J.$$(".side a.tab[data-v]").forEach(function (a) { a.hidden = true; }); J.$("#aTitle").textContent = "Hi" + (P.name ? " " + P.name.split(" ")[0] : "");
       var empty = !(P.briefs || []).length && !(P.quotes || []).length && !(P.calls || []).length;
       view.innerHTML = (empty ? '<div class="panel stack"><span class="pill ok" style="align-self:flex-start">Your account is ready</span><h2 class="h3">What would you like to do first?</h2><p class="mute">Tell us what you need and we\'ll send you ideas and a quote. Everything you send shows up here, with a reference number and a tracker so you can see where it\'s up to.</p></div>' : projects(P)) +
         '<div class="row" style="margin-top:22px;flex-wrap:wrap"><a class="btn pri" href="brief.html">' + (empty ? "Send us a brief" : "Send another brief") + '</a><a class="btn" href="call.html">Book a free call</a><a class="btn" href="index.html#demos">Try the demos</a></div>';
       return;
     }
-    A = r.data; var mo = await J.sb.rpc("my_more"); A.more = (mo && mo.data) || {}; J.$("#aWho").textContent = A.business_name; render(); brand();
+    document.title = "My Account – JE Design"; A = r.data; var mo = await J.sb.rpc("my_more"); A.more = (mo && mo.data) || {}; J.$("#aWho").textContent = A.business_name; render(); brand();
     J.sb.rpc("my_call_request").then(function (q) { var d = q && q.data; if (!d || !d.token || J.$("#aCallReq")) return; var v = J.$("#aView"); if (!v) return; v.insertAdjacentHTML("beforebegin", '<a class="banner info" id="aCallReq" href="call.html?r=' + J.esc(d.token) + '" style="display:block;margin-bottom:18px"><b>We\'d like a quick call with you' + (d.note ? ": " + J.esc(d.note) : "") + '</b> · Pick a time that suits you →</a>'); });
   }
   // Setup tracker for new sites: the same steps we tick off in HQ
