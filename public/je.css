@@ -844,8 +844,16 @@ input[type=range]{height:30px;cursor:pointer}
 .qa details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);margin-bottom:10px}.qa summary{font-weight:600;cursor:pointer}.qa details p{color:var(--mute);margin-top:8px}
 
 /* Pricing: JE Booked vs custom switch */
-.pswitch{display:inline-grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px;padding:6px;border:1px solid var(--line2);border-radius:18px;background:rgba(12,15,30,.6)}
+.pswitch{display:inline-grid;grid-template-columns:repeat(3,auto);gap:8px;margin-top:26px;padding:6px;border:1px solid var(--line2);border-radius:18px;background:rgba(12,15,30,.6)}
 .pswitch a{display:grid;gap:2px;padding:10px 16px;border-radius:13px;text-align:left}.pswitch a b{font-family:var(--h);font-size:16px}.pswitch a b i{font-style:normal;color:#14b8a6}.pswitch a span{font-size:12.5px;color:var(--dim)}
 .pswitch a.on{background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line2)}.pswitch a:hover{background:var(--sunk)}
 @media (max-width:560px){.pswitch{grid-template-columns:1fr;width:100%}}
 .price .amt small.pre{font-size:15px;margin-right:4px}
+.pswitch a.sw-soon b i{color:#f59e0b}.pswitch a.sw-soon em{font:700 9.5px/1 var(--b);letter-spacing:.06em;text-transform:uppercase;font-style:normal;background:#f59e0b;color:#1a1204;border-radius:99px;padding:3px 6px;margin-left:6px;vertical-align:3px}
+.plist{margin-top:30px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.pl-row{display:grid;grid-template-columns:1fr 130px 150px;gap:20px;align-items:center;padding:20px 24px;border-top:1px solid var(--line);transition:background .2s}.pl-row:first-child{border-top:0}.pl-row:hover{background:var(--panel2)}
+.pl-row b{font-family:var(--h);font-size:18px;display:block}.pl-row span{color:var(--dim);font-size:14px}.pl-row em{font-style:normal;color:var(--mute);font-size:14px}
+.pl-row strong{font-family:var(--h);font-size:24px;text-align:right;white-space:nowrap}.pl-row strong small{font:500 13px var(--b);color:var(--dim)}
+.pl-row.care{background:rgba(124,140,255,.06)}
+@media (max-width:700px){.pl-row{grid-template-columns:1fr auto;gap:6px 14px;padding:16px 18px}.pl-row>div{grid-column:1/-1}.pl-row strong{font-size:20px}}
+@media (max-width:900px){.pswitch{grid-template-columns:1fr}}
