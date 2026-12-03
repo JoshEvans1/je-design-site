@@ -9,7 +9,7 @@
     $("#cN").textContent = k; $("#cNewV").textContent = m; $("#cAvgV").textContent = "£" + av.value;
     var fee = function (pct, min) { return m * Math.max(min, Math.round(a * pct)); };
     var rows = [
-      ["JE Design " + (p ? p[0] : "Custom"), p ? p[1] : null, "Flat price. Your own website. No commission.", true],
+      ["JE Booked " + (p ? p[0] : "Custom"), p ? p[1] : null, "Flat price. Your own website. No commission.", true],
       ["Slick", k >= 10 ? Math.max(25000, 2500 * k) : 3700 * k, k >= 10 ? "Supercharged plan" : "Advanced plan, £37 per person"],
       ["Fresha", (k === 1 ? 1495 : 995 * k) + fee(0.2, 400), "£" + (k === 1 ? "14.95" : "9.95 per person") + (m ? " + 20% new-client fees" : "")],
       ["Booksy", Math.round((4000 + 500 * (k - 1)) * 1.2), "£40 + £5 per extra person, shown with VAT added"],
