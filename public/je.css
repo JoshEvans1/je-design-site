@@ -792,3 +792,5 @@ fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:1
 .tu{position:relative;display:block;min-width:0}.tu .inp{width:100%;padding-right:44px}.tu span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--mute);pointer-events:none}
 .tu-l .inp{padding-left:26px;padding-right:10px}.tu-l span{left:12px;right:auto}
 @media(max-width:600px){.tsv-h{display:none}}
+.swipe-hint{display:none;margin:0 0 8px}@media(max-width:700px){.swipe-hint{display:block}.cmp-tbl{min-width:640px}.cmp-tbl td:first-child,.cmp-tbl th:first-child{min-width:150px}}
+@media(max-width:700px){.pmx-t1 tfoot .btn{border-radius:12px;font-size:12px}.pmx-head .lead{margin-top:14px!important}}

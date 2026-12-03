@@ -76,7 +76,7 @@
       ["Deposits and payment requests", "Take money when they book", "payments"],
       ["No-show protection", "Saved card, with a fee if they don't turn up", "noshow"],
       ["Gift vouchers and packages", "Sold in the salon", "vouchers"],
-      ["Sell vouchers and packages online", "Paid by card on your website", function (p, f) { return f.vouchers !== false && f.payments !== false; }],
+      ["Sell vouchers and packages online", "Paid by card on your website", function (p, f) { return [f.vouchers, f.payments].every(function (x) { return x !== false && x !== 0 && x != null; }); }],
       ["Shop", "Sell aftercare online, collected in the salon", "shop"]]],
     ["Bringing clients back", [
       ["Email confirmations and reminders", "Sent automatically", function () { return true; }],
