@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8ecf3;background:radial-gradient(800px 400px at 80% 0,rgba(245,158,11,.22),transparent 70%),#0b0f17;display:flex;flex-direction:column}
-a{color:inherit}.wrap{max-width:720px;margin:0 auto;padding:0 6vw}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 6vw}
 header{padding:24px 0}.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;letter-spacing:-.02em}.logo .mk{height:21px;width:auto;display:block;color:#eef0f7;flex:none}.logo .lw{font-weight:500;color:#9aa3bd}.logo .sep{width:1px;height:20px;background:#2a3548}.logo .gr{font-weight:800;color:#f59e0b}.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:#e8ecf3;border:1px solid #2a3548;background:rgba(18,25,39,.7);border-radius:99px;padding:9px 15px 9px 11px;transition:border-color .2s,background .2s}.back:hover{border-color:#f59e0b;background:#121927}@media (max-width:480px){.back span{display:none}.back{padding:8px 13px 8px 9px}.back:after{content:"Back"}}
 main{flex:1;display:flex;align-items:center;padding:40px 0 60px}
 .pill{display:inline-block;border:1px solid rgba(245,158,11,.5);color:#fbbf24;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;margin-bottom:18px}
@@ -28,15 +28,20 @@ button{min-height:48px;border:0;border-radius:12px;background:#f59e0b;color:#111
 footer{padding:24px 0;font-size:13px;color:#7d889b}
 @media (max-width:560px){.r{grid-template-columns:1fr}}
 .byje{position:fixed;right:12px;bottom:12px;z-index:30;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.88);color:#cbd5e1;font:500 12px/1 Inter,system-ui,sans-serif;text-decoration:none;border-radius:99px;padding:6px 11px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.2);transition:opacity .3s,transform .3s}.byje b{display:inline;color:#fff;font-weight:800;letter-spacing:-.02em}.byje i{font-style:normal;color:#7c8cff}.byje.away{opacity:0;transform:translateY(10px);pointer-events:none}
+main{padding:24px 0 40px}ul{margin-bottom:0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (min-width:900px){.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}h1{font-size:clamp(40px,4.6vw,58px)}p.lede{font-size:17px;margin:16px 0 22px}}
+@media (max-width:899px){.side{margin-top:30px}}
 </style>
 </head>
 <body>
 <header><div class="wrap hd"><a class="logo" href="https://je-design.co.uk" aria-label="JE Design home"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="#7c8cff"/></svg><span class="lw">Design</span><span class="sep" aria-hidden="true"></span><span class="gr">Graft</span></a><a class="back" href="https://je-design.co.uk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Back to JE Design</span></a></div></header>
-<main><div class="wrap">
+<main><div class="wrap grid"><div class="copy">
 <span class="pill">Coming soon</span>
 <h1>The whole trade business, <span>in one app.</span></h1>
 <p class="lede">Jobs, quotes, invoices, certificates, your team and your vans – for sparks, plumbers, scaffolders, builders and every trade in between. From one-man bands to teams of 30.</p>
 <ul><li>Every certificate for your trade, sent to anyone</li><li>Quotes that chase themselves, invoices with pay links</li><li>One price for the whole business – not per person</li></ul>
+</div><div class="side">
 <form id="f" novalidate>
 <b>Get early access</b><span class="small">Leave your details and we'll be in touch when JE Graft opens.</span>
 <div class="r"><input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name"><input name="business" placeholder="Business name" aria-label="Business name"></div>
@@ -46,8 +51,8 @@ footer{padding:24px 0;font-size:13px;color:#7d889b}
 <button id="go">Join the early access list</button><p class="msg" id="m" role="status"></p>
 </form>
 <div class="done" id="done"><b>You're on the list ✓</b><p style="margin:6px 0 0;color:#aab4c5">Thanks – we've emailed you a copy. We'll be in touch as soon as JE Graft opens.</p></div>
-</div></main>
-<footer><div class="wrap">JE Graft by <a href="https://je-design.co.uk">JE Design</a> · South Wales, UK</div></footer>
+</div></div></main>
+<footer><div class="wrap"><span>JE Graft by <a href="https://je-design.co.uk">JE Design</a> · South Wales, UK</span><span>© 2026 JE Design</span></div></footer>
 <a class="byje" href="https://je-design.co.uk" aria-label="Powered by JE Design">Powered by <b>JE<i>.</i> Design</b></a>
 <script>(function(){var b=document.querySelector(".byje"),f=document.querySelector("footer");if(b&&f&&"IntersectionObserver" in window)new IntersectionObserver(function(e){b.classList.toggle("away",e[0].isIntersecting)}).observe(f)})()</script>
 
