@@ -279,8 +279,8 @@ window.JE = (function () {
     return r.data ? { email: r.data } : { error: "That mobile number and password don't match." };
   }
   function isWho(v) { v = String(v || "").trim(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || (v.indexOf("@") < 0 && v.replace(/\D/g, "").length >= 10); }
-  // Setup fee discount for a plan and payment term. Starter/Plus: 25% off on a 12-month contract, 50% off paid yearly.
-  // Pro always gets more: 50% off monthly, 75% off on a 12-month contract, free when paid yearly. HQ settings can change any of these.
+  // Setup fee discount for a plan and payment term. Solo/Team: 25% off on a 12-month contract, 50% off paid yearly.
+  // Studio always gets more: 50% off monthly, 75% off on a 12-month contract, free when paid yearly. HQ settings can change any of these.
   function setupPct(plan, term, st) {
     st = st || style || {}; var n = function (k, d) { return st[k] != null ? +st[k] : d; };
     if (plan === "pro") return term === "contract12" ? n("setup_disc_pro_contract_pct", 75) : term === "prepaid" ? n("setup_disc_pro_annual_pct", 100) : n("setup_disc_pro_pct", 50);
