@@ -134,7 +134,7 @@
     J.$("#cDone").scrollIntoView({ behavior: "smooth", block: "center" });
   };
   sync();
-  if (J.sb) J.sb.rpc("call_info").then(function (r) { if (r.data) { info = r.data; J.$("#cMins").textContent = info.minutes; J.$("#sMins").textContent = info.minutes; } firstFree(); });
+  if (J.sb) J.sb.rpc("call_info").then(function (r) { if (r.data) { info = Object.assign(info, r.data); J.$("#cMins").textContent = info.minutes; J.$("#sMins").textContent = info.minutes; } firstFree(); });
   else drawDays();
 })();
 // WhatsApp: a quick note when it's picked, plus "message us now" if JE Design's WhatsApp number is set
