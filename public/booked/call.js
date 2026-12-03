@@ -22,7 +22,14 @@
   });
   function method() { return (J.$('input[name="method"]:checked') || {}).value || "phone"; }
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function hourOf(t) { return +new Date(t).toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/London" }); }
+  // Visitors outside the UK see times in their own time zone, with UK time beside it
+  var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
+  function lt(t) { return new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
+  var AWAY = !!TZ && TZ !== "Europe/London" && lt(Date.now()) !== J.time(Date.now());
+  function place() { return TZ.split("/").pop().replace(/_/g, " "); }
+  function dshift(t) { var a = new Date(t).toLocaleDateString("en-CA"), b = new Date(t).toLocaleDateString("en-CA", { timeZone: "Europe/London" }); return a > b ? " (next day)" : a < b ? " (day before)" : ""; }
+  function both(t) { return AWAY ? lt(t) + " your time" + dshift(t) + " · " + J.time(t) + " UK time" : J.time(t); }
+  function hourOf(t) { return +new Date(t).toLocaleString("en-GB", AWAY ? { hour: "2-digit", hour12: false } : { hour: "2-digit", hour12: false, timeZone: "Europe/London" }); }
   // Progress, summary card and the phone bar all follow what's been picked
   function sync() {
     var st = pickSlot ? 3 : 2;
@@ -31,10 +38,10 @@
     J.$("#cPhL").textContent = m === "whatsapp" ? "WhatsApp mobile" : m === "phone" ? "Phone we'll ring" : "Phone";
     var sd = J.$("#sDay"), stt = J.$("#sTime");
     sd.textContent = pickDay ? J.day(pickDay, { weekday: "long", day: "numeric", month: "long" }) : "Not picked yet"; sd.className = pickDay ? "" : "dim";
-    stt.textContent = pickSlot ? J.time(pickSlot) : "Not picked yet"; stt.className = pickSlot ? "" : "dim";
+    stt.textContent = pickSlot ? both(pickSlot) : "Not picked yet"; stt.className = pickSlot ? "" : "dim";
     var bar = J.$("#cBar"); bar.hidden = !pickSlot || formSeen || !J.$("#cDone").hidden;
     document.body.classList.toggle("cl-barOn", !bar.hidden);
-    if (pickSlot) { J.$("#bWhen").textContent = J.day(pickDay, { weekday: "short", day: "numeric", month: "short" }) + " · " + J.time(pickSlot); J.$("#bHow").textContent = WAYS[m] + " · " + info.minutes + " min"; }
+    if (pickSlot) { J.$("#bWhen").textContent = J.day(pickDay, { weekday: "short", day: "numeric", month: "short" }) + " · " + (AWAY ? lt(pickSlot) + " (" + J.time(pickSlot) + " UK)" : J.time(pickSlot)); J.$("#bHow").textContent = WAYS[m] + " · " + info.minutes + " min"; }
   }
   var formSeen = false;
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { formSeen = es[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(form);
@@ -82,8 +89,8 @@
   function drawSlots(list) {
     var g = [["Morning", []], ["Afternoon", []], ["Evening", []]];
     list.forEach(function (t) { var hr = hourOf(t); g[hr < 12 ? 0 : hr < 17 ? 1 : 2][1].push(t); });
-    slots.innerHTML = g.filter(function (x) { return x[1].length; }).map(function (x) {
-      return '<div class="cl-tg"><div class="lbl">' + x[0] + '</div><div class="slots">' + x[1].map(function (t) { return '<button type="button" data-t="' + t + '" aria-pressed="' + (t === pickSlot) + '">' + J.time(t) + "</button>"; }).join("") + "</div></div>";
+    slots.innerHTML = (AWAY ? '<p class="dim small tzn">Times are in your time (' + place().replace(/[<>&"]/g, "") + '). UK time underneath.</p>' : "") + g.filter(function (x) { return x[1].length; }).map(function (x) {
+      return '<div class="cl-tg"><div class="lbl">' + x[0] + '</div><div class="slots">' + x[1].map(function (t) { return '<button type="button" data-t="' + t + '" aria-pressed="' + (t === pickSlot) + '">' + (AWAY ? "<b>" + lt(t) + "</b><small>" + J.time(t) + " UK" + (dshift(t) ? " · " + dshift(t).slice(2, -1) : "") + "</small>" : J.time(t)) + "</button>"; }).join("") + "</div></div>";
     }).join("");
   }
   async function getSlots(d) { var r = await J.sb.rpc("call_slots", { d: d }); return r.error ? null : (r.data || []); }
@@ -122,7 +129,7 @@
     go.disabled = false; go.textContent = "Book my call";
     if (r.error) { msg.textContent = r.error.message; if (/taken|gone/i.test(r.error.message)) loadSlots(pickDay); return; }
     J.$("#cBox").hidden = true; J.$("#cDone").hidden = false; sync();
-    J.$("#cWhen").textContent = new Date(pickSlot).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
+    J.$("#cWhen").textContent = new Date(pickSlot).toLocaleString("en-GB", AWAY ? { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" } : { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }) + (AWAY ? " your time (" + J.time(pickSlot) + " UK time)" : "");
     var how = m === "meet" ? "Google Meet video call. The link is in your confirmation email." : m === "whatsapp" ? "We'll video call you on WhatsApp at " + v.phone + "." : "We'll ring you on " + v.phone + ".";
     J.$("#cHow").textContent = how;
     // Add to calendar: Google link, and an .ics file for Apple / Outlook

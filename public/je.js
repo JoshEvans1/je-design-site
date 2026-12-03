@@ -150,7 +150,10 @@ window.JE = (function () {
   // ---- Currency menu: prices are charged in GBP; other currencies are shown as a rough guide ----
   var FX = { GBP: { f: "🇬🇧", n: "Pound", s: "£", r: 1 }, EUR: { f: "🇪🇺", n: "Euro", s: "€", r: 1.17 }, USD: { f: "🇺🇸", n: "US dollar", s: "$", r: 1.27 }, AUD: { f: "🇦🇺", n: "Australian dollar", s: "A$", r: 1.93 }, CAD: { f: "🇨🇦", n: "Canadian dollar", s: "C$", r: 1.74 } };
   function fxLbl(k) { return "<span>" + FX[k].f + '</span><span class="fx-c">' + k + "</span>"; }
-  function fxCur() { var c = "GBP"; try { c = localStorage.getItem("je-cur") || "GBP"; } catch (e) {} return FX[c] ? c : "GBP"; }
+  // Only website & app prices convert: JE Booked is UK-only for now, so its prices stay in pounds
+  var FXP = /^(websites|quote)\.html$/;
+  function fxGuess() { var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {} if (/^Australia\//.test(z)) return "AUD"; if (/^America\/(Toronto|Vancouver|Montreal|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Whitehorse|Yellowknife|Iqaluit)/.test(z)) return "CAD"; if (/^(America|Pacific\/Honolulu)/.test(z)) return "USD"; if (/^Europe\//.test(z) && !/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man|Gibraltar)$/.test(z)) return "EUR"; return "GBP"; }
+  function fxCur() { var c = null; try { c = localStorage.getItem("je-cur"); } catch (e) {} c = c || fxGuess(); return FX[c] ? c : "GBP"; }
   function fxRates() {
     var cached = null; try { cached = JSON.parse(localStorage.getItem("je-fx") || "null"); } catch (e) {}
     if (cached && cached.at > Date.now() - 864e5) { Object.keys(cached.r).forEach(function (k) { if (FX[k]) FX[k].r = cached.r[k]; }); return Promise.resolve(); }
@@ -159,9 +162,10 @@ window.JE = (function () {
       try { localStorage.setItem("je-fx", JSON.stringify({ at: Date.now(), r: j.rates })); } catch (e) {}
     }).catch(function () {});
   }
+  function fxSync() { var c = fxCur(); $$(".fxrow [data-fx]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.fx === c)); }); }
   // Swap every "£123" on the page for the chosen currency (and back again for GBP)
   function fx() {
-    if (document.body.classList.contains("appbody")) return;
+    if (document.body.classList.contains("appbody") || !FXP.test(here())) return;
     var c = FX[fxCur()], main = $("main"); if (!main) return;
     var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) list.push(n);
@@ -175,7 +179,7 @@ window.JE = (function () {
     var b = e.target.closest(".fx-b"), m = $(".fx-m");
     if (b) { var o = m.hidden; m.hidden = !o; b.setAttribute("aria-expanded", o); return; }
     var it = e.target.closest("[data-fx]");
-    if (it) { try { localStorage.setItem("je-cur", it.dataset.fx); } catch (x) {} $(".fx-b").innerHTML = fxLbl(it.dataset.fx); m.hidden = true; fxRates().then(fx); return; }
+    if (it) { try { localStorage.setItem("je-cur", it.dataset.fx); } catch (x) {} var fb = $(".fx-b"); if (fb) fb.innerHTML = fxLbl(it.dataset.fx); if (m) m.hidden = true; fxSync(); fxRates().then(fx); return; }
     if (m && !m.hidden && !e.target.closest(".fx")) m.hidden = true;
   });
   function header() {
@@ -188,7 +192,7 @@ window.JE = (function () {
         var on = n[2].some(function (x) { return x[0] === cur; });
         return '<div class="mdd"><a href="' + n[0] + '"' + (on ? ' aria-current="page"' : "") + ' aria-haspopup="true">' + n[1] + '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="mdd-m">' + n[2].map(function (x) { var c = (x[3] || "") + (cur === x[0] ? " on" : ""); return '<a href="' + x[0] + '"' + (c.trim() ? ' class="' + c.trim() + '"' : "") + "><b>" + x[1] + "</b><small>" + x[2] + "</small></a>"; }).join("") + "</div></div>";
       }).join("") + '<a href="login.html" class="m-only m-login">Log in to your account</a></nav>' +
-      '<div class="acts">' + (document.body.classList.contains("appbody") || !/^(pricing|plans|compare|booking-system|websites|quote)\.html$/.test(cur) ? "" : '<div class="fx"><button type="button" class="btn sm fx-b" aria-haspopup="true" aria-expanded="false" aria-label="Show prices in another currency">' + fxLbl(fxCur()) + '</button><div class="fx-m" hidden role="menu">' + Object.keys(FX).map(function (k) { return '<button type="button" role="menuitem" data-fx="' + k + '">' + FX[k].f + " " + k + " <small>" + FX[k].n + "</small></button>"; }).join("") + '<p>You always pay in pounds (GBP). Other currencies are a rough guide at today\'s rate.</p></div></div>') + '<a href="login.html" class="btn sm hide-m">Log in</a><a href="call.html" class="btn sm pri">Book a call</a>' +
+      '<div class="acts">' + (document.body.classList.contains("appbody") || !FXP.test(cur) ? "" : '<div class="fx"><button type="button" class="btn sm fx-b" aria-haspopup="true" aria-expanded="false" aria-label="Show prices in another currency">' + fxLbl(fxCur()) + '</button><div class="fx-m" hidden role="menu">' + Object.keys(FX).map(function (k) { return '<button type="button" role="menuitem" data-fx="' + k + '">' + FX[k].f + " " + k + " <small>" + FX[k].n + "</small></button>"; }).join("") + '<p>You always pay in pounds (GBP). Other currencies are a rough guide at today\'s rate.</p></div></div>') + '<a href="login.html" class="btn sm hide-m">Log in</a><a href="call.html" class="btn sm pri">Book a call</a>' +
       '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div></div>';
     var bg = $(".burger", h), menu = $("#menu");
     bg.onclick = function () { var o = menu.classList.toggle("open"); bg.setAttribute("aria-expanded", o); };
@@ -199,7 +203,7 @@ window.JE = (function () {
     var f = $("footer[data-je]"); if (!f) return;
     f.className = "foot";
     f.innerHTML = '<div class="wrap">' +
-      '<div><a href="index.html" class="logo" style="margin-bottom:12px"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg><span class="lw">Design</span></a><p class="dim small" style="max-width:260px">Booking websites, business websites and apps, built and looked after in South Wales, UK.</p><span id="footContact" class="fcont"></span><span class="fsoc" data-social hidden></span></div>' +
+      '<div><a href="index.html" class="logo" style="margin-bottom:12px"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg><span class="lw">Design</span></a><p class="dim small" style="max-width:260px">Booking websites, business websites and apps, built and looked after in South Wales, UK, for businesses in the UK and around the world.</p><span id="footContact" class="fcont"></span><span class="fsoc" data-social hidden></span></div>' +
       '<div><h4>Products</h4><a href="https://booked.je-design.co.uk">JE Booked – booking websites</a><a href="https://graft.je-design.co.uk">JE Graft – coming soon</a><a href="index.html#demos">Try a live demo</a><a href="websites.html">Websites &amp; apps</a><a href="websites.html#builds">What we can build</a><a href="pricing.html">JE Booked prices</a><a href="websites.html#prices">Websites &amp; apps prices</a></div>' +
       '<div><h4>Company</h4><a href="about.html">About us</a><a href="work.html">Our work</a><a href="faq.html">FAQ</a><a href="contact.html">Contact us</a></div>' +
       '<div><h4>Get started</h4><a href="trial.html">JE Booked free trial</a><a href="brief.html">Start your brief</a><a href="call.html">Book a free call</a><a href="compare.html">Compare JE Booked</a><a href="login.html">Log in or create an account</a></div>' +
@@ -267,7 +271,7 @@ window.JE = (function () {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     els.forEach(function (e, i) { e.style.transitionDelay = (e.dataset.d || 0) + "ms"; io.observe(e); });
   }
-  function boot() { try { header(); } catch (e) {} try { footer(); } catch (e) {} try { reveals(); } catch (e) {} if (fxCur() !== "GBP") fxRates().then(fx); }
+  function boot() { try { header(); } catch (e) {} try { footer(); } catch (e) {} try { reveals(); } catch (e) {} fxSync(); if (fxCur() !== "GBP" && FXP.test(here())) fxRates().then(fx); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
   // Email or mobile: a mobile is checked with the password on the server, which only then gives back the account's email

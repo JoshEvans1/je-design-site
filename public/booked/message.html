@@ -239,6 +239,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <script>
 (function () {
   var HQ = "https://pjpfmxjvovqgmpokawwr.supabase.co", KEY = "sb_publishable_cDD6ESouqEAbBThUDiGaBg_XgkVadE9";
+  if (new URLSearchParams(location.search).get("where")) { var tx = document.querySelector("textarea[name=message]"); if (tx && !tx.value) tx.value = "I'm outside the UK. Let me know when JE Booked is ready in my country. I'm in: "; }
   var q = new URLSearchParams(location.search).get("type"); if (q) { var rb = document.querySelector('input[name=type][value="' + q.replace(/"/g, "") + '"]'); if (rb) rb.checked = true; }
   var f = document.getElementById("ctForm"), m = document.getElementById("ctMsg"), b = document.getElementById("ctGo");
   f.addEventListener("submit", async function (e) {
