@@ -794,3 +794,4 @@ fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:1
 @media(max-width:600px){.tsv-h{display:none}}
 .swipe-hint{display:none;margin:0 0 8px}@media(max-width:700px){.swipe-hint{display:block}.cmp-tbl{min-width:640px}.cmp-tbl td:first-child,.cmp-tbl th:first-child{min-width:150px}}
 @media(max-width:700px){.pmx-t1 tfoot .btn{border-radius:12px;font-size:12px}.pmx-head .lead{margin-top:14px!important}}
+@media (max-width:860px){.app{align-content:flex-start}.app .side{align-items:center;align-self:flex-start}}
