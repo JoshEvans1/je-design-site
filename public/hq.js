@@ -223,18 +223,18 @@
         '<label class="field"><span>Term</span><select class="inp" name="term">' + opts(TERM, c.term) + "</select></label>" +
         '<p class="dim small full" data-termhint style="margin:-6px 0 0"></p>' +
         '<label class="field"><span>Extra discount %</span><input class="inp" name="discount_pct" type="number" min="0" max="100" value="' + c.discount_pct + '"></label>' +
-        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="texts_addon"' + (c.texts_addon ? " checked" : "") + "> Texts add-on</label>" +
+        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="texts_addon"' + (c.texts_addon ? " checked" : "") + "> More texts (+150, £12)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="reports_addon"' + (c.reports_addon ? " checked" : "") + "> Reports add-on (£5)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
-        '<label class="field"><span>Setup fee £ <span class="dim">(Max: half price, 75% off on 12 months, free yearly)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
+        '<label class="field"><span>Setup fee £ <span class="dim">(only for done-for-you setup, £149)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
         '<label class="field"><span>Start date</span><input class="inp" type="date" name="start_date" value="' + (c.start_date || "") + '"></label>' +
         '<label class="field"><span>Contract end</span><input class="inp" type="date" name="contract_end" value="' + (c.contract_end || "") + '"></label>' +
         '<label class="field"><span>Next payment date</span><input class="inp" type="date" name="next_payment_date" value="' + (c.next_payment_date || "") + '"></label>' +
         '<label class="field"><span>Balance due £</span><input class="inp" name="balance" inputmode="decimal" value="' + pounds(c.balance_due_pence) + '"></label>' +
-        '<label class="field"><span>Staff limit (blank = plan\'s ' + ((plan(c.plan_id) || {}).max_staff || "–") + ')</span><input class="inp" name="max_staff" type="number" min="1" max="500" value="' + (c.max_staff || "") + '"></label>' +
+        '<label class="field"><span>People (extra people £8/month each on Team and Max; blank = plan\'s ' + ((plan(c.plan_id) || {}).max_staff || "–") + ')</span><input class="inp" name="max_staff" type="number" min="1" max="500" value="' + (c.max_staff || "") + '"></label>' +
         '<label class="field"><span>Payment status</span><select class="inp" name="payment_status">' + opts({ none: "No billing", paid: "Paid", due: "Due", overdue: "Overdue", failed: "Failed" }, c.payment_status) + "</select></label></div>" +
         '<p class="dim small">Once they\'re signed up through Stripe, payments, dates and balances update by themselves. You can still change them by hand here.</p>' +
         '<div class="row"><button class="btn pri">Save</button>' + (c.category === "paying" ? '<button type="button" class="btn" data-a="signup">' + (c.stripe_subscription_id ? "Subscription is set up" : "Get their sign-up link") + "</button>" : "") + '<button type="button" class="btn" data-a="pushplan">Apply plan to their site</button><span class="msg" data-m></span></div></form>';
@@ -253,7 +253,8 @@
   };
   function autoMonthly(f) {
     var p = plan(f.plan_id.value); if (!p || f.custom_plan.checked) return;
-    var base = p.monthly_pence + (f.texts_addon.checked && !((p.features || {}).texts === true) ? (D.set && D.set.texts_addon_pence || 1000) : 0) + (f.reports_addon && f.reports_addon.checked && !((p.features || {}).reports === true) ? (D.set && D.set.reports_addon_pence || 500) : 0) + (f.nobadge_addon && f.nobadge_addon.checked && f.plan_id && f.plan_id.value === "starter" ? (D.set && D.set.nobadge_addon_pence != null ? D.set.nobadge_addon_pence : 200) : 0);
+    var extra = p.id !== "starter" && p.max_staff && +f.max_staff.value ? Math.max(0, +f.max_staff.value - p.max_staff) : 0;
+    var base = p.monthly_pence + (f.texts_addon.checked ? (D.set && D.set.texts_addon_pence || 1200) : 0) + (f.reports_addon && f.reports_addon.checked && !((p.features || {}).reports === true) ? (D.set && D.set.reports_addon_pence || 500) : 0) + (f.nobadge_addon && f.nobadge_addon.checked ? (D.set && D.set.nobadge_addon_pence != null ? D.set.nobadge_addon_pence : 200) : 0) + extra * (D.set && D.set.staff_addon_pence != null ? D.set.staff_addon_pence : 800);
     var disc = +f.discount_pct.value || 0;
     f.monthly.value = pounds(Math.round(base * (100 - disc) / 100 * termFactor(f.term.value)));
     termHint(f);
@@ -273,7 +274,7 @@
     var f = $("form", pane), m = $("[data-m]", pane);
     function say(t, bad) { if (m) { m.className = "msg " + (bad ? "err" : "ok"); m.textContent = t; } }
     if (a === "billing" && f) {
-      ["plan_id", "discount_pct", "texts_addon", "reports_addon", "nobadge_addon", "custom_plan", "term"].forEach(function (k) { f[k].addEventListener("change", function () { autoMonthly(f); termHint(f); }); }); termHint(f);
+      ["plan_id", "discount_pct", "texts_addon", "reports_addon", "nobadge_addon", "custom_plan", "term", "max_staff"].forEach(function (k) { f[k].addEventListener("change", function () { autoMonthly(f); termHint(f); }); }); termHint(f);
       $('[data-a="signup"]', f) && ($('[data-a="signup"]', f).onclick = async function () { if (c.stripe_subscription_id) return; var r = await J.call("hq-billing", { action: "signup_link", customer_id: c.id }); if (r.error) return say(r.error.message, 1); try { await navigator.clipboard.writeText(r.data.url); say("Sign-up link copied. Send it to them."); } catch (e) { prompt("Copy this sign-up link:", r.data.url); } });
       $('[data-a="pushplan"]', f).onclick = async function () { var p = plan(f.plan_id.value); if (!p) return say("Pick a plan first.", 1); var feats = Object.assign({}, p.features, { texts: f.texts_addon.checked || (p.features || {}).texts === true, reports: !!(f.reports_addon && f.reports_addon.checked) || (p.features || {}).reports === true, no_badge: !!(f.nobadge_addon && f.nobadge_addon.checked) }); var r = await J.call("hq-control", { customer_id: c.id, action: "set_plan", plan: p.id, plan_name: p.name, max_staff: (+f.max_staff.value || p.max_staff || null), features: feats }); if (r.error) return say(r.error.message, 1); if (feats.texts) await J.call("hq-control", { customer_id: c.id, action: "set_config", config: { sms_cap: smsCap(p.id, f.texts_addon.checked) } }); say("Their site is now on " + p.name + "."); };
       f.onsubmit = async function (e) {

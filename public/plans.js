@@ -65,6 +65,7 @@
     ["Diary & team", [
       ["Online diary and client records", "On your phone, tablet or laptop", "tab_clients"],
       ["People taking bookings", "Each with their own diary", function (p) { return p.max_staff ? (p.max_staff === 1 ? "1 person" : "Up to " + p.max_staff) : "No limit"; }],
+      ["Extra team members", "Room for one more person", function (p) { return p.id === "starter" ? false : "+£8/month each (up to " + (p.id === "plus" ? 2 : 5) + ")"; }],
       ["Staff logins", "Everyone sees their own day", "staff_accounts"],
       ["Phone calendar sync", "Bookings appear in your iPhone or Android calendar", "phone_calendar"],
       ["Your own app", "Your diary on your home screen", "app"],
