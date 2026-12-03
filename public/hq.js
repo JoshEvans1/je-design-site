@@ -229,7 +229,7 @@
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
-        '<label class="field"><span>Setup fee £ <span class="dim">(half price on Pro)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
+        '<label class="field"><span>Setup fee £ <span class="dim">(Pro: half price, 75% off on 12 months, free yearly)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
         '<label class="field"><span>Start date</span><input class="inp" type="date" name="start_date" value="' + (c.start_date || "") + '"></label>' +
         '<label class="field"><span>Contract end</span><input class="inp" type="date" name="contract_end" value="' + (c.contract_end || "") + '"></label>' +
         '<label class="field"><span>Next payment date</span><input class="inp" type="date" name="next_payment_date" value="' + (c.next_payment_date || "") + '"></label>' +
@@ -510,7 +510,7 @@
       '<label class="field"><span>Their email</span><input class="inp" name="to_email" type="email" value="' + esc(x.to_email) + '"></label>' +
       '<label class="field"><span>Valid until</span><input class="inp" type="date" name="valid_until" value="' + (x.valid_until || "") + '"></label></div>' +
       '<div class="scroll"><table class="tbl" id="qItems"><thead><tr><th>Item</th><th style="width:90px">Qty</th><th style="width:140px">Price £</th><th style="width:110px">Total</th><th style="width:60px"></th></tr></thead><tbody>' +
-      x.items.map(itemRow).join("") + '</tbody></table></div><div class="row between"><button type="button" class="btn sm" id="qAdd">+ Add a line</button> <button type="button" class="btn sm" data-qdisc="contract">Setup −' + ((D.set && D.set.setup_disc_contract_pct) || 25) + '% (12-month)</button> <button type="button" class="btn sm" data-qdisc="annual">Setup −' + ((D.set && D.set.setup_disc_annual_pct) || 50) + '% (Annual)</button><b id="qTot" style="font-family:var(--h);font-size:24px"></b></div>' +
+      x.items.map(itemRow).join("") + '</tbody></table></div><div class="row between"><button type="button" class="btn sm" id="qAdd">+ Add a line</button> <button type="button" class="btn sm" data-qdisc="contract">Setup (12-month)</button> <button type="button" class="btn sm" data-qdisc="annual">Setup (yearly)</button><label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="qPro"> Pro plan</label> <button type="button" class="btn sm" data-qdisc="monthly">Setup (monthly)</button><b id="qTot" style="font-family:var(--h);font-size:24px"></b></div>' +
       '<div class="form2"><label class="field"><span>Deposit %</span><input class="inp" type="number" name="deposit_pct" min="0" max="100" value="' + x.deposit_pct + '"></label><label class="field"><span>Then monthly £ (optional)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(x.monthly_pence) + '"></label>' +
       '<label class="field full"><span>Notes they\'ll see (what\'s included, timings…)</span><textarea class="inp" name="notes">' + esc(x.notes) + "</textarea></label></div>" +
       (link ? '<div class="banner info row between">Their link: <a class="link" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(link) + '</a><a class="btn sm" href="' + esc(link) + '&print=1" target="_blank" rel="noopener">View / save as PDF</a></div>' : "") +
@@ -525,12 +525,12 @@
     function tot() { var t = 0; $$("#qItems tbody tr", f).forEach(function (tr) { var v = (Math.max(1, +$('[data-k="qty"]', tr).value || 1)) * pence($('[data-k="pence"]', tr).value); t += v; $("[data-t]", tr).textContent = money(v, true); }); $("#qTot").textContent = "Total " + money(t, true); }
     f.addEventListener("input", tot); tot();
     $$("[data-qdisc]", f).forEach(function (bt) { bt.onclick = function () {
-      var annual = bt.dataset.qdisc === "annual", pct = annual ? ((D.set && D.set.setup_disc_annual_pct) || 50) : ((D.set && D.set.setup_disc_contract_pct) || 25), full = (D.set && D.set.setup_fee_pence) || 14900;
+      var annual = bt.dataset.qdisc === "annual", term = annual ? "prepaid" : bt.dataset.qdisc === "monthly" ? "monthly" : "contract12", pro = $("#qPro") && $("#qPro").checked, st = D.set || {}, pct = J.setupPct(pro ? "pro" : "plus", term, st), full = st.setup_fee_pence || 14900;
       var tr = $$("#qItems tbody tr", f).filter(function (r) { return /^setup/i.test($('[data-k="desc"]', r).value); })[0];
       if (!tr) { $("#qItems tbody").insertAdjacentHTML("afterbegin", itemRow({ desc: "Setup", qty: 1, pence: full })); tr = $("#qItems tbody tr"); }
       $('[data-k="pence"]', tr).value = pounds(Math.round(full * (100 - pct) / 100));
-      $('[data-k="desc"]', tr).value = "Setup: branding, domain, loading your services and photos, moving your clients over, testing and a walkthrough (" + pct + "% off with " + (annual ? "an Annual plan" : "a 12-month contract") + ", usually " + money(full) + ")";
-      tot(); J.toast(pct + "% setup discount applied"); }; });
+      $('[data-k="desc"]', tr).value = "Setup: branding, domain, loading your services and photos, moving your clients over, testing and a walkthrough" + (pct ? " (" + (pct >= 100 ? "free" : pct + "% off") + " with " + (pro ? "Pro" : "your plan") + (term === "prepaid" ? " paid yearly" : term === "contract12" ? " on a 12-month contract" : "") + ", usually " + money(full) + ")" : "");
+      tot(); J.toast(pct ? (pct >= 100 ? "Setup free" : pct + "% setup discount applied") : "Full setup price"); }; });
     $("#qAdd") && ($("#qAdd").onclick = function () { $("#qItems tbody").insertAdjacentHTML("beforeend", itemRow({ desc: "", qty: 1, pence: 0 })); });
     f.addEventListener("click", function (e) { if (e.target.closest("[data-rm]")) { e.target.closest("tr").remove(); tot(); } });
     async function save(send) {

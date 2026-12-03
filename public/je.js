@@ -230,7 +230,7 @@ window.JE = (function () {
   var EYE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var EYE_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0112 5c6.4 0 10 7 10 7a17.6 17.6 0 01-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a10 10 0 005.4-1.6"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
   if (window.MutationObserver) new MutationObserver(function () { eyes(); }).observe(document.documentElement, { childList: true, subtree: true });
-  document.addEventListener("DOMContentLoaded", function () { eyes(); contacts(); powered(); });
+  document.addEventListener("DOMContentLoaded", function () { eyes(); contacts(); }); // no "Powered by" pill on our own site: the logo is already on every page
   // "Powered by JE Design" pill on every page (same as on customers' sites)
   function powered() {
     if (document.getElementById("jePowered") || /hq(\.html)?$/.test(location.pathname)) return; // not needed inside HQ itself
@@ -253,9 +253,11 @@ window.JE = (function () {
   });
   // Legal line required on a trading name's website, emails and paperwork
   function legal() {
-    var s = style || {}, co = s.business && !/^JE Design/i.test(s.business) ? s.business : "JE Group Ltd", tn = s.trading_name || "JE Design";
-    return "© " + new Date().getFullYear() + " " + tn + " is a trading name of " + co + ", registered in " + (s.registered_in || "England and Wales") +
-      (s.company_number ? ", company no. " + s.company_number : "") + (s.registered_office ? ". Registered office: " + s.registered_office : "") + ".";
+    var s = style || {}, tn = s.trading_name || "JE Design", y = "© " + new Date().getFullYear() + " ";
+    // Only claim to be a company once there's a company number in HQ settings
+    if (!s.company_number) return y + tn + ". Based in South Wales.";
+    var co = s.business && !/^JE Design/i.test(s.business) ? s.business : "JE Group Ltd";
+    return y + tn + " is a trading name of " + co + ", registered in " + (s.registered_in || "England and Wales") + ", company no. " + s.company_number + (s.registered_office ? ". Registered office: " + s.registered_office : "") + ".";
   }
   function reveals() {
     var els = $$(".reveal"); if (!els.length) return;
@@ -276,5 +278,13 @@ window.JE = (function () {
     return r.data ? { email: r.data } : { error: "That mobile number and password don't match." };
   }
   function isWho(v) { v = String(v || "").trim(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || (v.indexOf("@") < 0 && v.replace(/\D/g, "").length >= 10); }
-  return { loginEmail: loginEmail, isWho: isWho, fx: fx, legal: legal, sb: sb, ready: ready, $: $, $$: $$, esc: esc, money: money, day: day, time: time, toast: toast, call: call, setAccent: setAccent, style: function () { return style; } };
+  // Setup fee discount for a plan and payment term. Starter/Plus: 25% off on a 12-month contract, 50% off paid yearly.
+  // Pro always gets more: 50% off monthly, 75% off on a 12-month contract, free when paid yearly. HQ settings can change any of these.
+  function setupPct(plan, term, st) {
+    st = st || style || {}; var n = function (k, d) { return st[k] != null ? +st[k] : d; };
+    if (plan === "pro") return term === "contract12" ? n("setup_disc_pro_contract_pct", 75) : term === "prepaid" ? n("setup_disc_pro_annual_pct", 100) : n("setup_disc_pro_pct", 50);
+    return term === "contract12" ? n("setup_disc_contract_pct", 25) : term === "prepaid" ? n("setup_disc_annual_pct", 50) : 0;
+  }
+  function setupFee(plan, term, st) { st = st || style || {}; var full = st.setup_fee_pence != null ? +st.setup_fee_pence : 14900; return Math.round(full * (100 - setupPct(plan, term, st)) / 100); }
+  return { setupPct: setupPct, setupFee: setupFee, loginEmail: loginEmail, isWho: isWho, fx: fx, legal: legal, sb: sb, ready: ready, $: $, $$: $$, esc: esc, money: money, day: day, time: time, toast: toast, call: call, setAccent: setAccent, style: function () { return style; } };
 })();
