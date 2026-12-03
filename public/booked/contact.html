@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>Contact us – JE Booked</title>
-<meta name="description" content="Questions about JE Booked? Send us a message and a real person in South Wales, UK will get back to you.">
+<meta name="description" content="Book a free 30-minute call about JE Booked. Phone, WhatsApp or video. No hard sell.">
 <meta name="theme-color" content="#0d9488">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JE Booked">
-<meta property="og:title" content="Contact us – JE Booked">
+<meta property="og:title" content="Book a free call – JE Booked">
 <meta property="og:url" content="https://booked.je-design.co.uk/contact.html">
-<meta property="og:description" content="Questions about JE Booked? Send us a message. A real person in South Wales, UK reads every one.">
+<meta property="og:description" content="Book a free 30-minute call about JE Booked. No hard sell.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d9488%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +147,8 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .bkf a{color:#d7dde8;text-decoration:none}.bkf a:hover{color:#5eead4}
 .bkf .btn.pri{color:#fff}
 .bkf-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid #ffffff1a;font-size:13.5px}
-.bkf-lg{display:flex;gap:18px;flex-wrap:wrap}.bkf-lg i{font-style:normal;color:#7c8cff}
+.bkf-lg{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.bkf .bkf-pw{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border:1px solid #ffffff22;color:#cbd5e1;font-size:12px;border-radius:99px;padding:6px 11px}.bkf .bkf-pw b{color:#fff;font-weight:800;letter-spacing:-.02em}.bkf .bkf-pw i{font-style:normal;color:#7c8cff}.bkf .bkf-pw:hover{color:#fff;border-color:#ffffff44}
 @media (max-width:860px){.bkf-top{grid-template-columns:1fr 1fr}.bkf-brand{grid-column:1/-1}}
 @media (max-width:330px){.bkf-top{grid-template-columns:1fr}}
 .byje{transition:opacity .3s,transform .3s}.byje.away{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -189,73 +190,202 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .ctq .ic{width:44px;height:44px;border-radius:14px;background:#e6f6f4;color:var(--c);display:grid;place-items:center}
 @media (max-width:860px){.ctph{max-width:220px}}
 @media (max-width:860px){.ct .wrap{grid-template-columns:1fr}.ctf .two{grid-template-columns:1fr}}
+</style>
+<style>
+.jl{--ac:#0d9488;--ac-ink:#fff;--dim:#6b7280;--faint:#94a3b8;--ink:#0f172a;--line:#e6e8ee;--line2:#d9dee6;--mute:#5b6577;--panel:#fff;--panel2:#f6f8fa;--sunk:#eef2f5}
+.jl{padding:56px 0 80px;background:radial-gradient(#0d94881a 1px,transparent 1px) 0 0/22px 22px,linear-gradient(180deg,#eef8f6,#fff 70%)}
+.jl .wrap{max-width:1080px}
+.jl h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.04em;line-height:1.05;margin:0 0 8px}
+.jl .lead{color:var(--mute);font-size:18px;margin:0}
+.jl .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 24px 60px rgba(15,23,42,.08)}
+.jl .stack{display:grid;gap:14px}.jl .center{text-align:center;justify-items:center}
+.jl .form2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jl .field{display:grid;gap:6px;font-weight:700;font-size:14px}
+.jl .inp{font:inherit;font-weight:500;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;color:var(--ink);width:100%;box-sizing:border-box}
+.jl .inp:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px rgba(13,148,136,.14);background:#fff}
+.jl textarea.inp{min-height:96px;resize:vertical}
+.jl .row{display:flex;align-items:center;gap:12px}.jl .row.between{justify-content:space-between;flex-wrap:wrap}
+.jl .msg.err{color:#b42318;font-weight:600}
+.jl .dim{color:var(--dim)}.jl .small{font-size:14px}
+.jl .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.jl .pill.ok{display:inline-block;background:#e6f6f4;color:var(--c2);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+.jl .banner{background:#e6f6f4;border:1px solid #b8e5df;border-radius:14px;padding:12px 16px;color:var(--c2)}
+.jl svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.jl .cl-av svg path{stroke:none}
+.jl .cl-av{color:#fff;background:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:700px){.jl .form2{grid-template-columns:1fr}}
+.slots{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+.slots button,.days button{min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-weight:500}
+.slots button[aria-pressed=true],.days button[aria-pressed=true]{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
+/* Book a call: steps, icon cards, summary, mobile bar */
+.cl-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;margin-top:34px;align-items:start}
+.cl-main{display:flex;flex-direction:column;gap:30px}
+.cl-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:16px}
+.cl-side .panel{padding:22px;border-radius:20px}
+.cl-prog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cl-prog li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);padding-top:10px;border-top:3px solid var(--line2);transition:all .3s}
+.cl-prog li i,.cl-h i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sunk);font-size:12px;font-weight:600;color:var(--mute);flex:none}
+.cl-prog li.on{color:var(--ink);border-color:var(--ac)}
+.cl-prog li.on i{background:var(--ac);color:var(--ac-ink)}
+.cl-prog li.done{color:var(--mute);border-color:color-mix(in srgb,var(--ac) 55%,var(--line2))}
+.cl-h{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;margin:0 0 14px;letter-spacing:-.01em}
+.cl-h i{width:26px;height:26px;background:color-mix(in srgb,var(--ac) 18%,var(--panel));color:var(--ac)}
+.cl-next{margin-left:auto}
+.cl-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cl-way{position:relative}
+.cl-way input{position:absolute;opacity:0;pointer-events:none}
+.cl-way span{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px;border-radius:16px;border:1px solid var(--line2);background:var(--panel2);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.cl-way span:hover{transform:translateY(-2px)}
+.cl-way svg{width:26px;height:26px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.cl-way b{font-size:15px;font-weight:600}
+.cl-way small{font-size:13px;color:var(--dim)}
+.cl-way input:checked+span{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.cl-way input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.cl-tg{margin-bottom:16px}
+.cl-tg:last-child{margin-bottom:0}
+.cl-tg .lbl{font-size:12px;color:var(--dim);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em}
+#cSlots .slots{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.cl-who{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.cl-who b{display:block;font-size:16px}
+.cl-who small{display:block;font-size:13px;margin-top:2px}
+.cl-av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(150deg,var(--sunk),var(--panel2));border:1px solid var(--line2);flex:none}
+.cl-av .mk{width:32px;height:auto;color:#eef0f7}
+.cl-pts{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:9px;width:100%;font-size:14px;color:var(--mute)}
+.cl-pts li{position:relative;padding-left:24px}
+.cl-pts li::before{content:"";position:absolute;left:2px;top:5px;width:10px;height:6px;border-left:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(-45deg)}
+.cl-sum dl{margin:12px 0 0;display:grid;gap:10px}
+.cl-sum dl div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cl-sum dl div:last-child{border:0;padding:0}
+.cl-sum dt{color:var(--dim)}
+.cl-sum dd{margin:0;text-align:right;font-weight:500}
+.cl-sum dd.dim{font-weight:400}
+.cl-done{margin:34px auto 0;max-width:640px;align-items:center}
+.cl-tick{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 16%,var(--panel));animation:clPop .5s cubic-bezier(.2,1.4,.4,1)}
+.cl-tick svg{width:30px;height:30px;fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cl-bar{display:none}
+@media (max-width:900px){
+  .cl-grid{grid-template-columns:minmax(0,1fr)}.cl-main{min-width:0}
+  .cl-side{position:static}.cl-sum{display:none}
+  .cl-bar:not([hidden]){display:flex;position:fixed;left:12px;right:12px;bottom:calc(58px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;border-radius:18px;background:color-mix(in srgb,var(--panel2) 92%,transparent);border:1px solid var(--line2);box-shadow:0 12px 40px #0009;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .cl-bar b{display:block;font-size:15px}.cl-bar small{display:block;font-size:12px;color:var(--dim)}
+}
+@media (max-width:560px){.cl-ways{grid-template-columns:1fr}.cl-way span{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;padding:14px}.cl-way svg{margin:0}.cl-way small{width:100%;padding-left:38px;margin-top:-4px}.cl-h{flex-wrap:wrap}}
+/* Book a call: month calendar + times side by side */
+.cal-wrap{display:grid;grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:22px;align-items:start}
+.cal{padding:16px;border-radius:18px;border:1px solid var(--line2);background:var(--panel2)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-top b{font-size:15px;font-weight:600}
+.cal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cal-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow span{font-size:11px;color:var(--faint);letter-spacing:.06em;padding-bottom:4px}
+.cal-grid button{aspect-ratio:1;border-radius:10px;border:0;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;position:relative;transition:background .15s,transform .15s}
+.cal-grid button:hover:not(:disabled){background:color-mix(in srgb,var(--ac) 26%,transparent);transform:scale(1.06)}
+.cal-grid button[aria-pressed=true]{background:var(--ac);color:var(--ac-ink)}
+.cal-grid button:disabled{background:none;color:var(--faint);font-weight:400;cursor:default}
+.cal-grid button.full{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--faint) 60%,transparent)}
+.cal-grid button.today::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.7}
+.cal-grid.busy button{opacity:.5}
+.cal-key{display:flex;align-items:center;gap:6px;margin:12px 0 0;font-size:12px}
+.cal-key i{width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--ac) 30%,transparent);display:inline-block}
+.cal-key i.x{background:var(--line2);margin-left:10px}
+.cal-when{font-size:15px;color:var(--mute);margin:4px 0 14px}
+.cal-when b{color:var(--ink);font-weight:600}
+.cal-times #cSlots .slots{grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+.cl-note{margin:2px 0 0;width:100%;padding-top:12px;border-top:1px solid var(--line);color:var(--dim)}
+@media (max-width:640px){.cal-wrap{grid-template-columns:1fr}.cal{padding:12px}}
+.mvtimes .slots{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+.cal-key s.x{margin-left:10px;font-size:12px;color:var(--dim,#6b7280);opacity:.7}
 .byje{position:fixed;right:12px;bottom:12px;z-index:30;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.88);color:#cbd5e1;font-size:12px;text-decoration:none;border-radius:99px;padding:6px 11px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.2);transition:opacity .3s,transform .3s}
 .byje b{display:inline;color:#fff;font-weight:800;letter-spacing:-.02em}
 .byje i{font-style:normal;color:#7c8cff}
+.msglink{color:var(--c2);font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="./#demos">Demos</a><a href="./#how">How it works</a><a href="./#pricing">Pricing</a><a href="./#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
-<main id="main" class="ct"><div class="wrap">
-<div>
-<h1>Send us a message</h1>
-<p class="lead">A real person in South Wales, UK reads every message.</p>
-<form class="ctf" id="ctForm" novalidate>
-<div class="two"><label><span>Name</span><input name="name" autocomplete="name" required></label><label><span>Email</span><input name="email" type="email" autocomplete="email" required></label></div>
-<label><span>Phone <small>optional</small></span><input name="phone" type="tel" autocomplete="tel"></label>
-<input type="hidden" name="business" value="">
-<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:14px;margin-bottom:8px">Your business</legend><div class="types">
-<label><input type="radio" name="type" value="Hair salon"><span>✂️ Hair</span></label><label><input type="radio" name="type" value="Barber"><span>💈 Barber</span></label><label><input type="radio" name="type" value="Nails"><span>💅 Nails</span></label><label><input type="radio" name="type" value="Lashes & brows"><span>👁️ Lashes &amp; brows</span></label><label><input type="radio" name="type" value="Beauty"><span>✨ Beauty</span></label><label><input type="radio" name="type" value="Something else"><span>Other</span></label>
-</div></fieldset>
-<label><span>Message</span><textarea name="message" required placeholder="How can we help?"></textarea></label>
-<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<button class="btn pri big" id="ctGo">Send message</button>
-<p class="msg" id="ctMsg" role="status"></p>
+<main id="main">
+<section class="jl">
+<div class="wrap" style="max-width:1080px;position:relative">
+<h1 id="cTitle">Book a free call</h1>
+<p class="banner info" id="cReq" hidden style="margin:0 0 14px"></p>
+<p class="lead" style="max-width:640px"><span id="cMins">30</span> minutes. Phone, WhatsApp or video. No hard sell. <a class="msglink" href="message.html">Rather send a message?&nbsp;→</a></p>
+<div class="cl-grid" id="cBox">
+<div class="panel cl-main">
+<ol class="cl-prog" aria-label="Steps"><li data-s="1" class="on"><i>1</i>How</li><li data-s="2"><i>2</i>When</li><li data-s="3"><i>3</i>Your details</li></ol>
+<div class="cl-step" id="cS1"><h2 class="cl-h"><i>1</i>How would you like to talk?</h2>
+<div class="cl-ways" role="radiogroup" aria-label="How would you like to talk?">
+<label class="cl-way"><input type="radio" name="method" value="phone" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><b>Phone call</b><small>We ring you</small></span></label>
+<label class="cl-way"><input type="radio" name="method" value="whatsapp"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1-1.6-2-1-1 .9a5 5 0 01-2.7-2.7l.9-1-1-2z"/></svg><b>WhatsApp video</b><small>On your phone</small></span></label>
+<label class="cl-way"><input type="radio" name="method" value="meet"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg><b>Google Meet</b><small>Video, link by email</small></span></label>
+</div><p class="dim small" id="cWa" style="margin:10px 0 0" hidden></p></div>
+<div class="cl-step" id="cS2"><h2 class="cl-h"><i>2</i>Pick a day and time</h2>
+<div class="cal-wrap">
+<div class="cal" id="cCal"><div class="cal-top"><button type="button" class="cal-nav" id="cPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="cMonth"></b><button type="button" class="cal-nav" id="cNextM" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="cal-dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div class="cal-grid" id="cDays" role="group" aria-label="Days"></div>
+<p class="cal-key dim small"><i></i>Free times<s class="x" aria-hidden="true">7</s>Fully booked</p></div>
+<div class="cal-times"><div class="cal-when" id="cSlotLbl">Times</div><div id="cSlots" role="group" aria-label="Times"><p class="dim small">Finding the first free day…</p></div></div>
+</div></div>
+<form id="cForm" class="cl-step stack" hidden>
+<h2 class="cl-h"><i>3</i>Your details</h2>
+<div class="form2"><label class="field"><span>Your name</span><input class="inp" name="name" autocomplete="name" required></label>
+<label class="field"><span>Business</span><input class="inp" name="business" autocomplete="organization"></label>
+<label class="field"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
+<label class="field"><span id="cPhL">Phone</span><input class="inp" name="phone" type="tel" autocomplete="tel" required></label>
+<input type="hidden" name="brief_ref" value=""></div>
+<label class="field"><span>Anything you'd like to cover? <span class="dim">(optional)</span></span><textarea class="inp" name="notes" placeholder="e.g. moving from Fresha, 2 staff"></textarea></label>
+<div class="row between"><span class="msg err" id="cMsg" role="alert"></span><button class="btn pri big" id="cGo">Book my call</button></div>
 </form>
-<div class="ctf ctd" id="ctDone" hidden><div class="ok"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 style="margin:0 0 6px">Thanks, it’s sent</h2><p style="color:var(--mute);margin:0 0 18px">We’ll be in touch soon.</p><a class="btn" href="./#demos">See the demos</a></div>
 </div>
-<aside class="cts">
-<a class="ctph" href="https://demo-barber.je-design.co.uk" aria-label="Open the barber demo"><img src="img/barber-home.webp" alt="A JE Booked booking site on a phone" width="585" height="1266"><span class="ctph-tag">Try the demo →</span></a>
-<div class="ctq">
-<a href="https://je-design.co.uk/trial.html"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>7 days free</b></a>
-<a href="./#demos"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><b>See demos</b></a>
-<a href="call.html"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><b>Book a call</b></a>
+<aside class="cl-side">
+<div class="panel cl-who"><div class="cl-av"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg></div>
+<div><b>You'll talk to our team</b><small class="dim">JE Design · South Wales, UK</small></div>
+<ul class="cl-pts"><li>How you take bookings now</li><li>A quick live demo</li><li>A clear price. No pressure.</li></ul>
 </div>
+<div class="panel cl-sum" aria-live="polite"><div class="lbl">Your call</div>
+<dl><div><dt>How</dt><dd id="sHow">Phone call</dd></div><div><dt>Day</dt><dd id="sDay" class="dim">Not picked yet</dd></div><div><dt>Time</dt><dd id="sTime" class="dim">Not picked yet</dd></div><div><dt>Length</dt><dd><span id="sMins">30</span> minutes, free</dd></div></dl></div>
 </aside>
-</div></main>
+</div>
+<div class="cl-bar" id="cBar" hidden><div><b id="bWhen"></b><small id="bHow"></small></div><button type="button" class="btn pri" id="bGo">Your details</button></div>
+<div class="panel center stack cl-done" id="cDone" hidden>
+<span class="cl-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<span class="pill ok">Booked</span><h2 class="h2" style="font-size:34px" id="cWhen"></h2><p class="lead" id="cHow"></p>
+<div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" id="cGcal" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" id="cIcs" download="je-design-call.ics">Add to Apple / Outlook</a></div>
+<p class="dim small">We've emailed you the details. Need to change it? Reply to that email.</p>
+<a href="./#demos" class="btn pri" id="cBrief">Look around the demos</a>
+</div>
+</div>
+</section>
+</main>
 <footer class="bkf"><div class="wrap">
 <div class="bkf-top">
 <div class="bkf-brand"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p>Booking websites for salons, barbers, nails and beauty. No commission, ever.</p><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a></div>
 <div class="bkf-col"><b>JE Booked</b><a href="./#demos">Demos</a><a href="./#how">How it works</a><a href="./#features">Features</a><a href="./#pricing">Pricing</a><a href="./#faq">Quick questions</a></div>
 <div class="bkf-col"><b>Compare</b><a href="https://je-design.co.uk/plans.html">Compare plans</a><a href="https://je-design.co.uk/compare.html">vs Fresha &amp; Booksy</a><a href="https://je-design.co.uk/pricing.html">Extras &amp; yearly prices</a></div>
-<div class="bkf-col"><b>Help</b><a href="contact.html">Contact us</a><a href="call.html">Book a call</a><a href="https://je-design.co.uk/login.html">Log in</a><a href="https://je-design.co.uk/faq.html">All questions</a></div>
+<div class="bkf-col"><b>Help</b><a href="contact.html">Contact us</a><a href="message.html">Send a message</a><a href="https://je-design.co.uk/login.html">Log in</a><a href="https://je-design.co.uk/faq.html">All questions</a></div>
 </div>
-<div class="bkf-bot"><span>© <span id="bkYr">2026</span> JE Design · South Wales, UK</span><span class="bkf-lg"><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a><a href="https://je-design.co.uk">A JE<i>.</i> Design product</a></span></div>
+<div class="bkf-bot"><span>© <span id="bkYr">2026</span> JE Design · South Wales, UK</span><span class="bkf-lg"><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a></span><a class="bkf-pw" href="https://je-design.co.uk" aria-label="Powered by JE Design">Powered by <b>JE<i>.</i> Design</b></a></div>
 </div>
 </footer>
 <a class="byje" href="https://je-design.co.uk" aria-label="Powered by JE Design">Powered by <b>JE<i>.</i> Design</b></a>
-<script>document.getElementById("bkYr").textContent=new Date().getFullYear();(function(){var b=document.querySelector(".byje"),f=document.querySelector(".bkf");if(b&&f&&"IntersectionObserver" in window)new IntersectionObserver(function(e){b.classList.toggle("away",e[0].isIntersecting)}).observe(f)})()</script>
+<script>document.getElementById("bkYr").textContent=new Date().getFullYear();(function(){var b=document.querySelector(".byje"),f=document.querySelector(".bkf-pw")||document.querySelector(".bkf");if(b&&f&&"IntersectionObserver" in window)new IntersectionObserver(function(e){b.classList.toggle("away",e[0].isIntersecting)}).observe(f)})()</script>
 <script>
-(function () {
-  var HQ = "https://pjpfmxjvovqgmpokawwr.supabase.co", KEY = "sb_publishable_cDD6ESouqEAbBThUDiGaBg_XgkVadE9";
-  var q = new URLSearchParams(location.search).get("type"); if (q) { var rb = document.querySelector('input[name=type][value="' + q.replace(/"/g, "") + '"]'); if (rb) rb.checked = true; }
-  var f = document.getElementById("ctForm"), m = document.getElementById("ctMsg"), b = document.getElementById("ctGo");
-  f.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var t = f.querySelector("input[name=type]:checked"), d = { action: "contact", name: f.name.value.trim(), business: f.business.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), website: f.website.value };
-    d.message = "JE Booked enquiry" + (t ? " – " + t.value : "") + "\n\n" + f.message.value.trim();
-    if (d.name.length < 2) { m.textContent = "Please add your name."; f.name.focus(); return; }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) { m.textContent = "Please check your email address."; f.email.focus(); return; }
-    if (f.message.value.trim().length < 3) { m.textContent = "Please write your message."; f.message.focus(); return; }
-    b.disabled = true; b.textContent = "Sending…"; m.textContent = "";
-    try {
-      var r = await fetch(HQ + "/functions/v1/hq-public", { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify(d) });
-      var j = await r.json().catch(function () { return {}; });
-      if (!r.ok || j.error) throw new Error((j.error && (j.error.message || j.error)) || "Couldn't send");
-      f.hidden = true; document.getElementById("ctDone").hidden = false; scrollTo({ top: 0, behavior: "smooth" });
-    } catch (x) { m.textContent = "Couldn't send that. Please try again."; b.disabled = false; b.textContent = "Send message"; }
-  });
+// Small stand-in for the JE Design site's helpers, so the call booker runs on JE Booked's own light page
+window.JE = (function () {
+  var HQ = "https://pjpfmxjvovqgmpokawwr.supabase.co", KEY = "sb_publishable_cDD6ESouqEAbBThUDiGaBg_XgkVadE9", H = { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY };
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function day(d, o) { if (!d) return "–"; var x = new Date(String(d).length === 10 ? d + "T12:00:00" : d); return x.toLocaleDateString("en-GB", o || { day: "numeric", month: "short", year: "numeric" }); }
+  function time(d) { return new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }); }
+  async function rpc(fn, args) { try { var r = await fetch(HQ + "/rest/v1/rpc/" + fn, { method: "POST", headers: H, body: JSON.stringify(args || {}) }); var j = await r.json().catch(function () { return null; }); return r.ok ? { data: j, error: null } : { data: null, error: j || { message: "Error" } }; } catch (e) { return { data: null, error: { message: "Couldn't connect" } }; } }
+  async function call(fn, body) { try { var r = await fetch(HQ + "/functions/v1/" + fn, { method: "POST", headers: H, body: JSON.stringify(body) }); var j = await r.json().catch(function () { return {}; }); if (!r.ok || j.error) return { error: { message: (j && (j.error && (j.error.message || j.error))) || "Something went wrong" } }; return { data: j }; } catch (e) { return { error: { message: "Couldn't connect. Try again." } }; } }
+  var sb = { rpc: rpc, auth: { getSession: function () { return Promise.resolve({ data: { session: null } }); } } };
+  return { $: $, $$: $$, day: day, time: time, call: call, sb: sb, style: function () { return {}; } };
 })();
 </script>
+<script src="call.js?v=20261203ze"></script>
 </body>
 </html>
