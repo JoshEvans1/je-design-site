@@ -5,10 +5,7 @@
   var full = box.id === "plans", term = "monthly", plans = null, disc = 10, free = 2, setup = 14900, texts = 1000;
   var sdC = 25, sdA = 50;
   function deal() { var st = J.style ? J.style() : {}; if (st.contract_discount_pct != null) disc = +st.contract_discount_pct; if (st.prepaid_months_free != null) free = +st.prepaid_months_free; if (st.setup_fee_pence != null) setup = +st.setup_fee_pence; if (st.setup_disc_contract_pct != null) sdC = +st.setup_disc_contract_pct; if (st.setup_disc_annual_pct != null) sdA = +st.setup_disc_annual_pct; }
-  function setupLine() {
-    var fs = function (p) { var v = J.setupFee(p, term); return v ? "from " + J.money(v) : "free"; };
-    return term === "monthly" ? " Setup from " + J.money(setup) + " one-off, or half price on Max: " + fs("pro") + "." : " Setup on Solo and Team: " + fs("plus") + " (usually " + J.money(setup) + "). On Max: " + fs("pro") + ".";
-  }
+  function setupLine() { return " Setup is free. Want us to move your clients over and load every treatment and photo for you? Done-for-you setup is £149 one-off, free on Max."; }
   function priceFor(p) { return term === "contract12" ? Math.round(p * (100 - disc) / 100) : term === "prepaid" ? Math.round(p * (12 - free) / 12) : p; }
   function yearOf(p) { return Math.round(p * (12 - free) / 100) * 100; }
   function noteFor() { return term === "contract12" ? "12-month contract, paid monthly. " + disc + "% off every month." + setupLine() + " No refunds if you leave early: the rest of your 12 months is still due." : term === "prepaid" ? "Pay for " + (12 - free) + " months, get 12. Paid once a year upfront." + setupLine() + " No refunds if you leave early." : "Pay monthly. Cancel any time with 30 days' notice." + setupLine(); }
@@ -28,7 +25,7 @@
         '<span class="amt">' + J.money(m) + "<small>/month</small>" + (m !== p.monthly_pence ? '<span class="was">' + J.money(p.monthly_pence) + "</span>" : "") + "</span>" +
         (term === "prepaid" ? '<p class="small dim" style="margin:-6px 0 0">' + J.money(yearOf(p.monthly_pence)) + " a year, paid upfront</p>" : "") +
         "<p>" + J.esc(p.blurb) + "</p>" +
-        (full && feats ? "<ul>" + feats.map(function (f) { return "<li>" + J.esc(f === "{SETUP_HALF}" ? "Setup half price, 75% off on a 12-month contract, free if you pay yearly" : f) + "</li>"; }).join("") + "</ul>" : "") +
+        (full && feats ? "<ul>" + feats.map(function (f) { return "<li>" + J.esc(f === "{SETUP_HALF}" ? "Free done-for-you setup: we set it all up for you" : f) + "</li>"; }).join("") + "</ul>" : "") +
         (DEMOS[p.id] ? '<a class="link small" href="' + DEMOS[p.id] + '" target="_blank" rel="noopener">Try the ' + J.esc(p.name) + ' demo →</a>' : "") +
         (full ? '<a href="call.html?plan=' + encodeURIComponent(p.id) + '" class="btn" style="margin-top:auto">Get started</a>' : "") + "</div>";
     }).join("");
@@ -97,7 +94,8 @@
       ["Client app: My bookings", "Move, cancel and rebook in one tap", function () { return true; }]]],
     ["Extras", [
       ["Accountant reports", "Takings by month, quarter or tax year", function (p, f) { return f.reports === true || f.reports === 1 ? true : "+£5/month"; }],
-      ["Setup and moving your clients over", "We do it all for you", function (p) { deal(); var v = J.setupFee(p.id, "monthly"); return p.id === "pro" ? "From " + J.money(v) + " (half price; free paying yearly)" : "From " + J.money(v); }],
+      ["Setup", "Your site set up and ready to use", function () { return "Free"; }],
+      ["Done-for-you setup", "We load everything and move your clients over", function (p) { return p.id === "pro" ? true : "£149 one-off"; }],
       ["New features as we make them", "", function () { return true; }]]]
   ];
   var TICK = '<span class="pmx-y" aria-label="Included"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
