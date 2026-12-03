@@ -16,6 +16,15 @@ export async function visible(ctx) {
 }
 
 export async function onRequest(ctx) {
+  // graft.je-design.co.uk serves the JE Graft demo from /graft/
+  const u = new URL(ctx.request.url);
+  if (u.hostname.startsWith("graft.") && !u.pathname.startsWith("/graft/")) {
+    u.pathname = "/graft" + (u.pathname === "/" ? "/" : u.pathname);
+    const r = await ctx.env.ASSETS.fetch(new Request(u.toString(), ctx.request));
+    const o = new Response(r.body, r);
+    o.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return o;
+  }
   const res = await ctx.next();
   const type = res.headers.get("content-type") || "";
   if (!type.includes("text/html")) return res;

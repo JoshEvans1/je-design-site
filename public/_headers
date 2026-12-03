@@ -8,3 +8,5 @@
   X-Robots-Tag: noindex
 /quote.html
   X-Robots-Tag: noindex
+/graft/*
+  X-Robots-Tag: noindex
