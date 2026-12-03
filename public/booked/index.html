@@ -55,7 +55,7 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <style>
 .hero{overflow:hidden}.phn{width:100%;max-width:260px;aspect-ratio:585/1266;border-radius:34px;border:8px solid #0f172a;background:#0f172a;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.25)}.phn img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:26px}
 .fan{position:relative;height:540px}.fan .phn{position:absolute;top:0;width:240px}.fan .p1{left:50%;transform:translateX(-50%);z-index:3}.fan .p2{left:4%;top:50px;transform:rotate(-8deg);z-index:2;opacity:.95}.fan .p3{right:4%;top:50px;transform:rotate(8deg);z-index:2;opacity:.95}
-.cyc img{position:absolute;inset:0;opacity:0;transition:opacity .8s}.cyc img.on{opacity:1;position:relative}
+.cyc img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}.cyc img.on{opacity:1;position:relative}
 @media (max-width:980px){.hero .wrap>.fan{order:-1;margin-bottom:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:700;font-size:14px}.chips span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px;counter-reset:s}.steps3>div{display:grid;justify-items:center;gap:14px;text-align:center}.steps3 b{font-size:19px}.steps3 .n{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
@@ -145,7 +145,7 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <div><b>Help</b><a href="https://je-design.co.uk/contact.html">Contact us</a><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a></div></div></footer>
 <script>
 // Hero phones flick through real screens (salon, barber, nails)
-(function () { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; Array.prototype.forEach.call(document.querySelectorAll(".cyc"), function (ph, k) { var im = ph.querySelectorAll("img"); if (im.length < 2) return; var i = 0; setTimeout(function () { setInterval(function () { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }, 3200); }, k * 900); }); })();
+(function () { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; Array.prototype.forEach.call(document.querySelectorAll(".cyc"), function (ph, k) { var im = ph.querySelectorAll("img"); if (im.length < 2) return; var i = 0; setTimeout(function () { setInterval(function () { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }, 6000); }, 1500 + k * 2000); }); })();
 // Sticky "Try free" bar on phones once you scroll past the top
 (function () { var b = document.getElementById("sticky"); if (!b) return; function f() { var on = scrollY > 600 && innerHeight + scrollY < document.body.scrollHeight - 300; b.classList.toggle("on", on); b.setAttribute("aria-hidden", !on); } addEventListener("scroll", f, { passive: true }); f(); })();
 
