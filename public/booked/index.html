@@ -68,7 +68,7 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 .feats.t{grid-template-columns:repeat(4,1fr)}.feats.t div{display:flex;gap:12px;align-items:center;padding:16px}.feats.t h3{margin:0;font-size:15.5px}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:10px;background:#0f172a;color:#fff;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 12px 30px rgba(0,0,0,.3);transform:translateY(130%);transition:transform .3s}.sticky.on{transform:none}.sticky>div{min-width:0}.sticky .btn{flex-shrink:0;padding:10px 14px}.sticky b{font-size:14px}.sticky small{display:block;color:#94a3b8;font-size:12px}
 @media (max-width:980px){.duo{grid-template-columns:1fr}.big3{grid-template-columns:1fr}.feats.t{grid-template-columns:1fr 1fr}.fan{height:480px}.fan .phn{width:210px}}
-@media (max-width:640px){.steps3{grid-template-columns:1fr;gap:34px}.steps3 .phn{max-width:230px}.fan{height:430px}.fan .phn{width:190px}.fan .p2{left:-4%}.fan .p3{right:-4%}.sticky{display:flex}.duo .stack .phn{width:110px;bottom:-40px;right:-4px}footer{padding-bottom:90px}}
+@media (max-width:640px){.steps3{grid-template-columns:1fr;gap:34px}.steps3 .phn{max-width:230px}.fan{height:430px}.fan .phn{width:190px}.fan .p2{left:-4%}.fan .p3{right:-4%}.sticky{display:flex}.duo .stack .phn{width:110px;bottom:-40px;right:-4px}}
 html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .feats{grid-template-columns:repeat(4,minmax(0,1fr))}.feats h3,.feats.t h3{overflow-wrap:break-word;min-width:0}.feats.t div{min-width:0}
 @media (max-width:980px){.feats,.feats.t{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -87,6 +87,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .band .big3 div{background:#fff;border-color:#d5ece8;box-shadow:0 12px 30px rgba(13,148,136,.08)}.band .big3 b{color:var(--c2)}.band .big3 span{color:var(--ink)}
 .dk .steps3 .n{background:var(--c);color:#fff}.dk .btn.pri{background:var(--c);border-color:var(--c);color:#fff}.dk .btn.pri:hover{background:var(--c2)}
 .dk .phn{border-color:#0f172a;box-shadow:0 30px 60px rgba(15,23,42,.18)}
+.byje{position:fixed;right:12px;bottom:12px;z-index:30;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.88);color:#cbd5e1;font-size:12px;text-decoration:none;border-radius:99px;padding:6px 11px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.2)}.byje b{color:#fff;font-weight:800;letter-spacing:-.02em}.byje i{font-style:normal;color:#7c8cff}
 </style>
 </head>
 <body>
@@ -156,11 +157,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="https://je-design.co.uk/call.html" style="background:transparent;color:#fff">Book a call</a></div></div></div></section>
 </main>
-<div class="sticky" id="sticky" aria-hidden="true"><div><b>Try JE Booked free</b><small>7 days · no card needed</small></div><a class="btn pri" href="https://je-design.co.uk/trial.html" tabindex="-1">Start free</a></div>
-<footer><div class="wrap"><div><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p style="margin-top:8px">Booking websites by JE Design · South Wales, UK</p></div>
-<div><b>JE Booked</b><a href="#how">How it works</a><a href="#demos">Live demos</a><a href="https://je-design.co.uk/pricing.html">Pricing</a><a href="https://je-design.co.uk/compare.html">Compare us</a></div>
-<div><b>From JE Design</b><a href="https://je-design.co.uk/">JE Design – websites &amp; apps</a><a href="https://graft.je-design.co.uk">JE Graft – coming soon</a></div>
-<div><b>Help</b><a href="https://je-design.co.uk/contact.html">Contact us</a><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a></div></div></footer>
+<a class="byje" href="https://je-design.co.uk" aria-label="Made by JE Design">by <b>JE<i>.</i> Design</b></a></footer>
 <script>
 // Hero phones change one at a time (never together): the new screen fades in over the old one, no blank gap
 (function () {
@@ -176,9 +173,6 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
   }
   setTimeout(function () { next(); setInterval(next, 4000); }, 3000);
 })();
-// Sticky "Try free" bar on phones once you scroll past the top
-(function () { var b = document.getElementById("sticky"); if (!b) return; function f() { var on = scrollY > 600 && innerHeight + scrollY < document.body.scrollHeight - 300; b.classList.toggle("on", on); b.setAttribute("aria-hidden", !on); } addEventListener("scroll", f, { passive: true }); f(); })();
-
 // Live prices from JE Design HQ (falls back to the prices written above)
 (function () {
   var HQ = "https://pjpfmxjvovqgmpokawwr.supabase.co", KEY = "sb_publishable_cDD6ESouqEAbBThUDiGaBg_XgkVadE9";
