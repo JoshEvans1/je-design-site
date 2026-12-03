@@ -54,6 +54,8 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <style>
 .hero{overflow:hidden}.phn{width:100%;max-width:260px;aspect-ratio:585/1266;border-radius:34px;border:8px solid #0f172a;background:#0f172a;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.25)}.phn img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:26px}
 .fan{position:relative;height:540px}.fan .phn{position:absolute;top:0;width:240px}.fan .p1{left:50%;transform:translateX(-50%);z-index:3}.fan .p2{left:4%;top:50px;transform:rotate(-8deg);z-index:2;opacity:.95}.fan .p3{right:4%;top:50px;transform:rotate(8deg);z-index:2;opacity:.95}
+.cyc img{position:absolute;inset:0;opacity:0;transition:opacity .8s}.cyc img.on{opacity:1;position:relative}
+@media (max-width:980px){.hero .wrap>.fan{order:-1;margin-bottom:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:700;font-size:14px}.chips span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px;counter-reset:s}.steps3>div{display:grid;justify-items:center;gap:14px;text-align:center}.steps3 b{font-size:19px}.steps3 .n{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
 .steps3 .arrow{display:none}
@@ -78,7 +80,7 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <div class="row"><a class="btn pri big" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a><a class="btn big" href="#demos">See a demo</a></div>
 <div class="chips"><span>Your own domain</span><span>Set up for you</span><span>No card needed</span></div>
 </div>
-<div class="fan" aria-hidden="true"><div class="phn p2"><img src="img/barber-home.webp" alt="" width="585" height="1266"></div><div class="phn p3"><img src="img/nails-home.webp" alt="" width="585" height="1266"></div><div class="phn p1"><img src="img/salon-home.webp" alt="" width="585" height="1266"></div></div>
+<div class="fan" aria-hidden="true"><div class="phn p2 cyc"><img src="img/barber-home.webp" alt="" width="585" height="1266" class="on"><img src="img/barber-book-dark.webp" alt="" width="585" height="1266"></div><div class="phn p3 cyc"><img src="img/nails-home.webp" alt="" width="585" height="1266" class="on"><img src="img/nails-services.webp" alt="" width="585" height="1266"></div><div class="phn p1 cyc"><img src="img/salon-home.webp" alt="" width="585" height="1266" class="on"><img src="img/salon-reviews.webp" alt="" width="585" height="1266"><img src="img/salon-book-services.webp" alt="" width="585" height="1266"><img src="img/salon-diary-phone.webp" alt="" width="585" height="1266"></div></div>
 </div></section>
 
 <section class="sec alt" id="demos" style="padding-top:60px"><div class="wrap"><h2 style="text-align:center">Click around a live demo</h2><p class="sub" style="margin:12px auto 0;text-align:center">Book an appointment, then open the owner's side. No login.</p>
@@ -141,6 +143,8 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <div><b>From JE Design</b><a href="https://je-design.co.uk/">JE Design – websites &amp; apps</a><a href="https://graft.je-design.co.uk">JE Graft – coming soon</a></div>
 <div><b>Help</b><a href="https://je-design.co.uk/contact.html">Contact us</a><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a></div></div></footer>
 <script>
+// Hero phones flick through real screens (salon, barber, nails)
+(function () { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; Array.prototype.forEach.call(document.querySelectorAll(".cyc"), function (ph, k) { var im = ph.querySelectorAll("img"); if (im.length < 2) return; var i = 0; setTimeout(function () { setInterval(function () { im[i].classList.remove("on"); i = (i + 1) % im.length; im[i].classList.add("on"); }, 3200); }, k * 900); }); })();
 // Sticky "Try free" bar on phones once you scroll past the top
 (function () { var b = document.getElementById("sticky"); if (!b) return; function f() { var on = scrollY > 600 && innerHeight + scrollY < document.body.scrollHeight - 300; b.classList.toggle("on", on); b.setAttribute("aria-hidden", !on); } addEventListener("scroll", f, { passive: true }); f(); })();
 
