@@ -110,6 +110,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 #prices .price:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--c),#5eead4);opacity:.85}
 #prices .price:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.10),transparent 70%);pointer-events:none}
 #prices .ph{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}#prices .ph .tag{white-space:nowrap;margin-left:auto}
+@media (max-width:640px){#prices .price{padding:24px 20px 22px}#prices .ph{flex-wrap:nowrap;gap:10px}#prices .ph h3{flex:0 1 auto;min-width:0;font-size:19px}#prices .pi{width:34px;height:34px;border-radius:11px}#prices .pi svg{width:18px;height:18px}#prices .ph{gap:8px}#prices .ph .tag{font-size:11px;padding:4px 8px;flex:none}}
 #prices .ph h3{margin:0;font-size:21px;flex:1 0 auto}
 #prices .pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e6f6f4;color:var(--c);flex:none;transition:background .25s,color .25s}
 #prices .price:hover .pi{background:var(--c);color:#fff}
