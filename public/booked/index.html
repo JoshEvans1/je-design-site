@@ -55,7 +55,7 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <style>
 .hero{overflow:hidden}.phn{width:100%;max-width:260px;aspect-ratio:585/1266;border-radius:34px;border:8px solid #0f172a;background:#0f172a;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.25)}.phn img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:26px}
 .fan{position:relative;height:540px}.fan .phn{position:absolute;top:0;width:240px}.fan .p1{left:50%;transform:translateX(-50%);z-index:3}.fan .p2{left:4%;top:50px;transform:rotate(-8deg);z-index:2;opacity:.95}.fan .p3{right:4%;top:50px;transform:rotate(8deg);z-index:2;opacity:.95}
-.cyc{background:#f3eeeb}.cyc img{position:absolute;inset:0;opacity:0;transition:opacity .9s}.cyc img.on{opacity:1}
+.cyc{background:#f3eeeb}.cyc img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease-out}.cyc img.on{transition:opacity .45s ease-in}.cyc img.on{opacity:1}
 @media (max-width:980px){.hero .wrap>.fan{order:-1;margin-bottom:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:700;font-size:14px}.chips span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px;counter-reset:s}.steps3>div{display:grid;justify-items:center;gap:14px;text-align:center}.steps3 b{font-size:19px}.steps3 .n{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
@@ -157,7 +157,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
   function next() {
     var p = P[k % P.length]; k++;
     p.im[p.i].classList.remove("on");
-    setTimeout(function () { p.i = (p.i + 1) % p.im.length; p.im[p.i].classList.add("on"); }, 950);
+    setTimeout(function () { p.i = (p.i + 1) % p.im.length; p.im[p.i].classList.add("on"); }, 300);
   }
   setTimeout(function () { next(); setInterval(next, 4000); }, 3000);
 })();
