@@ -109,8 +109,8 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 #prices .price{position:relative;overflow:hidden;gap:14px;padding:28px 26px 24px}
 #prices .price:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--c),#5eead4);opacity:.85}
 #prices .price:after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,.10),transparent 70%);pointer-events:none}
-#prices .ph{display:flex;align-items:center;gap:12px}
-#prices .ph h3{margin:0;font-size:21px;flex:1}
+#prices .ph{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}#prices .ph .tag{white-space:nowrap;margin-left:auto}
+#prices .ph h3{margin:0;font-size:21px;flex:1 0 auto}
 #prices .pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#e6f6f4;color:var(--c);flex:none;transition:background .25s,color .25s}
 #prices .price:hover .pi{background:var(--c);color:#fff}
 #prices .amt{font-size:48px;letter-spacing:-.04em;line-height:1;margin:4px 0 0;display:block}#prices .amt small{letter-spacing:0;font-size:15px;margin-left:2px}
