@@ -240,7 +240,7 @@ window.JE = (function () {
     // Phones: shrink to a small "JE." chip so it never covers buttons or form boxes,
     // grow back to the full pill at the very bottom of the page, and hide while typing
     a.innerHTML = '<span class="jp-l">Powered by </span><b>JE<i>.</i><span class="jp-l"> Design</span></b>';
-    function fit() { var f = document.querySelector("footer.foot"), end = !!f && f.getBoundingClientRect().top < window.innerHeight - 60; a.classList.toggle("full", end); }
+    function fit() { var f = document.querySelector("footer.foot"), end = !!f && f.getBoundingClientRect().top < window.innerHeight - 40; a.classList.toggle("away", end); }
     window.addEventListener("scroll", fit, { passive: true }); window.addEventListener("resize", fit); fit();
     document.addEventListener("focusin", function (e) { if (e.target.matches("input,textarea,select")) a.classList.add("typing"); });
     document.addEventListener("focusout", function () { a.classList.remove("typing"); });

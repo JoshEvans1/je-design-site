@@ -770,11 +770,10 @@ fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:1
 .wb-proof{display:grid;gap:50px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:center}
 .hero .wb-trust{justify-content:center}#builds,#prices{scroll-margin-top:90px}
 .wb-note{margin:12px 0 0;font-size:14px;color:var(--mute)}
-/* Powered-by badge on phones: small chip until the bottom of the page */
+/* Powered-by badge: the same full pill everywhere, fades out at the footer and while typing */
+#jePowered{transition:opacity .3s,transform .3s}#jePowered.away{opacity:0;transform:translateY(10px);pointer-events:none}
 @media (max-width:640px){
-  #jePowered{transition:opacity .2s,padding .2s;right:10px;bottom:10px}
-  #jePowered{padding:7px 9px}
-  #jePowered .jp-l{display:none}
+  #jePowered{right:10px;bottom:10px}
   #jePowered.typing{opacity:0;pointer-events:none}
   body{padding-bottom:8px}
 }

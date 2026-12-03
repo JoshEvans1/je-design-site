@@ -27,6 +27,7 @@ button{min-height:48px;border:0;border-radius:12px;background:#f59e0b;color:#111
 .done{display:none;background:#121927;border:1px solid #2f4a2f;border-radius:18px;padding:22px}
 footer{padding:24px 0;font-size:13px;color:#7d889b}
 @media (max-width:560px){.r{grid-template-columns:1fr}}
+.byje{position:fixed;right:12px;bottom:12px;z-index:30;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.88);color:#cbd5e1;font:500 12px/1 Inter,system-ui,sans-serif;text-decoration:none;border-radius:99px;padding:6px 11px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.2);transition:opacity .3s,transform .3s}.byje b{display:inline;color:#fff;font-weight:800;letter-spacing:-.02em}.byje i{font-style:normal;color:#7c8cff}.byje.away{opacity:0;transform:translateY(10px);pointer-events:none}
 </style>
 </head>
 <body>
@@ -47,6 +48,9 @@ footer{padding:24px 0;font-size:13px;color:#7d889b}
 <div class="done" id="done"><b>You're on the list ✓</b><p style="margin:6px 0 0;color:#aab4c5">Thanks – we've emailed you a copy. We'll be in touch as soon as JE Graft opens.</p></div>
 </div></main>
 <footer><div class="wrap">JE Graft by <a href="https://je-design.co.uk">JE Design</a> · South Wales, UK</div></footer>
+<a class="byje" href="https://je-design.co.uk" aria-label="Powered by JE Design">Powered by <b>JE<i>.</i> Design</b></a>
+<script>(function(){var b=document.querySelector(".byje"),f=document.querySelector("footer");if(b&&f&&"IntersectionObserver" in window)new IntersectionObserver(function(e){b.classList.toggle("away",e[0].isIntersecting)}).observe(f)})()</script>
+
 <script>
 (function () {
   var f = document.getElementById("f"), m = document.getElementById("m"), go = document.getElementById("go");
