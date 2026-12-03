@@ -877,3 +877,4 @@ html{overflow-x:clip}
 .fxrow button:hover{border-color:var(--ac)}
 .fxrow button[aria-pressed=true]{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
 .fxrow small{flex-basis:100%;font-size:12px;color:var(--dim)}
+.cl-prog li{justify-content:center}.cl-prog li i{width:32px;height:32px}.cl-prog li.done i{background:color-mix(in srgb,var(--ac) 18%,var(--sunk));color:var(--ac)}

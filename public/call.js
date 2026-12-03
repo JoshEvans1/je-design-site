@@ -2,6 +2,7 @@
   var J = window.JE, qs = new URLSearchParams(location.search);
   var days = J.$("#cDays"), slots = J.$("#cSlots"), form = J.$("#cForm"), msg = J.$("#cMsg");
   var info = { minutes: 30, days_ahead: 28 }, pickDay = null, pickSlot = null;
+  var PICON = {"phone": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2\"/></svg>", "whatsapp": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z\"/><path d=\"M9 8.6c0 3.3 3 6.4 6.4 6.4l1-1.6-2-1-1 .9a5 5 0 01-2.7-2.7l.9-1-1-2z\"/></svg>", "meet": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2.5\"/><path d=\"M16 10.5l6-3.5v10l-6-3.5\"/></svg>"};
   var WAYS = { phone: "Phone call", meet: "Google Meet video", whatsapp: "WhatsApp video" };
   ["name", "email", "phone", "business"].forEach(function (k) { if (qs.get(k)) form.elements[k].value = qs.get(k); });
   if (qs.get("ref")) form.elements.brief_ref.value = qs.get("ref");
@@ -35,6 +36,7 @@
     var st = pickSlot ? 3 : 2;
     J.$$(".cl-prog li").forEach(function (li) { var n = +li.dataset.s; li.className = n < st ? "done" : n === st ? "on" : ""; });
     var m = method(); J.$("#sHow").textContent = WAYS[m];
+    var pi = J.$("#pHow"); if (pi && pi.dataset.m !== m) { pi.dataset.m = m; pi.innerHTML = PICON[m] || PICON.phone; }
     J.$("#cPhL").textContent = m === "whatsapp" ? "WhatsApp mobile" : m === "phone" ? "Phone we'll ring" : "Phone";
     var sd = J.$("#sDay"), stt = J.$("#sTime");
     sd.textContent = pickDay ? J.day(pickDay, { weekday: "long", day: "numeric", month: "long" }) : "Not picked yet"; sd.className = pickDay ? "" : "dim";
