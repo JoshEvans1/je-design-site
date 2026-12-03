@@ -802,3 +802,8 @@ input[type=range]{height:30px;cursor:pointer}
 #tAdd{padding:10px 6px;min-height:44px}
 .linkbtn[data-lt]{display:inline-block;padding:10px 2px}
 @media(max-width:700px){.pmx-pop{font-size:10px!important;padding:3px 7px}}
+
+/* Products (home) */
+.prod{display:flex;flex-direction:column;border-top:3px solid var(--pc)}.prod .pl{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.03em}.prod .pl i{font-style:normal;color:var(--pc)}
+.prod .pk{color:var(--pc);font-weight:600;font-size:14px;margin:6px 0 12px}.prod .pp{margin-top:auto;padding-top:16px;font-weight:600}
+.prod .soon{font:600 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--pc);border:1px solid var(--pc);border-radius:99px;padding:4px 8px;vertical-align:middle;margin-left:6px}

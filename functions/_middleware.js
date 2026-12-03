@@ -16,13 +16,14 @@ export async function visible(ctx) {
 }
 
 export async function onRequest(ctx) {
-  // graft.je-design.co.uk serves the JE Graft demo from /graft/
+  // graft.je-design.co.uk serves JE Graft from /graft/, booked.je-design.co.uk serves JE Booked from /booked/
   const u = new URL(ctx.request.url);
-  if (u.hostname.startsWith("graft.") && !u.pathname.startsWith("/graft/")) {
-    u.pathname = "/graft" + (u.pathname === "/" ? "/" : u.pathname);
+  const sub = u.hostname.startsWith("graft.") ? "graft" : u.hostname.startsWith("booked.") ? "booked" : "";
+  if (sub && !u.pathname.startsWith("/" + sub + "/")) {
+    u.pathname = "/" + sub + (u.pathname === "/" ? "/" : u.pathname);
     const r = await ctx.env.ASSETS.fetch(new Request(u.toString(), ctx.request));
     const o = new Response(r.body, r);
-    o.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (sub === "graft" || !(await visible(ctx))) o.headers.set("X-Robots-Tag", "noindex, nofollow");
     return o;
   }
   const res = await ctx.next();

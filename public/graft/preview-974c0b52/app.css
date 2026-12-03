@@ -227,3 +227,9 @@ i.lg{display:inline-block;width:12px;height:12px;border-left:12px solid;border-r
 .gtabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:thin}.gtabs button{white-space:nowrap;flex-shrink:0}
 @media (min-width:901px){.gtabs{flex-wrap:wrap}}
 @media (max-width:640px){.gprice{grid-template-columns:1fr}}
+
+/* Their business, with Graft as a small tag */
+.gtag2{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);background:rgba(245,158,11,.14);border-radius:99px;padding:2px 8px;margin-top:4px;width:max-content}.gtag2 i{width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.side .brand>div{display:grid}
+.phb{display:flex;gap:10px;align-items:center;margin:2px 0 6px}.phb>div{display:grid}.phb h2{margin:0;font-size:19px}.phb .logo{width:38px;height:38px;border-radius:11px;background:var(--ac);color:#111;display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.phb.sm .logo{width:30px;height:30px;font-size:12px;border-radius:9px}.phb.sm b{font-size:14px;color:#fff}

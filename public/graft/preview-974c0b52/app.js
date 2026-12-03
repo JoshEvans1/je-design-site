@@ -45,6 +45,7 @@
       cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', book: '<path d="M4 4h11a3 3 0 013 3v14H7a3 3 0 01-3-3z"/><path d="M4 18a3 3 0 013-3h11"/>',
       pound: '<path d="M17 6a4 4 0 00-7 2.5V20M6 20h12M6 13h8"/>', card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', hard: '<path d="M4 15a8 8 0 0116 0M2 15h20v3H2zM10 7V4h4v3"/>'
     }; return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (P[name] || "") + "</svg>"; }
+  function gtag() { return '<span class="gtag2"><i></i>Graft</span>'; }
   function deptTag(id) { var d = dept(id); return '<span class="tag"><span class="dot" style="background:' + d.col + '"></span>' + esc(d.name) + "</span>"; }
   var STATUS = { enquiry: ["Enquiry", ""], quoted: ["Quoted", "blue"], booked: ["Booked", "blue"], onway: ["On the way", "warn"], progress: ["In progress", "warn"], done: ["Done", "ok"], invoiced: ["Invoiced", "dark"], paid: ["Paid", "ok"] };
   function stPill(s) { var x = STATUS[s] || [s, ""]; return '<span class="pill ' + x[1] + '">' + x[0] + "</span>"; }
@@ -82,7 +83,7 @@
     var overdue = G.invoices.filter(function (i) { return i.status === "overdue"; }).length;
     var nav = [["dash", "home", "Today"], ["board", "board", "Job allocation", unas], ["jobs", "jobs", "Jobs"], ["enq", "inbox", "Enquiries", G.enquiries.length], ["quotes", "quote", "Quotes"], ["invoices", "inv", "Invoices", overdue], ["customers", "users", "Customers"], ["plans", "shield", "Service plans"], ["certs", "cert", "Certificates & notices", G.notices.filter(function (n) { return n.status === "todo"; }).length], ["scaff", "board", "Scaffolding", (G.scaff || []).filter(function (x) { return x.status === "up" && daysFrom(scInsp(x)) < 0; }).length], ["vans", "van", "Vans & tracking"], ["stock", "box", "Stock & materials"]];
     if (can("team")) nav.push(["team", "team", "Team"]); if (can("reports")) nav.push(["reports", "chart", "Reports"]);
-    return '<div class="app"><aside class="side"><div class="brand"><span class="logo">VS</span><div><b>' + esc(G.biz.name) + "</b><small>" + esc(G.biz.town) + "</small></div></div>" +
+    return '<div class="app"><aside class="side"><div class="brand"><span class="logo">' + esc(initials(G.biz.name)) + '</span><div><b>' + esc(G.biz.name) + '</b>' + gtag() + "</div></div>" +
       nav.map(function (n) { return '<a href="#o/' + n[0] + '"' + (active === n[0] ? ' class="on" aria-current="page"' : "") + ">" + I(n[1]) + n[2] + (n[3] ? '<span class="n">' + n[3] + "</span>" : "") + "</a>"; }).join("") +
       '<div class="me">' + (me ? '<b style="color:#fff">' + esc(me.name) + "</b><br>" + esc(me.title) : "") + "</div></aside><main class=\"main\" id=\"main\">" + html + "</main></div>";
   }
@@ -309,7 +310,7 @@
   // ---------- engineer app ----------
   function vEng(id) {
     var me = person(ME.engineer), mine = jobsOn(0).filter(function (j) { return j.who === me.id; });
-    var top = '<div class="phtop"><small>' + dayLabel(0) + "</small><h2>Hi " + esc(me.name.split(" ")[0]) + '</h2><small>' + mine.length + " jobs today · Van 1 (" + by(G.vans, "v1").reg + ")</small></div>";
+    var top = '<div class="phtop"><div class="phb sm"><span class="logo">' + esc(initials(G.biz.name)) + '</span><div><b>' + esc(G.biz.name) + '</b>' + gtag() + '</div></div><small>' + dayLabel(0) + "</small><h2>Hi " + esc(me.name.split(" ")[0]) + '</h2><small>' + mine.length + " jobs today · Van 1 (" + by(G.vans, "v1").reg + ")</small></div>";
     var body;
     if (id === "time") { body = timesheet(); } else if (id === "stock") { body = '<div class="ej"><span class="t">VAN 1 · ' + by(G.vans, "v1").reg + '</span>' + G.stock.filter(function (x) { return x.where === "v1"; }).map(function (x) { return '<div class="row between small"><span>' + esc(x.n) + "</span>" + (x.q < x.min ? '<span class="pill bad">' + x.q + " left</span>" : "<b>" + x.q + "</b>") + "</div>"; }).join("") + '</div><p class="small mute" style="margin:0 4px">Low items are added to the next yard pick-up automatically.</p>'; } else if (!id) {
       body = mine.map(function (j) { var c = cust(j.cust); return '<a class="ej" href="#eng/' + j.id + '" style="text-decoration:none;border-left:5px solid ' + dept(j.dept).col + '"><div class="row between"><span class="t">' + hm(j.start) + "–" + addMins(j.start, j.mins) + "</span>" + stPill(j.status) + "</div><b>" + esc(j.title) + '</b><span class="mute small">' + I("pin") + " " + esc(c.addr) + "</span>" + ((j.mats || []).some(function (m) { return m.from === "order"; }) ? '<span class="small" style="color:var(--ac2);font-weight:600">Pick up materials from the yard first</span>' : "") + "</a>"; }).join("") +
@@ -722,7 +723,7 @@
   function vSolo(tab) {
     soloInit(); var s = G.solo; tab = tab || "today";
     var owed = s.invs.filter(function (i) { return i.s !== "paid"; }).reduce(function (a, i) { return a + i.v; }, 0);
-    var top = '<div class="phtop"><small>' + dayLabel(0) + '</small><h2>' + esc(s.name) + '</h2><small>Just you · ' + money(owed) + " owed · " + s.quotes.length + " quotes out</small></div>";
+    var top = '<div class="phtop"><small>' + dayLabel(0) + '</small><div class="phb"><span class="logo">' + esc(initials(s.name)) + '</span><div><h2>' + esc(s.name) + '</h2>' + gtag() + '</div></div><small>Just you · ' + money(owed) + " owed · " + s.quotes.length + " quotes out</small></div>";
     var body;
     if (tab === "today") {
       body = '<div class="ej row between" style="display:flex"><div><span class="t">' + (s.clocked ? "CLOCKED IN 07:52" : "NOT CLOCKED IN") + '</span><br><b>' + (s.clocked ? "4h 38m today" : "Start your day") + '</b></div><button class="btn sm ' + (s.clocked ? "" : "pri") + '" data-sclock>' + (s.clocked ? "Clock out" : "Clock in") + "</button></div>" +
