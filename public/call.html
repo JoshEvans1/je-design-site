@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Book a free call — JE Design</title>
-<meta name="description" content="Pick a time for a free consultation call about your booking system or website, by phone or Google Meet.">
+<meta name="description" content="Pick a time for a free consultation call about your booking system or website, by phone, Google Meet or WhatsApp video.">
 <meta name="theme-color" content="#07080c">
 <link rel="canonical" href="https://je-design.co.uk/call.html">
 <meta property="og:type" content="website">
@@ -12,13 +12,13 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://je-design.co.uk/call.html">
 <meta property="og:title" content="Book a free call — JE Design">
-<meta property="og:description" content="Pick a time for a free consultation call about your booking system or website, by phone or Google Meet.">
+<meta property="og:description" content="Pick a time for a free consultation call about your booking system or website, by phone, Google Meet or WhatsApp video.">
 <meta property="og:image" content="https://je-design.co.uk/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Book a free call — JE Design">
-<meta name="twitter:description" content="Pick a time for a free consultation call about your booking system or website, by phone or Google Meet.">
+<meta name="twitter:description" content="Pick a time for a free consultation call about your booking system or website, by phone, Google Meet or WhatsApp video.">
 <meta name="twitter:image" content="https://je-design.co.uk/og.png">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,45 +27,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="je.css?v=20261203c">
+<link rel="stylesheet" href="je.css?v=20261204a">
 </head>
 <body>
 <a href="#main" class="btn sm" style="position:absolute;left:-999px;top:8px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
 <header data-je></header>
 <main id="main">
-<section class="sec" style="padding-top:60px">
+<section class="sec hbg" style="padding-top:60px;--hbg:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=60&auto=format&fit=crop')">
 <div class="glow" aria-hidden="true" style="top:-260px;left:50%;width:800px;height:600px;margin-left:-400px"></div>
-<div class="wrap" style="max-width:820px;position:relative">
+<div class="wrap" style="max-width:1080px;position:relative">
 <p class="eyebrow rise">Free consultation</p>
 <h1 class="h2 rise d1" style="margin:14px 0 10px" id="cTitle">Book a free call.</h1>
 <p class="banner info" id="cReq" hidden style="margin:0 0 14px"></p>
-<p class="lead rise d2"><span id="cMins">30</span> minutes to talk through your business, what you need and what it would cost. No hard sell.</p>
-<div class="panel rise d3" style="margin-top:34px" id="cBox">
-<div class="stack" style="gap:26px">
-<div><div class="lbl" style="margin-bottom:10px">How would you like to talk?</div>
-<div class="choices"><label class="choice"><input type="radio" name="method" value="phone" checked><span>Phone call</span></label><label class="choice"><input type="radio" name="method" value="meet"><span>Video (Google Meet)</span></label></div></div>
-<div><div class="lbl" style="margin-bottom:10px">Pick a day</div><div class="days" id="cDays" role="group" aria-label="Days"></div></div>
-<div><div class="lbl" style="margin-bottom:10px" id="cSlotLbl">Pick a time</div><div class="slots" id="cSlots" role="group" aria-label="Times"><p class="dim small">Choose a day first.</p></div></div>
-<form id="cForm" class="stack" hidden>
+<p class="lead rise d2" style="max-width:640px"><span id="cMins">30</span> minutes to talk through your business, what you need and what it would cost. No hard sell.</p>
+<div class="cl-grid" id="cBox">
+<div class="panel rise d3 cl-main">
+<ol class="cl-prog" aria-label="Steps"><li data-s="1" class="on"><i>1</i>How</li><li data-s="2"><i>2</i>When</li><li data-s="3"><i>3</i>Your details</li></ol>
+<div class="cl-step" id="cS1"><h2 class="cl-h"><i>1</i>How would you like to talk?</h2>
+<div class="cl-ways" role="radiogroup" aria-label="How would you like to talk?">
+<label class="cl-way"><input type="radio" name="method" value="phone" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><b>Phone call</b><small>We ring you</small></span></label>
+<label class="cl-way"><input type="radio" name="method" value="whatsapp"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1-1.6-2-1-1 .9a5 5 0 01-2.7-2.7l.9-1-1-2z"/></svg><b>WhatsApp video</b><small>On your phone</small></span></label>
+<label class="cl-way"><input type="radio" name="method" value="meet"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10.5l6-3.5v10l-6-3.5"/></svg><b>Google Meet</b><small>Video, link by email</small></span></label>
+</div><p class="dim small" id="cWa" style="margin:10px 0 0" hidden></p></div>
+<div class="cl-step" id="cS2"><h2 class="cl-h"><i>2</i>Pick a day and time</h2>
+<div class="cal-wrap">
+<div class="cal" id="cCal"><div class="cal-top"><button type="button" class="cal-nav" id="cPrev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><b id="cMonth"></b><button type="button" class="cal-nav" id="cNextM" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<div class="cal-dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div class="cal-grid" id="cDays" role="group" aria-label="Days"></div>
+<p class="cal-key dim small"><i></i>Free times<i class="x"></i>Fully booked</p></div>
+<div class="cal-times"><div class="cal-when" id="cSlotLbl">Times</div><div id="cSlots" role="group" aria-label="Times"><p class="dim small">Finding the first free day…</p></div></div>
+</div></div>
+<form id="cForm" class="cl-step stack" hidden>
+<h2 class="cl-h"><i>3</i>Your details</h2>
 <div class="form2"><label class="field"><span>Your name</span><input class="inp" name="name" autocomplete="name" required></label>
 <label class="field"><span>Business</span><input class="inp" name="business" autocomplete="organization"></label>
-<label class="field"><span>Brief reference <span class="dim">(optional, e.g. JE-1042)</span></span><input class="inp" name="brief_ref" placeholder="JE-" autocapitalize="characters" maxlength="10"></label>
 <label class="field"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
-<label class="field"><span>Phone</span><input class="inp" name="phone" type="tel" autocomplete="tel" required></label></div>
-<label class="field"><span>Anything you'd like to cover? (optional)</span><textarea class="inp" name="notes"></textarea></label>
+<label class="field"><span id="cPhL">Phone</span><input class="inp" name="phone" type="tel" autocomplete="tel" required></label>
+<label class="field"><span>Brief reference <span class="dim">(optional, e.g. JE-1042)</span></span><input class="inp" name="brief_ref" placeholder="JE-" autocapitalize="characters" maxlength="10"></label></div>
+<label class="field"><span>Anything you'd like to cover? <span class="dim">(optional)</span></span><textarea class="inp" name="notes" placeholder="e.g. moving from Fresha, need deposits, want a new website too"></textarea></label>
 <div class="row between"><span class="msg err" id="cMsg" role="alert"></span><button class="btn pri big" id="cGo">Book my call</button></div>
 </form>
-</div></div>
-<div class="panel center stack" id="cDone" hidden style="margin-top:34px;align-items:center">
-<span class="pill ok">Booked</span><h2 class="h2" style="font-size:34px" id="cWhen"></h2><p class="lead" id="cHow"></p><p class="dim small">We've emailed you the details. Need to change it? Reply to that email.</p>
-<a href="brief.html" class="btn" id="cBrief">Fill in your brief before the call</a>
+</div>
+<aside class="cl-side rise d3">
+<div class="panel cl-who"><div class="cl-av"><svg class="mk" viewBox="0 0 2946 1490" aria-hidden="true"><path fill="currentColor" d="M586 1510C931 1510 1124 1335 1124 1022V0H726V1030C726 1142 676 1196 586 1196C495 1196 444 1142 444 1032V931H40V1024C40 1336 236 1510 586 1510ZM1234 1490H2304V1164H1638V896H2252V578H1638V326H2308V0H1234Z"/><rect x="2536" y="1080" width="410" height="410" fill="var(--ac)"/></svg></div>
+<div><b>You'll talk to our team</b><small class="dim">JE Design · South Wales</small></div>
+<ul class="cl-pts"><li>We'll look at how you take bookings now</li><li>A quick live demo of your new system</li><li>A clear price, there and then. No pressure.</li></ul>
+<p class="cl-note small">Once it's booked, we'll email you who you'll be talking to.</p></div>
+<div class="panel cl-sum" aria-live="polite"><div class="lbl">Your call</div>
+<dl><div><dt>How</dt><dd id="sHow">Phone call</dd></div><div><dt>Day</dt><dd id="sDay" class="dim">Not picked yet</dd></div><div><dt>Time</dt><dd id="sTime" class="dim">Not picked yet</dd></div><div><dt>Length</dt><dd><span id="sMins">30</span> minutes, free</dd></div></dl></div>
+</aside>
+</div>
+<div class="cl-bar" id="cBar" hidden><div><b id="bWhen"></b><small id="bHow"></small></div><button type="button" class="btn pri" id="bGo">Your details</button></div>
+<div class="panel center stack cl-done" id="cDone" hidden>
+<span class="cl-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<span class="pill ok">Booked</span><h2 class="h2" style="font-size:34px" id="cWhen"></h2><p class="lead" id="cHow"></p>
+<div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" id="cGcal" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" id="cIcs" download="je-design-call.ics">Add to Apple / Outlook</a></div>
+<p class="dim small">We've emailed you the details. Need to change it? Reply to that email.</p>
+<a href="brief.html" class="btn pri" id="cBrief">Fill in your brief before the call</a>
 </div>
 </div>
 </section>
 </main>
 <footer data-je></footer>
-<script src="config.js?v=20261203c"></script>
-<script src="je.js?v=20261203c"></script>
-<script src="call.js?v=20261203c"></script>
+<script src="config.js?v=20261204a"></script>
+<script src="je.js?v=20261204a"></script>
+<script src="call.js?v=20261204a"></script>
 </body>
 </html>

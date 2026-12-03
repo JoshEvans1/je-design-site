@@ -29,7 +29,7 @@
     e.preventDefault(); lm.className = "msg"; lm.textContent = "";
     if (!J.sb) { lm.textContent = "Not connected yet."; return; }
     var em = lf.email.value.trim(), b = J.$("#lGo");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { lm.className = "msg err"; lm.textContent = "Check your email address."; return; }
+    if (!J.isWho(em)) { lm.className = "msg err"; lm.textContent = "Check your email or mobile number."; return; }
     if (!usePw) {
       b.disabled = true; b.textContent = "Sending…";
       var x = await J.call("hq-public", { action: "login_link", email: em });
@@ -38,8 +38,10 @@
       return;
     }
     b.disabled = true; b.textContent = "Logging in…";
-    var r = await J.sb.auth.signInWithPassword({ email: em, password: lf.password.value });
-    if (r.error) { b.disabled = false; b.textContent = "Log in"; lm.className = "msg err"; lm.textContent = "That email and password don't match."; return; }
+    var w = await J.loginEmail(em, lf.password.value);
+    if (w.error) { b.disabled = false; b.textContent = "Log in"; lm.className = "msg err"; lm.textContent = w.error; return; }
+    var r = await J.sb.auth.signInWithPassword({ email: w.email, password: lf.password.value });
+    if (r.error) { b.disabled = false; b.textContent = "Log in"; lm.className = "msg err"; lm.textContent = "Those details and password don't match."; return; }
     if (!(await route())) { location.replace("account.html"); }
   };
   nf.onsubmit = async function (e) {
@@ -54,7 +56,7 @@
     if (r.error) { nm.textContent = r.error.message; return; }
     nf.innerHTML = '<div class="center stack" style="align-items:center;padding:10px 0"><span class="pill ok">Nearly done</span><h1 class="h2" style="font-size:30px">Check your email</h1><p class="mute">We\'ve sent a link to <b>' + J.esc(d.email) + '</b>. Tap it to finish and you\'re in. Have a look in junk if it\'s not there in a minute.</p></div>';
   };
-  J.$("#lForgot").onclick = function () { lf.hidden = true; J.$("#nForm").hidden = true; rf.hidden = false; rf.email.value = lf.email.value; };
+  J.$("#lForgot").onclick = function () { lf.hidden = true; J.$("#nForm").hidden = true; rf.hidden = false; rf.email.value = lf.email.value.indexOf("@") >= 0 ? lf.email.value : ""; };
   J.$("#rBack").onclick = function () { rf.hidden = true; lf.hidden = false; };
   rf.onsubmit = async function (e) {
     e.preventDefault(); rm.className = "msg"; rm.textContent = "";

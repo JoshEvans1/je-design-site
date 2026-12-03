@@ -16,3 +16,32 @@
     f.hidden = true; document.getElementById("ctDone").hidden = false;
   });
 })();
+
+// Log in right here: a one-tap sign-in link by email, or email and password
+(function () {
+  var J = window.JE, f = document.getElementById("ctLogin"); if (!f || !J) return;
+  var usePw = false, b = document.getElementById("ctLGo"), m = document.getElementById("ctLMsg");
+  document.getElementById("ctPwT").onclick = function () {
+    usePw = !usePw; f.password.hidden = !usePw; b.textContent = usePw ? "Log in" : "Send link";
+    this.textContent = usePw ? "Email me a link instead" : "Use my password instead";
+    document.getElementById("ctLHint").innerHTML = usePw ? 'Forgotten it? <a class="link" href="login.html">Reset your password</a>.' : "We'll email you a one-tap sign-in link.";
+    m.textContent = ""; if (usePw) f.password.focus();
+  };
+  f.onsubmit = async function (e) {
+    e.preventDefault(); var em = f.email.value.trim();
+    if (!J.isWho(em)) { m.className = "msg small err"; m.textContent = "Check your email or mobile number."; return; }
+    if (!J.sb) { m.className = "msg small err"; m.textContent = "Not connected yet."; return; }
+    b.disabled = true;
+    if (usePw) {
+      b.textContent = "Logging in…";
+      var w = await J.loginEmail(em, f.password.value);
+      var r = w.error ? { error: w } : await J.sb.auth.signInWithPassword({ email: w.email, password: f.password.value });
+      if (r.error) { b.disabled = false; b.textContent = "Log in"; m.className = "msg small err"; m.textContent = w.error || "Those details and password don't match."; return; }
+      var me = await J.sb.rpc("hq_me"); location.replace(me.data && me.data.role ? "hq.html" : "account.html"); return;
+    }
+    b.textContent = "Sending…";
+    var x = await J.call("hq-public", { action: "login_link", email: em });
+    b.disabled = false; b.textContent = "Send link";
+    m.className = "msg small " + (x.error ? "err" : "ok"); m.textContent = x.error ? x.error.message : "Check your email (and junk). If you have an account, your sign-in link is there.";
+  };
+})();

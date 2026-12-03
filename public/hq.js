@@ -1,17 +1,28 @@
 // JE Design HQ dashboard
 (function () {
   var J = window.JE, sb = J.sb, $ = J.$, $$ = J.$$, esc = J.esc, money = J.money, day = J.day;
-  var ME = null, view = $("#hView"), D = {}, seg = { customers: "all", avail: "hours", calls: "upcoming", briefs: "new", quotes: "open" };
+  var ME = null, view = $("#hView"), D = {}, seg = { customers: "all", avail: "hours", calls: "diary", briefs: "new", quotes: "open" };
   var ROLE = { owner: "Owner", admin: "Admin", sales: "Sales", support: "Support" };
   var CAT = { paying: "Paying", free: "Free", prospect: "Prospect" };
   var STATUS = { lead: "Lead", setup: "Setting up", live: "Live", paused: "Paused", cancelled: "Cancelled" };
   var TERM = { monthly: "Monthly", contract12: "12-month contract", prepaid: "12 months upfront" };
   var PROD = { booking: "Booking system", website: "Websites", custom: "Custom work" };
   var PAY = { paid: ["ok", "Paid"], due: ["warn", "Due"], overdue: ["bad", "Overdue"], failed: ["bad", "Failed"], none: ["", "No billing"] };
-  var FEATS = [["page_gallery", "Gallery page"], ["page_about", "About page"], ["page_services", "Services page"], ["home_reviews", "Reviews on home page"], ["tab_clients", "Clients tab"], ["tab_reviews", "Reviews tab"], ["tab_services", "Services tab"], ["payments", "Deposits & payments"], ["staff_accounts", "Staff accounts"], ["phone_calendar", "Phone calendar"], ["app", "Home-screen app"], ["texts", "Texts"], ["forms", "Consultation forms"], ["rebooking", "Rebooking reminders"], ["waitlist", "Waiting list"], ["vouchers", "Gift vouchers"], ["packages", "Packages"], ["reports", "Accountant reports (£5 add-on)"], ["offers", "Offers to clients"], ["colours", "Owner can change colours"], ["loyalty", "Stamp card"], ["staff_pay", "Team pay (commission, wages, tips, rent)"], ["noshow", "No-show protection (saved card)"], ["take_payments", "Card payments by QR & text link"]];
+  // Every switch on a customer's booking site, grouped the way an owner thinks about them. [key, name, what it does, off unless set]
+  var FGROUPS = [
+    ["Website", [["page_gallery", "Gallery page", "Photos of their work"], ["page_about", "About page", "Their story and team"], ["page_services", "Services page", "Treatments and prices"], ["home_reviews", "Reviews on the home page", "Star ratings from clients"], ["colours", "Owner can change colours", "Pick a colour theme in their Settings"]]],
+    ["Diary & team", [["tab_clients", "Clients tab", "Client records and history"], ["tab_reviews", "Reviews tab", "Read and hide reviews"], ["tab_services", "Services tab", "Owner edits treatments and prices"], ["staff_accounts", "Staff logins", "Each team member gets their own login"], ["phone_calendar", "Phone calendar sync", "Bookings show in their phone's calendar"], ["app", "Home-screen app", "Diary and website install like an app"], ["staff_pay", "Team pay", "Commission, wages, tips and chair rent"], ["insights", "Owner insights", "Busiest times, top treatments and ideas"]]],
+    ["Getting paid", [["take_payments", "QR code and text link payments", "Clients pay on their phone, with tips"], ["payments", "Card machine and deposits", "Stripe card reader, deposits and payment requests"], ["noshow", "No-show protection", "Saved card, with a fee if they don't turn up"], ["vouchers", "Gift vouchers", "Sell and use gift vouchers"], ["packages", "Packages", "Courses of treatments"], ["shop", "Shop", "Sell products, collected in the salon"]]],
+    ["Bringing clients back", [["texts", "Text messages", "Confirmations and reminders by text"], ["rebooking", "Rebook reminders", "A nudge when they're due back"], ["waitlist", "Waiting list", "Clients join a list when a day is full"], ["offers", "Offers", "Gap offers and offers to clients"], ["loyalty", "Stamp card", "Money off every few visits"], ["refer", "Refer a friend", "Both get money off"]]],
+    ["Clients", [["forms", "Consultation forms", "Forms and patch tests before their visit"], ["photos", "Photos when booking", "Clients add a photo when they book"]]],
+    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide \u201cPowered by JE Design\u201d", "Paid add-on (Starter only)", 1]]]
+  ];
+  var FEATS = []; FGROUPS.forEach(function (g) { g[1].forEach(function (x) { FEATS.push(x); }); });
+  function featOn(fe, x) { return x[3] ? fe[x[0]] === true : fe[x[0]] !== false; }
 
   function admin() { return ME && (ME.role === "owner" || ME.role === "admin"); }
   function seller() { return admin() || (ME && ME.role === "sales"); }
+  function poss(n) { n = String(n || ""); return /s$/i.test(n) ? n + "\u2019" : n + "\u2019s"; }
   function pill(cls, t) { return '<span class="pill ' + (cls || "") + '">' + esc(t) + "</span>"; }
   function payPill(c) { if (c.category === "free") return pill("ac", "Free"); if (c.category === "prospect") return pill("", "Prospect"); var p = PAY[c.payment_status] || PAY.none; return pill(p[0], p[1]); }
   function unpaid(c) { return c.category === "paying" && ["due", "overdue", "failed"].indexOf(c.payment_status) >= 0; }
@@ -19,6 +30,54 @@
   function pence(v) { return Math.round(parseFloat(String(v).replace(/[^0-9.]/g, "")) * 100) || 0; }
   function when(t) { return new Date(t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }); }
   function kv(pairs) { return '<div class="kv">' + pairs.map(function (p) { return "<div><span>" + p[0] + "</span><b>" + p[1] + "</b></div>"; }).join("") + "</div>"; }
+  // Fuller client record, in tidy fold-out groups (saved with the Edit form)
+  var XF = [
+    ["Legal & billing", "For proper invoices and contracts", [["biz_type", "Business type", "sel", { "": "Not set", sole_trader: "Sole trader", ltd: "Limited company", partnership: "Partnership", other: "Other" }], ["company_number", "Company number"], ["vat_number", "VAT number"], ["accounts_email", "Accounts email", "email"], ["billing_address", "Billing address", "area"]]],
+    ["Data protection", "Proof they agreed. You hold their clients' data, so keep this up to date", [["terms_accepted_at", "Accepted our terms on", "date"], ["terms_version", "Terms version"], ["dpa_accepted_at", "Agreed data processing on", "date"], ["marketing_ok", "Happy to get news and offers from us", "chk"]]],
+    ["Website & domain", "We buy and own domains by default. Mark it if they already had their own", [["domain_owner", "Domain owned by", "sel", { je: "JE Design (us)", client: "The client" }], ["domain_registrar", "Registered with", "", "e.g. Cloudflare, 123-reg"], ["domain_renews", "Domain renews", "date"], ["google_business", "Google Business link"], ["instagram", "Instagram", "", "@theirbusiness"], ["facebook", "Facebook"]]],
+    ["Sales", "Where they came from and what they used before", [["industry", "Industry", "", "e.g. Hair salon, Barber, Nails"], ["team_size", "Team size", "sel", { "": "Not set", "1": "Just them", "2-3": "2–3", "4-6": "4–6", "7+": "7 or more" }], ["source", "How they found us", "sel", { "": "Not set", google: "Google search", social: "Instagram / Facebook", referral: "Recommended", walkin: "Met in person", ad: "Advert", other: "Other" }], ["referred_by", "Referred by"], ["previous_system", "What they used before", "", "e.g. Fresha, Booksy, paper diary"]]]
+  ];
+  // Who's taking a call. Owners, admins and team leaders hand them out; until then the client is told "someone from our team"
+  var SOCIAL = [["instagram", "Instagram", "https://instagram.com/jedesign"], ["facebook", "Facebook", "https://facebook.com/jedesign"], ["linkedin", "LinkedIn", "https://linkedin.com/company/je-design"], ["tiktok", "TikTok", "https://tiktok.com/@jedesign"]];
+  function canAssign() { var m = (D.staff || []).filter(function (x) { return ME && x.user_id === ME.user_id; })[0]; return admin() || !!(m && m.lead && m.active); }
+  function callers() { return (D.staff || []).filter(function (x) { return x.active && x.takes_calls !== false; }); }
+  function lonMins(t) { var p = new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/London" }).split(":"); return +p[0] * 60 + +p[1]; }
+  function lonDate(t) { return new Date(t).toLocaleDateString("en-CA", { timeZone: "Europe/London" }); }
+  function isoDow(dstr) { var d = new Date(dstr + "T12:00:00Z").getUTCDay(); return d === 0 ? 7 : d; }
+  // Is this person free for this call? (working then, not off, not on another call)
+  function freeFor(u, c) {
+    var dd = lonDate(c.starts_at), a = lonMins(c.starts_at), b = lonMins(c.ends_at), s0 = +new Date(c.starts_at), e0 = +new Date(c.ends_at);
+    var works = (D.hours || []).some(function (h) { return h.user_id === u && h.weekday === isoDow(dd) && h.start_min <= a && h.end_min >= b; });
+    var off = (D.blocks || []).some(function (k) { return (!k.user_id || k.user_id === u) && +new Date(k.starts_at) < e0 && +new Date(k.ends_at) > s0; });
+    var busy = D.calls.some(function (x) { return x.id !== c.id && x.status === "booked" && x.host_id === u && +new Date(x.starts_at) < e0 && +new Date(x.ends_at) > s0; });
+    return busy ? "busy" : off ? "off" : works ? "free" : "out";
+  }
+  function hostPick(c) {
+    var team = callers(), h = (D.staff || []).filter(function (x) { return x.user_id === c.host_id; })[0];
+    if (!canAssign() || !team.length || c.status !== "booked") return h ? esc(h.name) + (h.title ? ' <span class="dim">· ' + esc(h.title) + "</span>" : "") : '<span class="dim">Not assigned yet</span>';
+    var L = { free: "free", busy: "on another call", off: "off", out: "not working then" };
+    return '<select class="inp" data-host="' + c.id + '" style="width:100%;min-width:210px;max-width:280px;min-height:38px"><option value="">Not assigned yet</option>' + team.map(function (x) { var f = x.user_id === c.host_id ? "free" : freeFor(x.user_id, c); return '<option value="' + x.user_id + '"' + (x.user_id === c.host_id ? " selected" : "") + (f === "busy" ? " disabled" : "") + ">" + esc(x.name || x.email) + (x.user_id === c.host_id ? "" : " (" + L[f] + ")") + "</option>"; }).join("") + "</select>";
+  }
+  function moreFields(c) {
+    return '<div class="xf">' + XF.map(function (g) {
+      var filled = g[2].filter(function (f) { var v = c[f[0]]; return f[2] === "chk" ? v : v && String(v) !== "" && !(f[0] === "domain_owner"); }).length;
+      return '<details class="xfg"><summary><b>' + g[0] + '</b><small class="dim">' + g[1] + '</small><span class="pill">' + filled + " / " + g[2].length + "</span></summary><div class=\"form2\">" + g[2].map(function (f) {
+        var k = f[0], v = c[k] == null ? "" : c[k], t = f[2] || "";
+        if (t === "chk") return '<label class="row small full"><input type="checkbox" name="x_' + k + '"' + (v ? " checked" : "") + "> " + esc(f[1]) + "</label>";
+        if (t === "sel") return '<label class="field"><span>' + esc(f[1]) + '</span><select class="inp" name="x_' + k + '">' + opts(f[3], String(v)) + "</select></label>";
+        if (t === "area") return '<label class="field full"><span>' + esc(f[1]) + '</span><textarea class="inp" name="x_' + k + '" rows="2">' + esc(v) + "</textarea></label>";
+        if (t === "date") v = String(v).slice(0, 10);
+        return '<label class="field"><span>' + esc(f[1]) + '</span><input class="inp" name="x_' + k + '" type="' + (t || "text") + '" value="' + esc(v) + '"' + (f[3] ? ' placeholder="' + esc(f[3]) + '"' : "") + "></label>";
+      }).join("") + "</div></details>";
+    }).join("") + "</div>";
+  }
+  function moreRow(f, row) {
+    Array.prototype.forEach.call(f.elements, function (el) {
+      if (!el.name || el.name.indexOf("x_") !== 0) return; var k = el.name.slice(2);
+      row[k] = el.type === "checkbox" ? el.checked : el.type === "date" ? (el.value || null) : el.value.trim();
+    });
+    return row;
+  }
   function opts(map, cur) { return Object.keys(map).map(function (k) { return '<option value="' + k + '"' + (k === cur ? " selected" : "") + ">" + esc(map[k]) + "</option>"; }).join(""); }
   function segs(name, list) { return '<div class="seg" data-seg="' + name + '">' + list.map(function (x) { return '<button type="button" data-k="' + x[0] + '"' + (x[3] ? ' data-tone="' + x[3] + '"' : "") + ' aria-pressed="' + (seg[name] === x[0]) + '">' + esc(x[1]) + (x[2] != null ? (x[3] ? ' <span class="cnt">' + x[2] + "</span>" : " · " + x[2]) : "") + "</button>"; }).join("") + "</div>"; }
   var BTONE = { new: "ac", contacted: "warn", quoted: "pu", won: "ok", lost: "bad" }, BLBL = { new: "New", contacted: "Contacted", quoted: "Quoted", won: "Won", lost: "Lost" };
@@ -41,7 +100,8 @@
     ]);
     D.ov = rs[0].data || {}; D.cust = rs[1].data || []; D.plans = rs[2].data || []; D.calls = rs[3].data || []; D.briefs = rs[4].data || []; D.quotes = rs[5].data || []; D.msgs = rs[6].data || []; D.hosts = rs[7].data || []; D.creq = rs[8].error ? null : (rs[8].data || []);
     if (seller()) { var iv = await sb.from("hq_invoices").select("*").order("created_at.desc"); D.inv = iv.data || []; }
-    if (admin()) { var st = await Promise.all([sb.from("hq_staff").select("*").order("created_at"), sb.from("hq_settings").select("*").eq("id", 1).single(), sb.from("hq_hours").select("*").order("weekday"), sb.from("hq_blocks").select("*").order("starts_at")]); D.staff = st[0].data || []; D.set = st[1].data || {}; D.hours = st[2].data || []; D.blocks = st[3].data || []; }
+    var st = await Promise.all([sb.from("hq_staff").select("*").order("created_at"), admin() ? sb.from("hq_settings").select("*").eq("id", 1).single() : Promise.resolve({ data: null }), sb.from("hq_hours").select("*").order("weekday"), sb.from("hq_blocks").select("*").order("starts_at")]);
+    D.staff = st[0].data || []; D.set = st[1].data || D.set || null; D.hours = st[2].data || []; D.blocks = st[3].data || [];
     var nb = D.briefs.filter(function (b) { return b.status === "new"; }).length, nc = D.calls.filter(function (c) { return c.status === "booked" && new Date(c.starts_at) > new Date(); }).length, nm = D.msgs.filter(function (m) { return m.from_customer && !m.read_at; }).length;
     [["#nBriefs", nb], ["#nCalls", nc], ["#nMsgs", nm]].forEach(function (x) { var el = $(x[0]); el.hidden = !x[1]; el.textContent = x[1]; });
   }
@@ -66,13 +126,13 @@
     var T = [];
     function add(tone, title, sub, href) { T.push('<a class="todo ' + tone + '" href="' + href + '"><span class="dot" aria-hidden="true"></span><span><b>' + title + "</b>" + (sub ? '<span class="sub">' + sub + "</span>" : "") + '</span><span class="go" aria-hidden="true">→</span></a>'); }
     bad.forEach(function (c) { add("bad", (c.chase_level >= 3 ? "Call " : "Chase ") + esc(c.business_name), money(c.balance_due_pence, true) + " owed · " + (PAY[c.payment_status] || ["", ""])[1] + (c.chase_level ? " · " + c.chase_level + " of 3 reminders sent automatically" : ""), "#customers/" + c.id); });
-    down.forEach(function (c) { add("bad", esc(c.business_name) + "'s site isn't responding", "Checked " + (c.stats_at ? when(c.stats_at) : "recently"), "#customers/" + c.id); });
-    callsSoon.forEach(function (c) { var td = new Date(c.starts_at) < new Date(+t0 + 864e5); add("ac", (td ? "Call today: " : "Call tomorrow: ") + esc(c.name) + (c.business ? " · " + esc(c.business) : ""), when(c.starts_at) + " · " + (c.method === "meet" ? "Google Meet" : "Phone " + esc(c.phone)), "#calls"); });
+    down.forEach(function (c) { add("bad", esc(poss(c.business_name)) + " site isn't responding", "Checked " + (c.stats_at ? when(c.stats_at) : "recently"), "#customers/" + c.id); });
+    callsSoon.forEach(function (c) { var td = new Date(c.starts_at) < new Date(+t0 + 864e5); add("ac", (td ? "Call today: " : "Call tomorrow: ") + esc(c.name) + (c.business ? " · " + esc(c.business) : ""), when(c.starts_at) + " · " + (c.method === "meet" ? "Google Meet" : c.method === "whatsapp" ? "WhatsApp video " + esc(c.phone) : "Phone " + esc(c.phone)), "#calls"); });
     Object.keys(unread).forEach(function (id) { var c = cust(id); if (c) add("ac", "Reply to " + esc(c.business_name), unread[id] + " unread message" + (unread[id] > 1 ? "s" : ""), "#customers/" + id); });
     D.msgs.filter(function (m) { return m.kind === "edit" && !m.done_at; }).forEach(function (m) { var c = cust(m.customer_id); if (c) add("ac", "Website change for " + esc(c.business_name), esc(m.body.length > 70 ? m.body.slice(0, 70) + "…" : m.body), "#customers/" + c.id); });
     briefs.forEach(function (b) { add("ac", "New brief: " + esc(b.business || b.name), esc((b.answers.need || []).join(", ")) + " · " + day(b.created_at), "#briefs/" + b.id); });
     ending.forEach(function (c) { add("warn", esc(c.business_name) + " leaves on " + day(c.cancel_effective), "Worth a call to see if you can keep them", "#customers/" + c.id); });
-    renew.forEach(function (c) { add("warn", esc(c.business_name) + "'s " + (c.term === "prepaid" ? "year" : "contract") + " ends " + day(c.contract_end), "Time to talk about renewing", "#customers/" + c.id); });
+    renew.forEach(function (c) { add("warn", esc(poss(c.business_name)) + " " + (c.term === "prepaid" ? "year" : "contract") + " ends " + day(c.contract_end), "Time to talk about renewing", "#customers/" + c.id); });
     quotes.forEach(function (x) { add("", "Waiting on a quote: " + esc(x.title), esc(x.to_name || "") + (x.valid_until ? " · valid until " + day(x.valid_until) : ""), "#quotes/" + x.id); });
     reqs.forEach(function (r) { var c = r.customer_id ? cust(r.customer_id) : null; add("", "Waiting for " + esc(c ? c.business_name : r.name) + " to book a call", "Requested " + day(r.created_at), "#calls"); });
     setup.forEach(function (c) { add("", "Finish setting up " + esc(c.business_name), checkDone(c) + " of " + STEPS.length + " setup steps done", "#customers/" + c.id); });
@@ -151,7 +211,7 @@
         '<label class="field"><span>Website domain</span><input class="inp" name="domain" value="' + esc(c.domain) + '" placeholder="theirbusiness.co.uk"></label>' +
         '<label class="field"><span>Their Supabase URL</span><input class="inp" name="site_url" value="' + esc(c.site_url) + '" placeholder="https://xxxx.supabase.co"></label>' +
         '<label class="field"><span>Their publishable key</span><input class="inp" name="site_key" value="' + esc(c.site_key) + '" placeholder="sb_publishable_…"></label>' +
-        '<label class="field full"><span>Notes</span><textarea class="inp" name="notes">' + esc(c.notes) + "</textarea></label></div>" +
+        '<label class="field full"><span>Notes</span><textarea class="inp" name="notes">' + esc(c.notes) + "</textarea></label></div>" + moreFields(c) +
         (admin() ? '<label class="row small"><input type="checkbox" name="link_domain" checked> Point this domain (and www.) at their database on the shared booking site</label>' : "") +
         '<div class="row" style="flex-wrap:wrap;gap:16px"><span class="small dim">What they have from us:</span>' + Object.keys(PROD).map(function (k) { return '<label class="row small"><input type="checkbox" name="prod_' + k + '"' + ((c.products || ["booking"]).indexOf(k) >= 0 ? " checked" : "") + "> " + PROD[k] + "</label>"; }).join("") + "</div>" +
         '<div class="row"><button class="btn pri">Save</button>' + (ME.role === "owner" && c.site_url ? '<button type="button" class="btn" data-secret>Show control key</button>' : "") + '<span class="msg" data-m></span></div><p class="dim small" data-sec hidden></p></form>';
@@ -165,11 +225,11 @@
         '<label class="field"><span>Extra discount %</span><input class="inp" name="discount_pct" type="number" min="0" max="100" value="' + c.discount_pct + '"></label>' +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="texts_addon"' + (c.texts_addon ? " checked" : "") + "> Texts add-on</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="reports_addon"' + (c.reports_addon ? " checked" : "") + "> Reports add-on (£5)</label>" +
-        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£3, Starter)</label>" +
+        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2, Starter)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
-        '<label class="field"><span>Setup fee £</span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
+        '<label class="field"><span>Setup fee £ <span class="dim">(half price on Pro)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
         '<label class="field"><span>Start date</span><input class="inp" type="date" name="start_date" value="' + (c.start_date || "") + '"></label>' +
         '<label class="field"><span>Contract end</span><input class="inp" type="date" name="contract_end" value="' + (c.contract_end || "") + '"></label>' +
         '<label class="field"><span>Next payment date</span><input class="inp" type="date" name="next_payment_date" value="' + (c.next_payment_date || "") + '"></label>' +
@@ -193,7 +253,7 @@
   };
   function autoMonthly(f) {
     var p = plan(f.plan_id.value); if (!p || f.custom_plan.checked) return;
-    var base = p.monthly_pence + (f.texts_addon.checked ? (D.set && D.set.texts_addon_pence || 1000) : 0) + (f.reports_addon && f.reports_addon.checked ? (D.set && D.set.reports_addon_pence || 500) : 0) + (f.nobadge_addon && f.nobadge_addon.checked && f.plan_id && f.plan_id.value === "starter" ? (D.set && D.set.nobadge_addon_pence != null ? D.set.nobadge_addon_pence : 300) : 0);
+    var base = p.monthly_pence + (f.texts_addon.checked && !((p.features || {}).texts === true) ? (D.set && D.set.texts_addon_pence || 1000) : 0) + (f.reports_addon && f.reports_addon.checked && !((p.features || {}).reports === true) ? (D.set && D.set.reports_addon_pence || 500) : 0) + (f.nobadge_addon && f.nobadge_addon.checked && f.plan_id && f.plan_id.value === "starter" ? (D.set && D.set.nobadge_addon_pence != null ? D.set.nobadge_addon_pence : 200) : 0);
     var disc = +f.discount_pct.value || 0;
     f.monthly.value = pounds(Math.round(base * (100 - disc) / 100 * termFactor(f.term.value)));
     termHint(f);
@@ -215,7 +275,7 @@
     if (a === "billing" && f) {
       ["plan_id", "discount_pct", "texts_addon", "reports_addon", "nobadge_addon", "custom_plan", "term"].forEach(function (k) { f[k].addEventListener("change", function () { autoMonthly(f); termHint(f); }); }); termHint(f);
       $('[data-a="signup"]', f) && ($('[data-a="signup"]', f).onclick = async function () { if (c.stripe_subscription_id) return; var r = await J.call("hq-billing", { action: "signup_link", customer_id: c.id }); if (r.error) return say(r.error.message, 1); try { await navigator.clipboard.writeText(r.data.url); say("Sign-up link copied. Send it to them."); } catch (e) { prompt("Copy this sign-up link:", r.data.url); } });
-      $('[data-a="pushplan"]', f).onclick = async function () { var p = plan(f.plan_id.value); if (!p) return say("Pick a plan first.", 1); var feats = Object.assign({}, p.features, { texts: f.texts_addon.checked, reports: !!(f.reports_addon && f.reports_addon.checked), no_badge: !!(f.nobadge_addon && f.nobadge_addon.checked) }); var r = await J.call("hq-control", { customer_id: c.id, action: "set_plan", plan: p.id, plan_name: p.name, max_staff: (+f.max_staff.value || p.max_staff || null), features: feats }); if (r.error) return say(r.error.message, 1); say("Their site is now on " + p.name + "."); };
+      $('[data-a="pushplan"]', f).onclick = async function () { var p = plan(f.plan_id.value); if (!p) return say("Pick a plan first.", 1); var feats = Object.assign({}, p.features, { texts: f.texts_addon.checked, reports: !!(f.reports_addon && f.reports_addon.checked) || (p.features || {}).reports === true, no_badge: !!(f.nobadge_addon && f.nobadge_addon.checked) }); var r = await J.call("hq-control", { customer_id: c.id, action: "set_plan", plan: p.id, plan_name: p.name, max_staff: (+f.max_staff.value || p.max_staff || null), features: feats }); if (r.error) return say(r.error.message, 1); if (feats.texts) await J.call("hq-control", { customer_id: c.id, action: "set_config", config: { sms_cap: 150 } }); say("Their site is now on " + p.name + "."); };
       f.onsubmit = async function (e) {
         e.preventDefault();
         var row = { max_staff: +f.max_staff.value || null, category: f.category.value, plan_id: f.plan_id.value || null, term: f.term.value, discount_pct: +f.discount_pct.value || 0, texts_addon: f.texts_addon.checked, reports_addon: !!(f.reports_addon && f.reports_addon.checked), nobadge_addon: !!(f.nobadge_addon && f.nobadge_addon.checked), custom_plan: f.custom_plan.checked, custom_name: f.custom_name.value.trim(), monthly_pence: pence(f.monthly.value), setup_fee_pence: pence(f.setup.value), start_date: f.start_date.value || null, contract_end: f.contract_end.value || null, next_payment_date: f.next_payment_date.value || null, balance_due_pence: pence(f.balance.value), payment_status: f.payment_status.value, next_payment_pence: pence(f.monthly.value) };
@@ -236,6 +296,7 @@
       e.preventDefault();
       var row = { contact_name: f.contact_name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), domain: f.domain.value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, ""), site_url: f.site_url.value.trim().replace(/\/+$/, ""), site_key: f.site_key.value.trim(), notes: f.notes.value };
       if (ME.role !== "support") { row.business_name = f.business_name.value.trim(); row.status = f.status.value; }
+      moreRow(f, row);
       if (f.prod_booking) row.products = Object.keys(PROD).filter(function (k) { return f["prod_" + k].checked; });
       try { await q(sb.from("hq_customers").update(row).eq("id", c.id)); } catch (x) { return say(x.message, 1); }
       if (admin() && f.link_domain && f.link_domain.checked && row.domain) {
@@ -265,40 +326,104 @@
       '<div class="scroll"><table class="tbl">' + Object.keys(LBL).filter(function (k) { return d[k]; }).map(function (k) { return '<tr><th style="width:180px">' + LBL[k] + '</th><td style="white-space:pre-wrap">' + esc(d[k]) + "</td></tr>"; }).join("") + (hrs ? '<tr><th>Opening hours</th><td>' + esc(hrs) + "</td></tr>" : "") + "</table></div>" +
       ((st.files || []).length ? '<div class="row" style="flex-wrap:wrap;gap:10px">' + st.files.map(function (f, i) { return urls[i] ? '<a href="' + esc(urls[i]) + '" target="_blank" rel="noopener" class="setupfile" title="' + esc(f.name) + '">' + (/\.pdf$/i.test(f.path) ? '<span>PDF</span>' : '<img src="' + esc(urls[i]) + '" alt="' + esc(f.name) + '">') + "<small>" + esc(f.kind === "logo" ? "Logo" : f.kind === "prices" ? "Price list" : "Photo") + "</small></a>" : ""; }).join("") + "</div>" : "");
   }
+  // What a plan (plus their paid add-ons) gives a customer
+  function planFeats(c, p) { if (!p) return null; return Object.assign({}, p.features || {}, { texts: !!c.texts_addon || (p.features || {}).texts === true, reports: !!c.reports_addon || (p.features || {}).reports === true, no_badge: !!c.nobadge_addon }); }
+  function swRow(x, on, planOn, extra) {
+    var diff = planOn !== null && on !== planOn;
+    return '<label class="swr' + (diff ? " diff" : "") + '"><span class="swt"><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small>" + (diff ? '<em>' + (on ? "Extra: not in their plan" : "Off: their plan includes it") + "</em>" : "") + '</span><input type="checkbox" class="tg" name="' + x[0] + '"' + (on ? " checked" : "") + (extra || "") + '><span class="tgk" aria-hidden="true"></span></label>';
+  }
   async function loadSwitches(c, pane) {
     var r = await J.call("hq-control", { customer_id: c.id, action: "get_config" });
     if (r.error) { pane.innerHTML = '<div class="panel"><p class="msg err">' + esc(r.error.message) + "</p></div>"; return; }
-    var cfg = r.data.config || {}, fe = cfg.features || {};
-    pane.innerHTML = '<form class="panel stack" data-f="sw"><p class="small mute">These are the Developer-tab switches on their site. Changes go live straight away.</p><div class="form2">' +
-      FEATS.map(function (x) { return '<label class="row small"><input type="checkbox" name="' + x[0] + '"' + (fe[x[0]] !== false ? " checked" : "") + "> " + esc(x[1]) + "</label>"; }).join("") +
-      '<label class="field"><span>Monthly text limit (0 = none)</span><input class="inp" name="sms_cap" type="number" min="0" value="' + (+cfg.sms_cap || 0) + '"></label>' +
-      '<label class="row small"><input type="checkbox" name="lock_name"' + (cfg.lock_name ? " checked" : "") + "> Lock their business name</label>" +
-      ("search_visible" in cfg ? '<label class="row small"><input type="checkbox" name="search_visible"' + (cfg.search_visible ? " checked" : "") + (admin() ? "" : " disabled") + "> Show their site on Google</label>" : "") + "</div>" +
-      '<div class="row"><button class="btn pri">Save to their site</button><span class="msg" data-m></span></div></form>';
-    var f = $("form", pane);
-    f.onsubmit = async function (e) { e.preventDefault(); var feats = Object.assign({}, fe); FEATS.forEach(function (x) { feats[x[0]] = f[x[0]].checked; }); var r2 = await J.call("hq-control", { customer_id: c.id, action: "set_config", config: Object.assign({ features: feats, sms_cap: +f.sms_cap.value || 0, lock_name: f.lock_name.checked }, f.search_visible && !f.search_visible.disabled ? { search_visible: f.search_visible.checked } : {}) }); var m = $("[data-m]", f); m.className = "msg " + (r2.error ? "err" : "ok"); m.textContent = r2.error ? r2.error.message : "Saved to their site."; };
+    var cfg = r.data.config || {}, fe = cfg.features || {}, p = plan(c.plan_id), pf = planFeats(c, p);
+    var cards = FGROUPS.map(function (g) {
+      return '<section class="swg"><h3>' + esc(g[0]) + "</h3>" + g[1].map(function (x) { return swRow(x, featOn(fe, x), pf ? featOn(pf, x) : null); }).join("") + "</section>";
+    }).join("");
+    pane.innerHTML = '<form class="panel stack swf" data-f="sw">' +
+      '<div class="swh"><div><h2 class="h3">What\'s switched on for ' + esc(c.business_name) + '</h2><p class="small dim">' + (p ? "On the <b>" + esc(p.name) + "</b> plan. Anything different from the plan is marked." : "Not on a plan yet: pick one in Plan &amp; billing.") + " Changes go live on their site as soon as you save.</p></div>" +
+      (p ? '<button type="button" class="btn sm" data-swplan>Match the ' + esc(p.name) + " plan</button>" : "") + "</div>" +
+      '<div class="swgrid">' + cards +
+      '<section class="swg"><h3>Site settings</h3>' +
+        '<label class="swr"><span class="swt"><b>Monthly text limit</b><small>0 means no limit</small></span><input class="inp swn" name="sms_cap" type="number" min="0" step="10" value="' + (+cfg.sms_cap || 0) + '"></label>' +
+        swRow(["lock_name", "Lock their business name", "They can't change it in Settings"], !!cfg.lock_name, null) +
+        ("search_visible" in cfg ? swRow(["search_visible", "Show their site on Google", admin() ? "Turn on once the site is finished" : "Only an owner or admin can change this"], !!cfg.search_visible, null, admin() ? "" : " disabled") : "") +
+      "</section></div>" +
+      '<div class="swbar"><span class="msg" data-m>No changes yet</span><button class="btn pri" disabled>Save to their site</button></div></form>';
+    var f = $("form", pane), btn = $(".swbar button", f), m = $("[data-m]", f);
+    var snap = function () { return JSON.stringify(Array.prototype.map.call(f.querySelectorAll("input"), function (i) { return i.type === "checkbox" ? i.checked : i.value; })); }, base = snap();
+    var mark = function () { // refresh the "different from plan" notes and the save bar
+      if (pf) FEATS.forEach(function (x) { var i = f[x[0]], row = i.closest(".swr"), want = featOn(pf, x), diff = i.checked !== want, em = $("em", row); row.classList.toggle("diff", diff); if (diff && !em) { em = document.createElement("em"); $(".swt", row).appendChild(em); } if (em) { if (diff) em.textContent = i.checked ? "Extra: not in their plan" : "Off: their plan includes it"; else em.remove(); } });
+      var n = 0, now = JSON.parse(snap()), was = JSON.parse(base); now.forEach(function (v, i) { if (v !== was[i]) n++; });
+      btn.disabled = !n; m.className = "msg"; m.textContent = n ? n + " change" + (n === 1 ? "" : "s") + " not saved yet" : "No changes yet";
+    };
+    f.addEventListener("change", mark); f.addEventListener("input", mark);
+    var mp = $("[data-swplan]", f); if (mp) mp.onclick = function () { FEATS.forEach(function (x) { f[x[0]].checked = featOn(pf, x); }); mark(); };
+    f.onsubmit = async function (e) {
+      e.preventDefault(); btn.disabled = true; m.textContent = "Saving…";
+      var feats = Object.assign({}, fe); FEATS.forEach(function (x) { feats[x[0]] = f[x[0]].checked; });
+      var r2 = await J.call("hq-control", { customer_id: c.id, action: "set_config", config: Object.assign({ features: feats, sms_cap: +f.sms_cap.value || 0, lock_name: f.lock_name.checked }, f.search_visible && !f.search_visible.disabled ? { search_visible: f.search_visible.checked } : {}) });
+      if (r2.error) { m.className = "msg err"; m.textContent = r2.error.message; btn.disabled = false; return; }
+      fe = feats; base = snap(); mark(); m.className = "msg ok"; m.textContent = "Saved. It's live on their site.";
+    };
   }
   function addCustomerForm() {
     return '<form class="panel stack" id="addC" style="margin-bottom:20px"><h2 class="h3">Add a customer</h2><div class="form2"><label class="field"><span>Business name</span><input class="inp" name="business_name" required></label><label class="field"><span>Contact name</span><input class="inp" name="contact_name"></label><label class="field"><span>Email</span><input class="inp" name="email" type="email"></label><label class="field"><span>Phone</span><input class="inp" name="phone"></label>' +
       (admin() ? '<label class="field"><span>Category</span><select class="inp" name="category">' + opts(CAT, "paying") + "</select></label>" : "") + '</div><div class="row"><button class="btn pri">Add</button><button type="button" class="btn" data-x>Cancel</button></div></form>';
   }
 
+  function callCard(c, open) {
+        var b = D.briefs.filter(function (x) { return x.id === c.brief_id; })[0];
+        return '<details class="item" data-call="' + c.id + '"' + (open ? " open" : "") + '><summary><div><div class="ttl">' + esc(c.name) + (c.business ? " · " + esc(c.business) : "") + '</div><div class="sub">' + when(c.starts_at) + " · " + (c.method === "meet" ? "Google Meet" : c.method === "whatsapp" ? "WhatsApp video" : "Phone") + (c.status === "booked" ? (c.host_id ? " · " + esc(((D.staff || []).filter(function (x) { return x.user_id === c.host_id; })[0] || {}).name || "Assigned") : ' · <b style="color:var(--warn,#f5b84a)">Needs someone</b>') : "") + "</div></div>" + pill({ booked: "ac", done: "ok", cancelled: "", no_show: "bad" }[c.status], { booked: "Booked", done: "Done", cancelled: "Cancelled", no_show: "No-show" }[c.status]) + "</summary>" +
+          '<div class="bd">' + kv([["Phone", '<a class="link" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + "</a>"], ["Email", '<a class="link" href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>"], ["How", c.method === "meet" ? "Google Meet" + (D.set && D.set.meet_link ? ' · <a class="link" target="_blank" rel="noopener" href="' + esc(D.set.meet_link) + '">Join</a>' : "") : c.method === "whatsapp" ? '<a class="link" target="_blank" rel="noopener" href="https://wa.me/' + esc(String(c.phone || "").replace(/\D/g, "").replace(/^0/, "44")) + '">WhatsApp video call them</a>' : "Ring them"], ["Brief", b ? '<a class="link" href="#briefs/' + b.id + '">Read their brief</a>' : "None yet"], ["Taking it", hostPick(c)]]) +
+          (c.notes ? '<p class="mute" style="white-space:pre-wrap">' + esc(c.notes) + "</p>" : "") +
+          (seller() ? '<div class="row"><button class="btn sm" data-cs="done">Mark done</button><button class="btn sm" data-cs="no_show">No-show</button><button class="btn sm danger" data-cs="cancelled">Cancel call</button><a class="btn sm" href="#quotes/new/call:' + c.id + '">Make a quote</a></div>' : "") + "</div></details>";
+        }
   V.calls = function () {
     var now = new Date(), up = D.calls.filter(function (c) { return c.status === "booked" && new Date(c.ends_at) > now; }), past = D.calls.filter(function (c) { return !(c.status === "booked" && new Date(c.ends_at) > now); }).reverse();
     var list = seg.calls === "upcoming" ? up : seg.calls === "past" ? past : [];
-    if (seg.calls === "hours") seg.calls = "upcoming";
-    var openReq = (D.creq || []).filter(function (r) { return r.status === "open"; });
-    return '<div class="row between" style="flex-wrap:wrap;gap:12px">' + segs("calls", [["upcoming", "Coming up", up.length], ["past", "Past", past.length]].concat(D.creq ? [["requests", "Requests sent", openReq.length]] : [])) +
+    if (seg.calls === "hours") seg.calls = "diary";
+    var openReq = (D.creq || []).filter(function (r) { return r.status === "open"; }), need = up.filter(function (c) { return !c.host_id; }).length;
+    return '<div class="row between" style="flex-wrap:wrap;gap:12px">' + segs("calls", [["diary", "Diary", need ? need + " to hand out" : ""], ["upcoming", "Coming up", up.length], ["past", "Past", past.length]].concat(D.creq ? [["requests", "Requests sent", openReq.length]] : [])) +
       (D.creq && seller() ? '<button class="btn pri sm" id="reqCallB">Request a call</button>' : "") + "</div>" +
       '<div id="reqCallBox"></div>' +
-      (seg.calls === "requests" ? requestsView() : list.length ? '<div class="list">' + list.map(function (c) {
-        var b = D.briefs.filter(function (x) { return x.id === c.brief_id; })[0];
-        return '<details class="item" data-call="' + c.id + '"><summary><div><div class="ttl">' + esc(c.name) + (c.business ? " · " + esc(c.business) : "") + '</div><div class="sub">' + when(c.starts_at) + " · " + (c.method === "meet" ? "Google Meet" : "Phone") + "</div></div>" + pill({ booked: "ac", done: "ok", cancelled: "", no_show: "bad" }[c.status], { booked: "Booked", done: "Done", cancelled: "Cancelled", no_show: "No-show" }[c.status]) + "</summary>" +
-          '<div class="bd">' + kv([["Phone", '<a class="link" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + "</a>"], ["Email", '<a class="link" href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>"], ["How", c.method === "meet" ? "Google Meet" + (D.set && D.set.meet_link ? ' · <a class="link" target="_blank" rel="noopener" href="' + esc(D.set.meet_link) + '">Join</a>' : "") : "Ring them"], ["Brief", b ? '<a class="link" href="#briefs/' + b.id + '">Read their brief</a>' : "None yet"]]) +
-          (c.notes ? '<p class="mute" style="white-space:pre-wrap">' + esc(c.notes) + "</p>" : "") +
-          (seller() ? '<div class="row"><button class="btn sm" data-cs="done">Mark done</button><button class="btn sm" data-cs="no_show">No-show</button><button class="btn sm danger" data-cs="cancelled">Cancel call</button><a class="btn sm" href="#quotes/new/call:' + c.id + '">Make a quote</a></div>' : "") + "</div></details>";
-      }).join("") + "</div>" : '<div class="empty">' + (seg.calls === "upcoming" ? "No calls booked yet. Share je-design.co.uk/call.html" : "No past calls.") + "</div>");
+      (seg.calls === "diary" ? callDiary() : seg.calls === "requests" ? requestsView() : list.length ? '<div class="list">' + list.map(function (c) { return callCard(c, false); }).join("") + "</div>" : '<div class="empty">' + (seg.calls === "upcoming" ? "No calls booked yet. Share je-design.co.uk/call.html" : "No past calls.") + "</div>");
   };
+  // Diary: one column per person who takes calls, plus "Needs someone" for calls nobody's been given yet
+  function callDiary() {
+    var dd = seg.cday || lonDate(new Date()), dow = isoDow(dd), team = callers();
+    var dayCalls = D.calls.filter(function (c) { return c.status !== "cancelled" && lonDate(c.starts_at) === dd; });
+    var hrs = (D.hours || []).filter(function (h) { return h.weekday === dow; });
+    var lo = Math.min.apply(null, [9 * 60].concat(hrs.map(function (h) { return h.start_min; }), dayCalls.map(function (c) { return lonMins(c.starts_at); })));
+    var hi = Math.max.apply(null, [17 * 60].concat(hrs.map(function (h) { return h.end_min; }), dayCalls.map(function (c) { return lonMins(c.ends_at); })));
+    lo = Math.floor(lo / 60) * 60; hi = Math.ceil(hi / 60) * 60;
+    var PX = 1.8, H = (hi - lo) * PX, d0 = new Date(dd + "T12:00:00Z");
+    function y(m) { return ((m - lo) * PX).toFixed(1) + "px"; }
+    function shift(n) { var x = new Date(d0); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+    var M = { phone: "Phone", meet: "Google Meet", whatsapp: "WhatsApp" };
+    function block(c) {
+      var a = lonMins(c.starts_at), b = lonMins(c.ends_at);
+      return '<button type="button" class="cd-call ' + (c.status !== "booked" ? "st-" + c.status : !c.host_id ? "need" : "") + (seg.csel === c.id ? " sel" : "") + '" data-csel="' + c.id + '" style="top:' + y(a) + ";height:" + Math.max(26, (b - a) * PX - 3).toFixed(1) + 'px"><b>' + esc(c.name) + "</b><small>" + hm(a) + " · " + M[c.method] + (c.business ? " · " + esc(c.business) : "") + "</small></button>";
+    }
+    function col(id, title, sub, calls, shade) {
+      return '<div class="cd-col' + (id === "need" ? " cd-need" : "") + '"><div class="cd-h"><b>' + title + "</b><small>" + sub + '</small></div><div class="cd-body" style="height:' + H + 'px">' + (shade || "") + calls.map(block).join("") + "</div></div>";
+    }
+    var lines = ""; for (var m = lo; m < hi; m += 30) lines += '<i class="' + (m % 60 ? "half" : "") + '" style="top:' + y(m) + '"></i>';
+    var axis = ""; for (var m2 = lo; m2 < hi; m2 += 60) axis += '<span style="top:' + y(m2) + '">' + hm(m2) + "</span>";
+    var nowM = lonDate(new Date()) === dd ? lonMins(new Date()) : -1;
+    var unas = dayCalls.filter(function (c) { return !c.host_id && c.status === "booked"; });
+    var cols = (unas.length ? col("need", "Needs someone", unas.length + " to hand out", unas) : "") + team.map(function (p) {
+      var mine = dayCalls.filter(function (c) { return c.host_id === p.user_id; });
+      var on = hrs.filter(function (h) { return h.user_id === p.user_id; });
+      var dS = +new Date(dd + "T00:00:00"), dE = dS + 864e5;
+      var off = (D.blocks || []).filter(function (k) { return (!k.user_id || k.user_id === p.user_id) && +new Date(k.starts_at) < dE && +new Date(k.ends_at) > dS; });
+      var shade = on.map(function (h) { return '<span class="cd-on" style="top:' + y(h.start_min) + ";height:" + ((h.end_min - h.start_min) * PX).toFixed(1) + 'px"></span>'; }).join("") + (off.length ? '<span class="cd-off" style="top:0;height:100%"><em>Off' + (off[0].reason && admin() ? " · " + esc(off[0].reason) : "") + "</em></span>" : "");
+      return col(p.user_id, esc(p.name || p.email), off.length ? "Off today" : on.length ? on.map(function (h) { return hm(h.start_min) + "–" + hm(h.end_min); }).join(", ") : "Not working", mine, shade);
+    }).join("");
+    var sel = seg.csel && D.calls.filter(function (c) { return c.id === seg.csel; })[0];
+    return '<div class="cd-bar"><div class="row" style="gap:6px"><button type="button" class="btn sm" data-cday="' + shift(-1) + '" aria-label="Previous day">‹</button><button type="button" class="btn sm" data-cday="">Today</button><button type="button" class="btn sm" data-cday="' + shift(1) + '" aria-label="Next day">›</button></div><b class="cd-date">' + d0.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }) + '</b><input type="date" class="inp" data-cdate value="' + dd + '" aria-label="Go to a date"></div>' +
+      (team.length ? '<div class="cd-wrap"><div class="cd-axis" style="height:' + H + 'px">' + axis + '</div><div class="cd-cols" style="--n:' + (team.length + (unas.length ? 1 : 0)) + '">' + cols + '<div class="cd-lines" style="height:' + H + 'px">' + lines + (nowM > lo && nowM < hi ? '<b class="cd-now" style="top:' + y(nowM) + '"></b>' : "") + "</div></div></div>" : '<div class="empty">Nobody is set to take calls. Turn it on for someone in Staff.</div>') +
+      (sel ? '<div class="list" style="margin-top:16px">' + callCard(sel, true) + "</div>" : dayCalls.length ? '<p class="dim small" style="margin-top:12px">Tap a call to see details' + (canAssign() ? " and hand it to someone" : "") + ".</p>" : '<p class="dim small" style="margin-top:12px">No calls this day.</p>');
+  }
   function requestsView() {
     var L = D.creq || [];
     return L.length ? '<div class="list">' + L.map(function (r) {
@@ -322,13 +447,15 @@
   function hm(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
   function mins(t) { var p = String(t).split(":"); return (+p[0]) * 60 + (+p[1] || 0); }
   function hoursView() {
-    var s = D.set || {};
-    return '<div class="grid" style="--min:380px;align-items:start"><div class="panel stack"><h2 class="h3">Weekly hours</h2><p class="dim small">When people can book calls. Add more than one slot per day if you like.</p>' +
-      '<div class="stack" style="gap:8px">' + (D.hours.length ? D.hours.map(function (h) { return '<div class="row between" style="padding:10px 14px;border:1px solid var(--line);border-radius:12px"><span><b>' + DAYS[h.weekday] + "</b> " + hm(h.start_min) + "–" + hm(h.end_min) + '</span><button class="btn sm" data-delhour="' + h.id + '">Remove</button></div>'; }).join("") : '<p class="dim small">No hours set, so nobody can book.</p>') + "</div>" +
-      '<form class="row" id="addHour"><select class="inp" name="d" style="width:auto">' + DAYS.slice(1).map(function (d, i) { return '<option value="' + (i + 1) + '">' + d + "</option>"; }).join("") + '</select><input class="inp" type="time" name="a" value="18:00" style="width:auto"><input class="inp" type="time" name="b" value="20:00" style="width:auto"><button class="btn pri">Add</button></form></div>' +
-      '<div class="panel stack"><h2 class="h3">Time off</h2><p class="dim small">Festival weeks, holidays. No calls can be booked in these.</p><div class="stack" style="gap:8px">' + (D.blocks.filter(function (b) { return new Date(b.ends_at) > new Date(); }).map(function (b) { return '<div class="row between" style="padding:10px 14px;border:1px solid var(--line);border-radius:12px"><span>' + day(b.starts_at) + " → " + day(b.ends_at) + (b.reason ? " · " + esc(b.reason) : "") + '</span><button class="btn sm danger" data-delblock="' + b.id + '">Remove</button></div>'; }).join("") || '<p class="dim small">Nothing booked off.</p>') + "</div>" +
-      '<form class="form2" id="addBlock"><label class="field"><span>From</span><input class="inp" type="date" name="a" required></label><label class="field"><span>To (including)</span><input class="inp" type="date" name="b" required></label><label class="field full"><span>Reason (only you see this)</span><input class="inp" name="r" placeholder="e.g. Boomtown"></label><div><button class="btn pri">Book time off</button></div></form></div>' +
-      '<form class="panel stack" id="callSet"><h2 class="h3">Call settings</h2><div class="form2"><label class="field"><span>Call length (minutes)</span><input class="inp" type="number" name="call_minutes" min="10" max="120" value="' + (s.call_minutes || 30) + '"></label><label class="field"><span>Minimum notice (hours)</span><input class="inp" type="number" name="min_notice_hours" min="0" value="' + (s.min_notice_hours || 24) + '"></label><label class="field"><span>Days ahead people can book</span><input class="inp" type="number" name="days_ahead" min="1" max="90" value="' + (s.days_ahead || 28) + '"></label><label class="field"><span>Your Google Meet link</span><input class="inp" name="meet_link" value="' + esc(s.meet_link || "") + '" placeholder="https://meet.google.com/…"></label></div><div><button class="btn pri">Save</button></div></form></div>';
+    var s = D.set || {}, who = admin() ? (seg.hwho || ME.user_id) : ME.user_id, me = (D.staff || []).filter(function (x) { return x.user_id === who; })[0] || {};
+    var H = D.hours.filter(function (h) { return h.user_id === who; }), name = who === ME.user_id ? "Your" : esc(me.name || "Their") + "'s";
+    var pick = admin() && (D.staff || []).length > 1 ? '<label class="field" style="max-width:320px;margin-bottom:16px"><span>Whose availability</span><select class="inp" data-hwho>' + D.staff.filter(function (x) { return x.active; }).map(function (x) { return '<option value="' + x.user_id + '"' + (x.user_id === who ? " selected" : "") + ">" + esc(x.name || x.email) + (x.user_id === ME.user_id ? " (you)" : "") + (x.takes_calls === false ? " · doesn't take calls" : "") + "</option>"; }).join("") + "</select></label>" : "";
+    return pick + '<div class="grid" style="--min:380px;align-items:start"><div class="panel stack"><h2 class="h3">' + name + ' weekly hours</h2><p class="dim small">When ' + (who === ME.user_id ? "you're" : "they're") + ' free for calls. The booking page only offers a time when someone is free, and takes one booking per free person.</p>' +
+      '<div class="stack" style="gap:8px">' + (H.length ? H.map(function (h) { return '<div class="row between" style="padding:10px 14px;border:1px solid var(--line);border-radius:12px"><span><b>' + DAYS[h.weekday] + "</b> " + hm(h.start_min) + "–" + hm(h.end_min) + '</span><button class="btn sm" data-delhour="' + h.id + '">Remove</button></div>'; }).join("") : '<p class="dim small">No hours yet, so no calls will be booked with ' + (who === ME.user_id ? "you" : "them") + '.</p>') + "</div>" +
+      '<form class="row" id="addHour" data-u="' + who + '"><select class="inp" name="d" style="width:auto">' + DAYS.slice(1).map(function (d, i) { return '<option value="' + (i + 1) + '">' + d + "</option>"; }).join("") + '</select><input class="inp" type="time" name="a" value="18:00" style="width:auto"><input class="inp" type="time" name="b" value="20:00" style="width:auto"><button class="btn pri">Add</button></form></div>' +
+      '<div class="panel stack"><h2 class="h3">Time off</h2><p class="dim small">Festival weeks, holidays. No calls can be booked in these.</p><div class="stack" style="gap:8px">' + (D.blocks.filter(function (b) { return new Date(b.ends_at) > new Date() && (b.user_id === who || !b.user_id); }).map(function (b) { return '<div class="row between" style="padding:10px 14px;border:1px solid var(--line);border-radius:12px"><span>' + day(b.starts_at) + " → " + day(b.ends_at) + (b.reason ? " · " + esc(b.reason) : "") + '</span><button class="btn sm danger" data-delblock="' + b.id + '">Remove</button></div>'; }).join("") || '<p class="dim small">Nothing booked off.</p>') + "</div>" +
+      '<form class="form2" id="addBlock" data-u="' + who + '"><label class="field"><span>From</span><input class="inp" type="date" name="a" required></label><label class="field"><span>To (including)</span><input class="inp" type="date" name="b" required></label><label class="field full"><span>Reason (only you see this)</span><input class="inp" name="r" placeholder="e.g. Boomtown"></label>' + (admin() ? '<label class="row small full"><input type="checkbox" name="all"> Whole team (nobody takes calls)</label>' : "") + '<div><button class="btn pri">Book time off</button></div></form></div>' +
+      (admin() ? '<form class="panel stack" id="callSet"><h2 class="h3">Call settings</h2><div class="form2"><label class="field"><span>Call length (minutes)</span><input class="inp" type="number" name="call_minutes" min="10" max="120" value="' + (s.call_minutes || 30) + '"></label><label class="field"><span>Minimum notice (hours)</span><input class="inp" type="number" name="min_notice_hours" min="0" value="' + (s.min_notice_hours || 24) + '"></label><label class="field"><span>Days ahead people can book</span><input class="inp" type="number" name="days_ahead" min="1" max="90" value="' + (s.days_ahead || 28) + '"></label><label class="field"><span>Your Google Meet link</span><input class="inp" name="meet_link" value="' + esc(s.meet_link || "") + '" placeholder="https://meet.google.com/…"></label></div><div><button class="btn pri">Save</button></div></form>' : '') + '</div>';
   }
 
   V.availability = function () { return hoursView(); };
@@ -451,7 +578,7 @@
   V.staff = function () {
     return '<div class="list">' + D.staff.map(function (s) {
       var locked = s.role === "owner" && ME.role !== "owner";
-      return '<div class="item"><div class="hd" style="cursor:default"><div><div class="ttl">' + esc(s.name || s.email) + (s.user_id === ME.user_id ? " (you)" : "") + '</div><div class="sub">' + esc(s.email) + (s.active ? "" : " · switched off") + '</div></div><div class="row">' +
+      return '<div class="item"><div class="hd" style="cursor:default"><div><div class="ttl">' + esc(s.name || s.email) + (s.user_id === ME.user_id ? " (you)" : "") + '</div><div class="sub">' + esc(s.email) + (s.active ? "" : " · switched off") + '</div>' + (locked ? "" : '<input class="inp stitle" data-stitle="' + s.user_id + '" value="' + esc(s.title || "") + '" placeholder="Title clients see, e.g. Founder" aria-label="Title clients see" maxlength="60">') + (admin() ? '<div class="sflags"><label class="row small"><input type="checkbox" data-sflag="takes_calls" data-u="' + s.user_id + '"' + (s.takes_calls !== false ? " checked" : "") + '> Takes calls</label>' + (s.role === "owner" || s.role === "admin" ? '<span class="dim small">Can hand out calls</span>' : '<label class="row small"><input type="checkbox" data-sflag="lead" data-u="' + s.user_id + '"' + (s.lead ? " checked" : "") + "> Team leader (can hand out calls)</label>") + "</div>" : "") + '</div><div class="row">' +
         (locked || s.user_id === ME.user_id ? pill("ac", ROLE[s.role]) : '<select class="inp" data-srole="' + s.user_id + '" style="width:auto;min-height:40px">' + opts(ME.role === "owner" ? ROLE : { admin: "Admin", sales: "Sales", support: "Support" }, s.role) + "</select>" + '<button class="btn sm" data-sact="' + s.user_id + '">' + (s.active ? "Switch off" : "Switch on") + "</button>") + "</div></div></div>";
     }).join("") + "</div>" +
       '<div class="hmodal" id="addSM" hidden><form class="panel stack hmodal-c" id="addS" role="dialog" aria-modal="true" aria-label="Add a team member"><div class="row between"><h2 class="h3" style="margin:0">Add a team member</h2><button type="button" class="btn sm" data-closem aria-label="Close">×</button></div><div class="form2"><label class="field"><span>Name</span><input class="inp" name="name" required></label><label class="field"><span>Email</span><input class="inp" name="email" type="email" required></label><label class="field"><span>Role</span><select class="inp" name="role">' + opts(ME.role === "owner" ? ROLE : { admin: "Admin", sales: "Sales", support: "Support" }, "support") + '</select></label><label class="field"><span>Temporary password</span><input class="inp" name="password" minlength="8" required value="' + Math.random().toString(36).slice(2, 10) + '"></label></div>' +
@@ -464,8 +591,19 @@
     function sec(id, title, sub, body) { return '<details class="hsec" data-sec="' + id + '"' + (seg["s_" + id] ? " open" : "") + '><summary><span><b>' + title + '</b><span class="sub">' + sub + '</span></span></summary><div class="bd">' + body + "</div></details>"; }
     return '<form id="planF">' + sec("plans", "Plans", "Prices, staff included, and what shows on your website",
         '<p class="dim small" style="margin:0">Changing a price here doesn\'t change what existing customers pay.</p>' +
-      D.plans.map(function (p) { return '<div class="form2" data-plan="' + p.id + '" style="padding:14px;border:1px solid var(--line);border-radius:14px"><label class="field"><span>Name</span><input class="inp" data-k="name" value="' + esc(p.name) + '"></label><label class="field"><span>£ per month</span><input class="inp" data-k="price" value="' + pounds(p.monthly_pence) + '"></label><label class="field"><span>Website changes a month</span><input class="inp" data-k="edits_per_month" type="number" min="0" max="50" value="' + (p.edits_per_month == null ? "" : p.edits_per_month) + '"></label><label class="field"><span>Staff included</span><input class="inp" data-k="max_staff" type="number" min="1" max="500" value="' + (p.max_staff || "") + '" placeholder="No limit"></label><label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" data-k="is_public"' + (p.is_public ? " checked" : "") + "> Show on website</label><label class=\"field full\"><span>Description</span><input class=\"inp\" data-k=\"blurb\" value=\"" + esc(p.blurb) + '"></label></div>'; }).join("") +
+      D.plans.map(function (p) { return '<div class="form2 planrow" data-plan="' + p.id + '"><label class="field"><span>Name</span><input class="inp" data-k="name" value="' + esc(p.name) + '"></label><label class="field"><span>£ per month</span><input class="inp" data-k="price" value="' + pounds(p.monthly_pence) + '"></label><label class="field"><span>Website changes a month</span><input class="inp" data-k="edits_per_month" type="number" min="0" max="50" value="' + (p.edits_per_month == null ? "" : p.edits_per_month) + '"></label><label class="field"><span>Staff included</span><input class="inp" data-k="max_staff" type="number" min="1" max="500" value="' + (p.max_staff || "") + '" placeholder="No limit"></label><label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" data-k="is_public"' + (p.is_public ? " checked" : "") + "> Show on website</label><label class=\"field full\"><span>Description</span><input class=\"inp\" data-k=\"blurb\" value=\"" + esc(p.blurb) + '"></label></div>'; }).join("") +
         '<div class="row"><button class="btn pri">Save plans</button></div>') + "</form>" +
+      // What's in each plan: one switch per feature per plan
+      '<form id="featF">' + sec("feats", "What's in each plan", "Switch features on or off for Starter, Plus and Pro",
+        '<p class="dim small" style="margin:0">This is what a customer gets when you put them on a plan. Paid add-ons (texts, accountant reports, hiding the badge) are set on each customer.</p>' +
+        '<div class="scroll"><table class="pm"><thead><tr><th></th>' + D.plans.map(function (p) { return "<th>" + esc(p.name) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        FGROUPS.filter(function (g) { return g[0] !== "Add-ons"; }).map(function (g) {
+          return '<tr class="pm-g"><th colspan="' + (D.plans.length + 1) + '">' + esc(g[0]) + "</th></tr>" + g[1].map(function (x) {
+            return '<tr><th><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small></th>" + D.plans.map(function (p) { return '<td><label class="pm-c" aria-label="' + esc(x[1] + " on " + p.name) + '"><input type="checkbox" class="tg" data-pf="' + p.id + '" data-k="' + x[0] + '"' + (featOn(p.features || {}, x) ? " checked" : "") + '><span class="tgk" aria-hidden="true"></span></label></td>'; }).join("") + "</tr>";
+          }).join("");
+        }).join("") + "</tbody></table></div>" +
+        (function () { var n = D.cust.filter(function (c) { return c.plan_id && c.site_url && c.category !== "prospect"; }).length; return n ? '<label class="row small"><input type="checkbox" name="push" checked> Also update the ' + n + " customer site" + (n === 1 ? "" : "s") + " on these plans (their add-ons stay as they are)</label>" : ""; })() +
+        '<div class="row"><button class="btn pri">Save what\'s in each plan</button><span class="msg" id="featMsg"></span></div>') + "</form>" +
       '<form id="setF">' +
       sec("co", "Company &amp; legal", "JE Group Ltd, trading as JE Design. Shown in the footer, quotes and emails",
         '<div class="form2">' +
@@ -479,10 +617,11 @@
         '<div class="form2">' +
       '<label class="field"><span>Your email (for alerts)</span><input class="inp" name="owner_email" type="email" value="' + esc(s.owner_email) + '"></label>' +
       '<label class="field"><span>Your mobile (for text alerts)</span><input class="inp" name="owner_phone" value="' + esc(s.owner_phone) + '"></label>' +
-      ("contact_email" in s ? '<label class="field"><span>Public email <span class="dim">shown on your website</span></span><input class="inp" name="contact_email" type="email" value="' + esc(s.contact_email) + '" placeholder="hello@je-design.co.uk"></label><label class="field"><span>Public phone <span class="dim">optional, shown on your website</span></span><input class="inp" name="contact_phone" value="' + esc(s.contact_phone) + '"></label><label class="field"><span>WhatsApp number <span class="dim">optional, adds a WhatsApp button</span></span><input class="inp" name="whatsapp" value="' + esc(s.whatsapp) + '" placeholder="07…"></label>' : "") +
+      ("contact_email" in s ? '<label class="field"><span>Public email <span class="dim">shown on your website</span></span><input class="inp" name="contact_email" type="email" value="' + esc(s.contact_email) + '" placeholder="hello@je-design.co.uk"></label><label class="field"><span>Public phone <span class="dim">optional, shown on your website</span></span><input class="inp" name="contact_phone" value="' + esc(s.contact_phone) + '"></label><label class="field"><span>WhatsApp Business link <span class="dim">best: your short link from WhatsApp Business → Business tools → Short link, so no number is shown. Adds a WhatsApp button</span></span><input class="inp" name="whatsapp" value="' + esc(s.whatsapp) + '" placeholder="https://wa.me/message/… or 07…"></label>' : "") +
+      ("social" in s ? '<div class="field full"><span>Social media <span class="dim">paste your profile links. They show as icons in the website footer and on the contact page</span></span><div class="form2">' + SOCIAL.map(function (x) { return '<label class="field"><span>' + x[1] + '</span><input class="inp" name="soc_' + x[0] + '" type="url" value="' + esc((s.social || {})[x[0]] || "") + '" placeholder="' + x[2] + '"></label>'; }).join("") + "</div></div>" : "") +
         '</div><p class="small dim" style="margin:0">Alert me when someone books a call or sends a brief:</p>' + '<div class="row"><label class="row small"><input type="checkbox" name="notify_email"' + (s.notify_email ? " checked" : "") + '> Email me</label><label class="row small"><input type="checkbox" name="notify_text"' + (s.notify_text ? " checked" : "") + "> Text me</label></div>") +
       sec("look", "Website", "Accent colour and Google", '<div class="row"><input type="color" name="accent" value="' + esc(s.accent || "#7c8cff") + '" style="width:64px;height:48px;border:0;background:none;padding:0;cursor:pointer" aria-label="Accent colour">' + ["#7c8cff", "#3ee0b5", "#ff7a59", "#c792ff", "#ffb020"].map(function (c) { return '<button type="button" class="btn sm" data-col="' + c + '" style="background:' + c + ";border-color:" + c + ';width:40px;padding:0" aria-label="' + c + '"></button>'; }).join("") + '<span class="dim small">Changes the whole JE Design website straight away.</span></div>' + (("search_visible" in s ? '<label class="row small"><input type="checkbox" name="search_visible"' + (s.search_visible ? " checked" : "") + '> Show je-design.co.uk on Google</label><p class="dim small">Off = hidden from search engines. Turn on when you\'re ready to launch; Google usually picks it up within a few days to a couple of weeks.</p>' : ""))) +
-      sec("price", "Pricing defaults", "Contract discount, upfront deal, setup fee, texts", '<div class="form2"><label class="field"><span>12-month contract discount %</span><input class="inp" type="number" name="contract_discount_pct" min="0" max="50" value="' + s.contract_discount_pct + '"></label><label class="field"><span>12 months upfront: months free</span><input class="inp" type="number" name="prepaid_months_free" min="0" max="6" value="' + (s.prepaid_months_free == null ? 2 : s.prepaid_months_free) + '"></label><label class="field"><span>Standard setup fee £</span><input class="inp" name="setup" value="' + pounds(s.setup_fee_pence) + '"></label><label class="field"><span>Texts add-on £/month</span><input class="inp" name="texts" value="' + pounds(s.texts_addon_pence) + '"></label><label class="field"><span>Remove badge £/month</span><input class="inp" name="nobadge" value="' + pounds(s.nobadge_addon_pence == null ? 300 : s.nobadge_addon_pence) + '"></label><label class="field"><span>Reports add-on £/month</span><input class="inp" name="reports" value="' + pounds(s.reports_addon_pence == null ? 500 : s.reports_addon_pence) + '"></label><label class="field"><span>Setup discount: 12-month %</span><input class="inp" type="number" name="setup_disc_contract_pct" min="0" max="100" value="' + (s.setup_disc_contract_pct == null ? 25 : s.setup_disc_contract_pct) + '"></label><label class="field"><span>Setup discount: Annual %</span><input class="inp" type="number" name="setup_disc_annual_pct" min="0" max="100" value="' + (s.setup_disc_annual_pct == null ? 50 : s.setup_disc_annual_pct) + '"></label><label class="field"><span>Quotes valid for (days)</span><input class="inp" type="number" name="quote_valid_days" min="1" max="365" value="' + (s.quote_valid_days || 30) + '"></label></div>') +
+      sec("price", "Pricing defaults", "Contract discount, upfront deal, setup fee, texts", '<div class="form2"><label class="field"><span>12-month contract discount %</span><input class="inp" type="number" name="contract_discount_pct" min="0" max="50" value="' + s.contract_discount_pct + '"></label><label class="field"><span>12 months upfront: months free</span><input class="inp" type="number" name="prepaid_months_free" min="0" max="6" value="' + (s.prepaid_months_free == null ? 2 : s.prepaid_months_free) + '"></label><label class="field"><span>Standard setup fee £</span><input class="inp" name="setup" value="' + pounds(s.setup_fee_pence) + '"></label><label class="field"><span>Texts add-on £/month</span><input class="inp" name="texts" value="' + pounds(s.texts_addon_pence) + '"></label><label class="field"><span>Remove badge £/month</span><input class="inp" name="nobadge" value="' + pounds(s.nobadge_addon_pence == null ? 200 : s.nobadge_addon_pence) + '"></label><label class="field"><span>Reports add-on £/month</span><input class="inp" name="reports" value="' + pounds(s.reports_addon_pence == null ? 500 : s.reports_addon_pence) + '"></label><label class="field"><span>Setup discount: 12-month %</span><input class="inp" type="number" name="setup_disc_contract_pct" min="0" max="100" value="' + (s.setup_disc_contract_pct == null ? 25 : s.setup_disc_contract_pct) + '"></label><label class="field"><span>Setup discount: Annual %</span><input class="inp" type="number" name="setup_disc_annual_pct" min="0" max="100" value="' + (s.setup_disc_annual_pct == null ? 50 : s.setup_disc_annual_pct) + '"></label><label class="field"><span>Quotes valid for (days)</span><input class="inp" type="number" name="quote_valid_days" min="1" max="365" value="' + (s.quote_valid_days || 30) + '"></label></div>') +
       '<div class="hsave"><button class="btn pri">Save settings</button></div></form>';
   };
 
@@ -511,6 +650,8 @@
     var t = e.target;
     var sg = t.closest(".seg button"); if (sg) { seg[sg.parentNode.dataset.seg] = sg.dataset.k; route(); return; }
     var ca = t.closest("[data-a]"); if (ca && ca.closest("[data-c]") && !ca.closest("form")) { e.preventDefault(); var item = ca.closest("[data-c]"); custAction(cust(item.dataset.c), ca.dataset.a, item); return; }
+    var csl = t.closest("[data-csel]"); if (csl) { seg.csel = seg.csel === csl.dataset.csel ? null : csl.dataset.csel; route(); var cc = $("[data-call]"); if (cc && seg.csel) cc.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
+    var cdy = t.closest("[data-cday]"); if (cdy) { seg.cday = cdy.dataset.cday || null; seg.csel = null; route(); return; }
     var cs = t.closest("[data-cs]"); if (cs) { var id = cs.closest("[data-call]").dataset.call; if (cs.dataset.cs === "cancelled" && !confirm("Cancel this call? We'll email them to let them know.")) return; await q(sb.from("hq_calls").update({ status: cs.dataset.cs }).eq("id", id)); if (cs.dataset.cs === "cancelled") J.call("hq-public", { action: "call_cancelled", call_id: id }); reload(); return; }
     var bc = t.closest("[data-bconvert]"); if (bc) { var b = D.briefs.filter(function (x) { return x.id === bc.closest("[data-brief]").dataset.brief; })[0]; if (b.customer_id) { location.hash = "customers/" + b.customer_id; return; } var nc = await q(sb.from("hq_customers").insert({ business_name: b.business || b.name, contact_name: b.name, email: b.email, phone: b.phone, category: "prospect", status: "lead", notes: "From brief " + day(b.created_at) }).select()); await q(sb.from("hq_briefs").update({ customer_id: nc[0].id, status: b.status === "new" ? "contacted" : b.status }).eq("id", b.id)); J.toast("Added as a prospect"); reload("customers/" + nc[0].id); return; }
     if (t.closest("#reqCallB")) { var box = $("#reqCallBox"); if (!$("#reqF")) { box.innerHTML = reqForm(); var rf = $("#reqF"); var tog = function () { $$("[data-new]", rf).forEach(function (x) { x.hidden = !!rf.customer_id.value; }); }; rf.customer_id.onchange = tog; tog(); rf.name.focus(); } return; }
@@ -528,6 +669,16 @@
     var t = e.target;
     if (t.matches("[data-bstage]")) { var bb = t.closest("[data-brief]").dataset.brief, cur = (D.briefs.filter(function (x) { return x.id === bb; })[0] || {}).stage; await q(sb.from("hq_briefs").update({ stage: cur === t.dataset.bstage ? null : t.dataset.bstage }).eq("id", bb)); J.toast("Their tracker is updated"); await loadAll(); render(); return; }
     if (t.matches("[data-bstatus]")) { await q(sb.from("hq_briefs").update({ status: t.value }).eq("id", t.closest("[data-brief]").dataset.brief)); J.toast("Updated"); await loadAll(); return; }
+    if (t.matches("[data-cdate]")) { if (t.value) { seg.cday = t.value; seg.csel = null; route(); } return; }
+    if (t.matches("[data-hwho]")) { seg.hwho = t.value; route(); return; }
+    if (t.matches("[data-sflag]")) { var fl = {}; fl[t.dataset.sflag] = t.checked; try { await q(sb.from("hq_staff").update(fl).eq("user_id", t.dataset.u)); J.toast("Saved"); } catch (x) { t.checked = !t.checked; return; } reload(); return; }
+    if (t.matches("[data-stitle]")) { try { await q(sb.from("hq_staff").update({ title: t.value.trim() }).eq("user_id", t.dataset.stitle)); J.toast("Title saved"); } catch (x) {} return; }
+    if (t.matches("[data-host]")) {
+      var hid = t.value || null, cid = t.dataset.host;
+      try { await q(sb.from("hq_calls").update({ host_id: hid }).eq("id", cid)); } catch (x) { return; }
+      if (hid) { var r = await J.call("hq-public", { action: "call_assigned", call_id: cid }); J.toast(r.error ? "Assigned, but the email didn't send" : "Assigned. They've been emailed who it's with"); } else J.toast("Unassigned");
+      reload(); return;
+    }
     if (t.matches("[data-srole]")) { try { await q(sb.from("hq_staff").update({ role: t.value }).eq("user_id", t.dataset.srole)); J.toast("Role changed"); } catch (x) {} reload(); return; }
     if (t.matches('#setF [name="accent"]')) J.setAccent(t.value);
   });
@@ -541,10 +692,22 @@
       if (r.error) { m.className = "msg err"; m.textContent = r.error.message; return; }
       J.toast(r.data.warn || "Request sent"); seg.calls = "requests"; reload("calls"); return;
     }
-    if (f.id === "addHour") { e.preventDefault(); var a = mins(f.a.value), b = mins(f.b.value); if (b <= a) return J.toast("End time must be after start"); await q(sb.from("hq_hours").insert({ weekday: +f.d.value, start_min: a, end_min: b })); reload(); }
-    if (f.id === "addBlock") { e.preventDefault(); if (f.b.value < f.a.value) return J.toast("End date is before the start"); var s = new Date(f.a.value + "T00:00:00"), en = new Date(f.b.value + "T00:00:00"); en.setDate(en.getDate() + 1); await q(sb.from("hq_blocks").insert({ starts_at: s.toISOString(), ends_at: en.toISOString(), reason: f.r.value.trim() })); J.toast("Time off booked"); reload(); }
+    if (f.id === "addHour") { e.preventDefault(); var a = mins(f.a.value), b = mins(f.b.value); if (b <= a) return J.toast("End time must be after start"); await q(sb.from("hq_hours").insert({ weekday: +f.d.value, start_min: a, end_min: b, user_id: f.dataset.u || ME.user_id })); reload(); }
+    if (f.id === "addBlock") { e.preventDefault(); if (f.b.value < f.a.value) return J.toast("End date is before the start"); var s = new Date(f.a.value + "T00:00:00"), en = new Date(f.b.value + "T00:00:00"); en.setDate(en.getDate() + 1); await q(sb.from("hq_blocks").insert({ starts_at: s.toISOString(), ends_at: en.toISOString(), reason: f.r.value.trim(), user_id: f.all && f.all.checked ? null : (f.dataset.u || ME.user_id) })); J.toast("Time off booked"); reload(); }
     if (f.id === "callSet") { e.preventDefault(); await q(sb.from("hq_settings").update({ call_minutes: +f.call_minutes.value || 30, min_notice_hours: +f.min_notice_hours.value || 0, days_ahead: +f.days_ahead.value || 28, meet_link: f.meet_link.value.trim() }).eq("id", 1)); J.toast("Saved"); reload(); }
-    if (f.id === "setF") { e.preventDefault(); await q(sb.from("hq_settings").update(Object.assign({ business_name: f.business_name.value.trim(), company_number: f.company_number.value.trim(), owner_email: f.owner_email.value.trim(), owner_phone: f.owner_phone.value.trim(), notify_email: f.notify_email.checked, notify_text: f.notify_text.checked, accent: f.accent.value, contract_discount_pct: +f.contract_discount_pct.value || 0, setup_fee_pence: pence(f.setup.value), texts_addon_pence: pence(f.texts.value), reports_addon_pence: f.reports ? pence(f.reports.value) : 500, nobadge_addon_pence: f.nobadge ? pence(f.nobadge.value) : 300, quote_valid_days: f.quote_valid_days ? (+f.quote_valid_days.value || 30) : 30, setup_disc_contract_pct: f.setup_disc_contract_pct ? Math.min(100, Math.max(0, +f.setup_disc_contract_pct.value || 0)) : 25, setup_disc_annual_pct: f.setup_disc_annual_pct ? Math.min(100, Math.max(0, +f.setup_disc_annual_pct.value || 0)) : 50, prepaid_months_free: Math.max(0, Math.min(6, +f.prepaid_months_free.value || 0)) }, f.contact_email ? { contact_email: f.contact_email.value.trim(), contact_phone: f.contact_phone.value.trim(), whatsapp: f.whatsapp.value.trim() } : {}, f.search_visible ? { search_visible: f.search_visible.checked } : {}, f.trading_name ? { trading_name: f.trading_name.value.trim() || "JE Design", registered_office: f.registered_office.value.trim(), registered_in: f.registered_in.value } : {})).eq("id", 1)); try { localStorage.removeItem("je-style"); } catch (x) {} J.toast("Saved"); reload(); }
+    if (f.id === "setF") { e.preventDefault(); await q(sb.from("hq_settings").update(Object.assign({ business_name: f.business_name.value.trim(), company_number: f.company_number.value.trim(), owner_email: f.owner_email.value.trim(), owner_phone: f.owner_phone.value.trim(), notify_email: f.notify_email.checked, notify_text: f.notify_text.checked, accent: f.accent.value, contract_discount_pct: +f.contract_discount_pct.value || 0, setup_fee_pence: pence(f.setup.value), texts_addon_pence: pence(f.texts.value), reports_addon_pence: f.reports ? pence(f.reports.value) : 500, nobadge_addon_pence: f.nobadge ? pence(f.nobadge.value) : 300, quote_valid_days: f.quote_valid_days ? (+f.quote_valid_days.value || 30) : 30, setup_disc_contract_pct: f.setup_disc_contract_pct ? Math.min(100, Math.max(0, +f.setup_disc_contract_pct.value || 0)) : 25, setup_disc_annual_pct: f.setup_disc_annual_pct ? Math.min(100, Math.max(0, +f.setup_disc_annual_pct.value || 0)) : 50, prepaid_months_free: Math.max(0, Math.min(6, +f.prepaid_months_free.value || 0)) }, f.contact_email ? { contact_email: f.contact_email.value.trim(), contact_phone: f.contact_phone.value.trim(), whatsapp: f.whatsapp.value.trim() } : {}, f.soc_instagram ? { social: SOCIAL.reduce(function (o, x) { var v = f["soc_" + x[0]].value.trim(); if (v) o[x[0]] = /^https?:\/\//.test(v) ? v : "https://" + v.replace(/^\/+/, ""); return o; }, {}) } : {}, f.search_visible ? { search_visible: f.search_visible.checked } : {}, f.trading_name ? { trading_name: f.trading_name.value.trim() || "JE Design", registered_office: f.registered_office.value.trim(), registered_in: f.registered_in.value } : {})).eq("id", 1)); try { localStorage.removeItem("je-style"); } catch (x) {} J.toast("Saved"); reload(); }
+    if (f.id === "featF") {
+      e.preventDefault(); var fm = $("#featMsg"), bt = $("button.pri", f); bt.disabled = true; fm.className = "msg"; fm.textContent = "Saving…";
+      for (var pl of D.plans) { var nf = Object.assign({}, pl.features || {}); $$('[data-pf="' + pl.id + '"]', f).forEach(function (i) { nf[i.dataset.k] = i.checked; }); await q(sb.from("hq_plans").update({ features: nf }).eq("id", pl.id)); pl.features = nf; }
+      var bad = 0, done = 0;
+      if (f.push && f.push.checked) for (var cu of D.cust.filter(function (c) { return c.plan_id && c.site_url && c.category !== "prospect"; })) {
+        var pp = plan(cu.plan_id); fm.textContent = "Updating " + cu.business_name + "…";
+        var rr = await J.call("hq-control", { customer_id: cu.id, action: "set_plan", plan: pp.id, plan_name: pp.name, max_staff: effCap(cu), features: planFeats(cu, pp) }); if (!rr.error && planFeats(cu, pp).texts) await J.call("hq-control", { customer_id: cu.id, action: "set_config", config: { sms_cap: 150 } });
+        if (rr.error) bad++; else done++;
+      }
+      bt.disabled = false; fm.className = "msg " + (bad ? "err" : "ok"); fm.textContent = "Saved." + (done ? " " + done + " site" + (done === 1 ? "" : "s") + " updated." : "") + (bad ? " " + bad + " couldn't be reached: try again later." : "");
+      return;
+    }
     if (f.id === "planF") { e.preventDefault(); for (var el of $$("[data-plan]", f)) { await q(sb.from("hq_plans").update({ name: $('[data-k="name"]', el).value.trim(), monthly_pence: pence($('[data-k="price"]', el).value), blurb: $('[data-k="blurb"]', el).value.trim(), is_public: $('[data-k="is_public"]', el).checked, max_staff: +$('[data-k="max_staff"]', el).value || null, edits_per_month: $('[data-k="edits_per_month"]', el).value === "" ? null : +$('[data-k="edits_per_month"]', el).value }).eq("id", el.dataset.plan)); } J.toast("Plans saved"); reload(); }
     if (f.id === "addS") { e.preventDefault(); var r = await J.call("hq-staff", { action: "add_staff", name: f.name.value.trim(), email: f.email.value.trim(), role: f.role.value, password: f.password.value }); if (r.error) { $("#sMsg").className = "msg err"; $("#sMsg").textContent = r.error.message; return; } J.toast("Added. Send them their password."); reload(); }
   });

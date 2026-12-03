@@ -28,21 +28,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="je.css?v=20261203c">
+<link rel="stylesheet" href="je.css?v=20261204a">
 </head>
 <body>
 <a href="#main" class="btn sm" style="position:absolute;left:-999px;top:8px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
 <header data-je></header>
 <main id="main">
-<section class="sec" style="padding-top:70px;min-height:70vh">
+<section class="sec hbg" style="padding-top:70px;min-height:70vh;--hbg:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=60&auto=format&fit=crop')">
 <div class="glow" aria-hidden="true" style="top:-260px;left:50%;width:800px;height:600px;margin-left:-400px"></div>
 <div class="wrap" style="max-width:520px;position:relative">
 <div class="panel rise">
 <div class="seg lseg" role="tablist" aria-label="Log in or create an account"><button type="button" role="tab" data-lt="in" aria-pressed="true">Log in</button><button type="button" role="tab" data-lt="new" aria-pressed="false">Create an account</button></div>
 <form id="lForm" class="stack" novalidate>
 <h1 class="h2" style="font-size:32px">Welcome back</h1>
-<p class="mute small">Type your email and we'll send you a one-tap sign-in link. No password to remember.</p>
-<label class="field"><span>Email</span><input class="inp" id="mEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<p class="mute small">Type your email or mobile and we'll email you a one-tap sign-in link. No password to remember.</p>
+<label class="field"><span>Email or mobile</span><input class="inp" id="mEmail" name="email" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="you@example.com or 07…"></label>
 <div id="pwBox" class="stack" hidden><label class="field"><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password"></label></div>
 <span class="msg" id="lMsg" role="status"></span>
 <button class="btn pri big" id="lGo">Email me a sign-in link</button>
@@ -74,8 +74,8 @@
 </section>
 </main>
 <footer data-je></footer>
-<script src="config.js?v=20261203c"></script>
-<script src="je.js?v=20261203c"></script>
-<script src="login.js?v=20261203c"></script>
+<script src="config.js?v=20261204a"></script>
+<script src="je.js?v=20261204a"></script>
+<script src="login.js?v=20261204a"></script>
 </body>
 </html>
