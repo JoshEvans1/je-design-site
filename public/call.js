@@ -32,8 +32,9 @@
   function both(t) { return AWAY ? lt(t) + " your time" + dshift(t) + " · " + J.time(t) + " UK time" : J.time(t); }
   function hourOf(t) { return +new Date(t).toLocaleString("en-GB", AWAY ? { hour: "2-digit", hour12: false } : { hour: "2-digit", hour12: false, timeZone: "Europe/London" }); }
   // Progress, summary card and the phone bar all follow what's been picked
+  var moved = false; // step 1 until they pick how to talk or tap a day
   function sync() {
-    var st = pickSlot ? 3 : 2;
+    var st = pickSlot ? 3 : moved ? 2 : 1;
     J.$$(".cl-prog li").forEach(function (li) { var n = +li.dataset.s; li.className = n < st ? "done" : n === st ? "on" : ""; });
     var m = method(); J.$("#sHow").textContent = WAYS[m];
     var pi = J.$("#pHow"); if (pi && pi.dataset.m !== m) { pi.dataset.m = m; pi.innerHTML = PICON[m] || PICON.phone; }
@@ -110,14 +111,15 @@
     if (!list.length) { slots.innerHTML = '<p class="dim small">No times left on this day. Try another.</p>'; return; }
     drawSlots(list);
   }
-  days.onclick = function (e) { var b = e.target.closest("button[data-d]"); if (b && !b.disabled) loadSlots(b.dataset.d); };
+  days.onclick = function (e) { var b = e.target.closest("button[data-d]"); if (b && !b.disabled) { moved = true; loadSlots(b.dataset.d); } };
   function pick(t) {
     pickSlot = t; J.$$("button", slots).forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.t === t)); });
     var first = form.hidden; form.hidden = false; sync();
     if (first && window.innerWidth > 900) form.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   slots.onclick = function (e) { var b = e.target.closest("button[data-t]"); if (b) pick(b.dataset.t); };
-  document.addEventListener("change", function (e) { if (e.target.name === "method") sync(); });
+  document.addEventListener("change", function (e) { if (e.target.name === "method") { moved = true; sync(); } });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".cl-way") && !moved) { moved = true; sync(); } });
   function calTimes() { var s = new Date(pickSlot), e = new Date(+s + info.minutes * 60000); function f(x) { return x.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); } return [f(s), f(e)]; }
   form.onsubmit = async function (e) {
     e.preventDefault(); msg.textContent = "";
