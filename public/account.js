@@ -113,7 +113,7 @@
       ['<span>Team</span><b>' + (t.staff || 1) + (m.max_staff ? '<small> of ' + m.max_staff + "</small>" : "") + "</b>", bar(t.staff || 1, m.max_staff)],
       t.sms_cap ? ['<span>Texts sent</span><b>' + (t.texts_month || 0) + '<small> of ' + t.sms_cap + "</small></b>", bar(t.texts_month || 0, t.sms_cap)] : null].filter(Boolean);
     var up = m.site_ok !== false;
-    return '<div class="panel sm"><div class="row between" style="flex-wrap:wrap;gap:10px"><h2 class="h3" style="margin:0">Your site this month</h2><span class="sm-up ' + (up ? "ok" : "bad") + '"><i></i>' + (up ? "Your site is up" : "We're fixing a problem with your site") + "</span></div>" +
+    return '<div class="panel sm"><div class="row between" style="flex-wrap:wrap;gap:10px"><h2 class="h3" style="margin:0">Your site this month</h2><span class="sm-pills"><span class="sm-up ' + (up ? "ok" : "bad") + '"><i></i>' + (up ? "Your site is up" : "We're fixing a problem with your site") + "</span>" + (m.on_google == null ? "" : '<span class="sm-up ' + (m.on_google ? "ok" : "bad") + '"><i></i>' + (m.on_google ? "Live on Google" : "Not on Google yet") + "</span>") + "</span></div>" +
       '<div class="sm-g">' + cells.map(function (c) { return '<div class="sm-c">' + c[0] + c[1] + "</div>"; }).join("") + '</div><p class="dim small" style="margin:10px 0 0">Updated ' + new Date(m.stats_at).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" }) + (A.domain ? ' · <a class="link" target="_blank" rel="noopener" href="https://' + J.esc(A.domain) + '/admin.html">Open your diary</a>' : "") + "</p></div>";
   }
   // Their own logo, a little touch: from their booking site's settings, or their initials until they have one

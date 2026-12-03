@@ -169,14 +169,14 @@
     var p = plan(c.plan_id), s = c.stats || {}, hosts = D.hosts.filter(function (h) { return h.customer_id === c.id; });
     var msgs = D.msgs.filter(function (m) { return m.customer_id === c.id; }), unread = msgs.filter(function (m) { return m.from_customer && !m.read_at; }).length;
     var planName = c.custom_plan ? (c.custom_name || "Custom") : p ? p.name : "No plan";
-    return '<details class="item' + (unpaid(c) ? " flag" : "") + '" data-c="' + c.id + '"' + (open ? " open" : "") + "><summary><div><div class=\"ttl\">" + esc(c.business_name) + (c.contact_name ? ' <span class="who">· ' + esc(c.contact_name) + "</span>" : "") + (unread ? ' <span class="pill ac">' + unread + " new</span>" : "") + '</div><div class="sub">' + esc(planName) + (c.category === "paying" ? " · " + money(c.monthly_pence, true) + "/mo" : "") + " · " + (STATUS[c.status] || c.status) + (c.domain ? " · " + esc(c.domain) : "") + "</div></div>" + payPill(c) + "</summary>" +
+    return '<details class="item' + (unpaid(c) ? " flag" : "") + '" data-c="' + c.id + '"' + (open ? " open" : "") + "><summary><div><div class=\"ttl\">" + esc(c.business_name) + (c.contact_name ? ' <span class="who">· ' + esc(c.contact_name) + "</span>" : "") + (unread ? ' <span class="pill ac">' + unread + " new</span>" : "") + '</div><div class="sub">' + esc(planName) + (c.category === "paying" ? " · " + money(c.monthly_pence, true) + "/mo" : "") + " · " + (STATUS[c.status] || c.status) + (c.domain ? " · " + esc(c.domain) : "") + (c.site_url ? udot(c, true) : "") + (c.on_google == null ? "" : gdot(c.on_google, true)) + "</div></div>" + payPill(c) + "</summary>" +
       '<div class="bd">' +
       kv([["Contact", esc(c.contact_name || "–") + (c.email ? '<br><a class="link small" href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" : "") + (c.phone ? '<br><a class="link small" href="tel:' + esc(c.phone) + '">' + esc(c.phone) + "</a>" : "")],
         ["Plan", esc(planName) + (c.texts_addon ? " + texts" : "") + (c.reports_addon ? " + reports" : "")], ["Term", TERM[c.term] || c.term], ["Monthly", c.category === "free" ? "Free" : money(c.monthly_pence, true)],
         ["Start date", day(c.start_date)], ["End date", c.term === "contract12" ? day(c.contract_end) : c.cancel_effective ? "Ends " + day(c.cancel_effective) : "Rolling"],
         ["Next payment", c.next_payment_date ? day(c.next_payment_date) + " · " + money(c.next_payment_pence, true) : "–"], ["Balance due", '<span' + (c.balance_due_pence > 0 ? ' style="color:var(--bad)"' : "") + ">" + money(c.balance_due_pence, true) + "</span>"]]) +
       '<div class="panel" style="padding:18px"><div class="row between" style="margin-bottom:12px"><b>Their site</b><div class="row">' + (c.domain ? '<a class="btn sm" target="_blank" rel="noopener" href="https://' + esc(c.domain) + '">Open site</a><a class="btn sm" target="_blank" rel="noopener" href="https://' + esc(c.domain) + '/admin.html">Open admin</a>' : "") + (c.site_url ? '<button class="btn sm" data-a="stats">Refresh numbers</button>' : "") + "</div></div>" +
-      (c.site_url ? kv([["Site", c.site_ok === false ? '<span style="color:var(--bad)">Not responding</span>' : c.site_ok ? '<span style="color:var(--ok)">Up</span>' : "–"], ["Bookings this month", s.bookings_month != null ? s.bookings_month : "–"], ["Upcoming bookings", s.upcoming != null ? s.upcoming : "–"], ["Texts this month", s.texts_month != null ? s.texts_month + (s.sms_cap ? " / " + s.sms_cap : "") : "–"], ["Their plan switches", esc(s.plan || "–")], ["Checked", c.stats_at ? new Date(c.stats_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Never"]]) : '<p class="dim small">No booking site linked yet. Add their database details under Edit.</p>') +
+      (c.site_url ? kv([["Site", udot(c)], ["Bookings this month", s.bookings_month != null ? s.bookings_month : "–"], ["Upcoming bookings", s.upcoming != null ? s.upcoming : "–"], ["Texts this month", s.texts_month != null ? s.texts_month + (s.sms_cap ? " / " + s.sms_cap : "") : "–"], ["Their plan switches", esc(s.plan || "–")], ["Google", c.on_google == null ? '<span class="dim">Open Site switches to check</span>' : gdot(c.on_google)], ["Checked", c.stats_at ? new Date(c.stats_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Never"]]) : '<p class="dim small">No booking site linked yet. Add their database details under Edit.</p>') +
       (hosts.length ? '<p class="dim small" style="margin-top:10px">Domains: ' + hosts.map(function (h) { return esc(h.host); }).join(", ") + "</p>" : "") + "</div>" +
       (c.notes ? '<p class="mute small" style="white-space:pre-wrap">' + esc(c.notes) + "</p>" : "") +
       '<div class="cacts"><div class="ctabs">' +
@@ -328,6 +328,10 @@
   }
   // What a plan (plus their paid add-ons) gives a customer
   function planFeats(c, p) { if (!p) return null; return Object.assign({}, p.features || {}, { texts: !!c.texts_addon || (p.features || {}).texts === true, reports: !!c.reports_addon || (p.features || {}).reports === true, no_badge: !!c.nobadge_addon }); }
+  // Live-on-Google dot: green and pulsing when showing on Google, red when hidden
+  // Site up / down dot, same style
+  function udot(c, short) { return c.site_ok == null ? (short ? "" : "–") : '<span class="gdot ' + (c.site_ok ? "on" : "off") + '"><i></i>' + (c.site_ok ? (short ? "Up" : "Up and running") : (short ? "Down" : "Not responding")) + "</span>"; }
+  function gdot(on, short) { return '<span class="gdot ' + (on ? "on" : "off") + '"><i></i>' + (on ? (short ? "On Google" : "Live on Google") : (short ? "Hidden" : "Hidden from Google")) + "</span>"; }
   function swRow(x, on, planOn, extra) {
     var diff = planOn !== null && on !== planOn;
     return '<label class="swr' + (diff ? " diff" : "") + '"><span class="swt"><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small>" + (diff ? '<em>' + (on ? "Extra: not in their plan" : "Off: their plan includes it") + "</em>" : "") + '</span><input type="checkbox" class="tg" name="' + x[0] + '"' + (on ? " checked" : "") + (extra || "") + '><span class="tgk" aria-hidden="true"></span></label>';
@@ -336,6 +340,7 @@
     var r = await J.call("hq-control", { customer_id: c.id, action: "get_config" });
     if (r.error) { pane.innerHTML = '<div class="panel"><p class="msg err">' + esc(r.error.message) + "</p></div>"; return; }
     var cfg = r.data.config || {}, fe = cfg.features || {}, p = plan(c.plan_id), pf = planFeats(c, p);
+    if ("search_visible" in cfg && c.on_google !== !!cfg.search_visible) { c.on_google = !!cfg.search_visible; sb.from("hq_customers").update({ on_google: c.on_google }).eq("id", c.id).then(function () {}); }
     var cards = FGROUPS.map(function (g) {
       return '<section class="swg"><h3>' + esc(g[0]) + "</h3>" + g[1].map(function (x) { return swRow(x, featOn(fe, x), pf ? featOn(pf, x) : null); }).join("") + "</section>";
     }).join("");
@@ -346,10 +351,11 @@
       '<section class="swg"><h3>Site settings</h3>' +
         '<label class="swr"><span class="swt"><b>Monthly text limit</b><small>0 means no limit</small></span><input class="inp swn" name="sms_cap" type="number" min="0" step="10" value="' + (+cfg.sms_cap || 0) + '"></label>' +
         swRow(["lock_name", "Lock their business name", "They can't change it in Settings"], !!cfg.lock_name, null) +
-        ("search_visible" in cfg ? swRow(["search_visible", "Show their site on Google", admin() ? "Turn on once the site is finished" : "Only an owner or admin can change this"], !!cfg.search_visible, null, admin() ? "" : " disabled") : "") +
+        ("search_visible" in cfg ? swRow(["search_visible", "Show their site on Google", admin() ? "Turn on once the site is finished" : "Only an owner or admin can change this"], !!cfg.search_visible, null, admin() ? "" : " disabled").replace("</b>", "</b>" + gdot(!!cfg.search_visible)) : "") +
       "</section></div>" +
       '<div class="swbar"><span class="msg" data-m>No changes yet</span><button class="btn pri" disabled>Save to their site</button></div></form>';
     var f = $("form", pane), btn = $(".swbar button", f), m = $("[data-m]", f);
+    if (f.search_visible) f.search_visible.addEventListener("change", function () { var d = $(".gdot", f); if (d) d.outerHTML = gdot(f.search_visible.checked); });
     var snap = function () { return JSON.stringify(Array.prototype.map.call(f.querySelectorAll("input"), function (i) { return i.type === "checkbox" ? i.checked : i.value; })); }, base = snap();
     var mark = function () { // refresh the "different from plan" notes and the save bar
       if (pf) FEATS.forEach(function (x) { var i = f[x[0]], row = i.closest(".swr"), want = featOn(pf, x), diff = i.checked !== want, em = $("em", row); row.classList.toggle("diff", diff); if (diff && !em) { em = document.createElement("em"); $(".swt", row).appendChild(em); } if (em) { if (diff) em.textContent = i.checked ? "Extra: not in their plan" : "Off: their plan includes it"; else em.remove(); } });
@@ -364,6 +370,7 @@
       var r2 = await J.call("hq-control", { customer_id: c.id, action: "set_config", config: Object.assign({ features: feats, sms_cap: +f.sms_cap.value || 0, lock_name: f.lock_name.checked }, f.search_visible && !f.search_visible.disabled ? { search_visible: f.search_visible.checked } : {}) });
       if (r2.error) { m.className = "msg err"; m.textContent = r2.error.message; btn.disabled = false; return; }
       fe = feats; base = snap(); mark(); m.className = "msg ok"; m.textContent = "Saved. It's live on their site.";
+      if (f.search_visible && !f.search_visible.disabled) { c.on_google = f.search_visible.checked; sb.from("hq_customers").update({ on_google: c.on_google }).eq("id", c.id).then(function () {}); }
     };
   }
   function addCustomerForm() {
