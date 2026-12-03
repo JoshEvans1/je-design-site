@@ -233,9 +233,16 @@ window.JE = (function () {
   document.addEventListener("DOMContentLoaded", function () { eyes(); contacts(); powered(); });
   // "Powered by JE Design" pill on every page (same as on customers' sites)
   function powered() {
-    if (document.getElementById("jePowered")) return;
+    if (document.getElementById("jePowered") || /hq(\.html)?$/.test(location.pathname)) return; // not needed inside HQ itself
     var a = document.createElement("a"); a.id = "jePowered"; a.href = "index.html"; a.innerHTML = "Powered by <b>JE<i>.</i> Design</b>";
     document.body.appendChild(a); // always bottom right
+    // Phones: shrink to a small "JE." chip so it never covers buttons or form boxes,
+    // grow back to the full pill at the very bottom of the page, and hide while typing
+    a.innerHTML = '<span class="jp-l">Powered by </span><b>JE<i>.</i><span class="jp-l"> Design</span></b>';
+    function fit() { var f = document.querySelector("footer.foot"), end = !!f && f.getBoundingClientRect().top < window.innerHeight - 60; a.classList.toggle("full", end); }
+    window.addEventListener("scroll", fit, { passive: true }); window.addEventListener("resize", fit); fit();
+    document.addEventListener("focusin", function (e) { if (e.target.matches("input,textarea,select")) a.classList.add("typing"); });
+    document.addEventListener("focusout", function () { a.classList.remove("typing"); });
   }
   // Tabs: [data-tabs] with role=tab buttons and panels
   document.addEventListener("click", function (e) {

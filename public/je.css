@@ -770,3 +770,18 @@ fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:1
 .wb-proof{display:grid;gap:50px;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:center}
 .hero .wb-trust{justify-content:center}#builds,#prices{scroll-margin-top:90px}
 .wb-note{margin:12px 0 0;font-size:14px;color:var(--mute)}
+/* Powered-by badge on phones: small chip until the bottom of the page */
+@media (max-width:640px){
+  #jePowered{transition:opacity .2s,padding .2s;right:10px;bottom:10px}
+  #jePowered{padding:7px 9px}
+  #jePowered .jp-l{display:none}
+  #jePowered.typing{opacity:0;pointer-events:none}
+  body{padding-bottom:8px}
+}
+/* Compare-plans table: Get started buttons fit their columns on phones */
+@media (max-width:640px){
+  .pmx-t1 tfoot .btn{width:100%;padding:8px 4px;height:auto;min-height:38px;white-space:normal;line-height:1.15;font-size:12.5px;justify-content:center;text-align:center}
+}
+#tSv .linkbtn{min-width:36px;min-height:36px}
+@media (max-width:640px){#cSearch{max-width:none!important}}
+@media (max-width:640px){.kv{grid-template-columns:1fr 1fr;gap:14px 16px}.kv>div{min-width:0;overflow-wrap:anywhere}}
