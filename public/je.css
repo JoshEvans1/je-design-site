@@ -804,9 +804,9 @@ input[type=range]{height:30px;cursor:pointer}
 @media(max-width:700px){.pmx-pop{font-size:10px!important;padding:3px 7px}}
 
 /* Products (home) */
-.prod{display:flex;flex-direction:column;border-top:3px solid var(--pc)}.prod .pl{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.03em}.prod .pl i{font-style:normal;color:var(--pc)}
-.prod .pk{color:var(--pc);font-weight:600;font-size:14px;margin:6px 0 12px}.prod .pp{margin-top:auto;padding-top:16px;font-weight:600}
-.prod .soon{font:600 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--pc);border:1px solid var(--pc);border-radius:99px;padding:4px 8px;vertical-align:middle;margin-left:6px}
+.card.prod{display:flex;flex-direction:column;border-top:3px solid var(--pc)}.card.prod .pl{font-family:var(--h);font-size:30px;font-weight:700;letter-spacing:-.03em}.card.prod .pl i{font-style:normal;color:var(--pc)}
+.card.prod .pk{color:var(--pc);font-weight:600;font-size:14px;margin:6px 0 12px}.card.prod .pp{margin-top:auto;padding-top:16px;font-weight:600}
+.card.prod .soon{font:600 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--pc);border:1px solid var(--pc);border-radius:99px;padding:4px 8px;vertical-align:middle;margin-left:6px}
 
 /* Products dropdown: product logos with their own links underneath */
 .mdd-m .plg{font-family:var(--h);font-weight:700;font-size:17px;letter-spacing:-.03em}.mdd-m .plg i{font-style:normal}
@@ -838,9 +838,9 @@ input[type=range]{height:30px;cursor:pointer}
 @media (max-width:1060px){.show{height:auto;display:grid;grid-template-columns:1fr 220px;gap:16px;max-width:760px}.sh{position:relative;left:auto;right:auto;top:auto}.sh-web{width:auto;height:340px}.sh-graft{display:none}}
 @media (max-width:640px){.show{grid-template-columns:1fr;justify-items:center}.sh-web{display:none}.sh-phone{height:380px}}
 /* Home: product cards status, short FAQ */
-.prod .live{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:#3ee0b5;vertical-align:middle;margin-left:8px}
-.prod .live span{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:livep 1.8s ease-out infinite}
-.prod .soon{background:var(--pc);color:#1a1204;border:0}
+.card.prod .live{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:#3ee0b5;vertical-align:middle;margin-left:8px}
+.card.prod .live span{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:livep 1.8s ease-out infinite}
+.card.prod .soon{background:var(--pc);color:#1a1204;border:0}
 .qa details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);margin-bottom:10px}.qa summary{font-weight:600;cursor:pointer}.qa details p{color:var(--mute);margin-top:8px}
 
 /* Pricing: JE Booked vs custom switch */
