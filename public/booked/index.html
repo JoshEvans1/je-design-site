@@ -55,7 +55,7 @@ footer{background:var(--dark);color:#9aa5b8;padding:46px 0;font-size:14px}footer
 <style>
 .hero{overflow:hidden}.phn{width:100%;max-width:260px;aspect-ratio:585/1266;border-radius:34px;border:8px solid #0f172a;background:#0f172a;overflow:hidden;box-shadow:0 30px 60px rgba(15,23,42,.25)}.phn img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:26px}
 .fan{position:relative;height:540px}.fan .phn{position:absolute;top:0;width:240px}.fan .p1{left:50%;transform:translateX(-50%);z-index:3}.fan .p2{left:4%;top:50px;transform:rotate(-8deg);z-index:2;opacity:.95}.fan .p3{right:4%;top:50px;transform:rotate(8deg);z-index:2;opacity:.95}
-.cyc{background:#f3eeeb}.cyc img{position:absolute;inset:0;opacity:0;transition:opacity .35s ease-out}.cyc img.on{transition:opacity .45s ease-in}.cyc img.on{opacity:1}
+.cyc{background:#f3eeeb}.cyc img{position:absolute;inset:0;opacity:0;z-index:1}.cyc img.on{opacity:1;z-index:2;transition:opacity .5s ease}.cyc img.was{opacity:1;z-index:1}.cyc img.on{opacity:1}
 @media (max-width:980px){.hero .wrap>.fan{order:-1;margin-bottom:10px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-weight:700;font-size:14px}.chips span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px;counter-reset:s}.steps3>div{display:grid;justify-items:center;gap:14px;text-align:center}.steps3 b{font-size:19px}.steps3 .n{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
@@ -148,7 +148,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <div><b>From JE Design</b><a href="https://je-design.co.uk/">JE Design – websites &amp; apps</a><a href="https://graft.je-design.co.uk">JE Graft – coming soon</a></div>
 <div><b>Help</b><a href="https://je-design.co.uk/contact.html">Contact us</a><a href="https://je-design.co.uk/privacy.html">Privacy</a><a href="https://je-design.co.uk/terms.html">Terms</a></div></div></footer>
 <script>
-// Hero phones change one at a time (never together): the old screen fades out, then the new one fades in
+// Hero phones change one at a time (never together): the new screen fades in over the old one, no blank gap
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var P = [".p1", ".p2", ".p3"].map(function (c) { return document.querySelector(".cyc" + c); }).filter(Boolean).map(function (ph) { return { im: ph.querySelectorAll("img"), i: 0 }; }).filter(function (p) { return p.im.length > 1; });
@@ -156,8 +156,9 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
   var k = 0;
   function next() {
     var p = P[k % P.length]; k++;
-    p.im[p.i].classList.remove("on");
-    setTimeout(function () { p.i = (p.i + 1) % p.im.length; p.im[p.i].classList.add("on"); }, 300);
+    var a = p.im[p.i]; p.i = (p.i + 1) % p.im.length; var b = p.im[p.i];
+    a.classList.remove("on"); a.classList.add("was"); b.classList.add("on");
+    setTimeout(function () { a.classList.remove("was"); }, 600);
   }
   setTimeout(function () { next(); setInterval(next, 4000); }, 3000);
 })();
