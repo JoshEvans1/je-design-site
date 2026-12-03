@@ -857,3 +857,5 @@ input[type=range]{height:30px;cursor:pointer}
 .pl-row.care{background:rgba(124,140,255,.06)}
 @media (max-width:700px){.pl-row{grid-template-columns:1fr auto;gap:6px 14px;padding:16px 18px}.pl-row>div{grid-column:1/-1}.pl-row strong{font-size:20px}}
 @media (max-width:900px){.pswitch{grid-template-columns:1fr}}
+
+html{overflow-x:clip}
