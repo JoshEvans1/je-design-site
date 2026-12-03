@@ -24,7 +24,17 @@
   if (/[?&]new=1/.test(location.search) || location.hash === "#new") tab("new");
   var qe = new URLSearchParams(location.search).get("email"); if (qe) { lf.email.value = qe; nf.email.value = qe; }
   var usePw = false, pwBox = J.$("#pwBox");
-  J.$("#pwToggle").onclick = function () { usePw = !usePw; pwBox.hidden = !usePw; J.$("#lForgot").hidden = !usePw; J.$("#pwToggle").textContent = usePw ? "Email me a link instead" : "Use my password instead"; J.$("#lGo").textContent = usePw ? "Log in" : "Email me a sign-in link"; lm.textContent = ""; };
+  // Email link or password: a two-way switch (#password opens it on password)
+  function setMode(m) {
+    usePw = m === "pw"; pwBox.hidden = !usePw; J.$("#lForgot").hidden = !usePw; lm.textContent = "";
+    J.$$("[data-lm]", lf).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lm === m)); }); J.$(".lmode", lf).dataset.on = m;
+    J.$("#lGo").textContent = usePw ? "Log in" : "Email me a sign-in link";
+    J.$("#lHint").textContent = usePw ? "Type your email or mobile and your password." : "Type your email or mobile and we'll email you a one-tap sign-in link. No password to remember.";
+    try { localStorage.setItem("je-login-mode", m); } catch (e) {}
+  }
+  lf.addEventListener("click", function (e) { var b = e.target.closest("[data-lm]"); if (b) { setMode(b.dataset.lm); if (usePw) lf.password.focus(); } });
+  var lmStart = /password/.test(location.hash) || /[?&]pw=1/.test(location.search) ? "pw" : (function () { try { return localStorage.getItem("je-login-mode"); } catch (e) { return null; } })();
+  if (lmStart === "pw") setMode("pw");
   lf.onsubmit = async function (e) {
     e.preventDefault(); lm.className = "msg"; lm.textContent = "";
     if (!J.sb) { lm.textContent = "Not connected yet."; return; }

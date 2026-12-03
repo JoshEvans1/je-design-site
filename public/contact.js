@@ -21,12 +21,16 @@
 (function () {
   var J = window.JE, f = document.getElementById("ctLogin"); if (!f || !J) return;
   var usePw = false, b = document.getElementById("ctLGo"), m = document.getElementById("ctLMsg");
-  document.getElementById("ctPwT").onclick = function () {
-    usePw = !usePw; f.password.hidden = !usePw; b.textContent = usePw ? "Log in" : "Send link";
-    this.textContent = usePw ? "Email me a link instead" : "Use my password instead";
-    document.getElementById("ctLHint").innerHTML = usePw ? 'Forgotten it? <a class="link" href="login.html">Reset your password</a>.' : "We'll email you a one-tap sign-in link.";
-    m.textContent = ""; if (usePw) f.password.focus();
-  };
+  function setMode(m) {
+    usePw = m === "pw"; f.password.hidden = !usePw; b.textContent = usePw ? "Log in" : "Send link"; m === "pw" || (m = "link");
+    Array.prototype.forEach.call(f.querySelectorAll("[data-lm]"), function (x) { x.setAttribute("aria-pressed", String(x.dataset.lm === m)); }); f.querySelector(".lmode").dataset.on = m;
+    document.getElementById("ctLHint").innerHTML = usePw ? 'Forgotten it? <a class="link" href="login.html#password">Reset your password</a>.' : "We'll email you a one-tap sign-in link.";
+    msg.textContent = ""; try { localStorage.setItem("je-login-mode", m); } catch (e) {}
+  }
+  var msg = m;
+  f.addEventListener("click", function (e) { var x = e.target.closest("[data-lm]"); if (x) { setMode(x.dataset.lm); if (usePw) f.password.focus(); } });
+  try { if (localStorage.getItem("je-login-mode") === "pw") setMode("pw"); } catch (e) {}
+
   f.onsubmit = async function (e) {
     e.preventDefault(); var em = f.email.value.trim();
     if (!J.isWho(em)) { m.className = "msg small err"; m.textContent = "Check your email or mobile number."; return; }

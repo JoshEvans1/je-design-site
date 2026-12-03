@@ -692,3 +692,13 @@ fieldset.field{border:0;padding:0;margin:0}fieldset.field legend{margin-bottom:1
 .blogo.big.img{padding:7px;box-shadow:0 10px 30px -14px #000}
 .main .top:has(.blogo.big){justify-content:flex-start;gap:16px}.main .top:has(.blogo.big) #aPill{margin-left:auto}
 .bwho{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:500}
+/* Log in: email link or password, as one switch */
+.lmode{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line);isolation:isolate}
+.lmode button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border:0;background:none;color:var(--dim);font:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px;transition:color .25s}
+.lmode button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lmode button[aria-pressed=true]{color:var(--ink)}
+.lmode>i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--panel2);border:1px solid var(--line2);box-shadow:0 6px 16px -8px #000;transition:transform .3s cubic-bezier(.3,.8,.3,1)}
+.lmode[data-on=pw]>i{transform:translateX(100%)}
+.lmode button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.lmode.sm{margin-bottom:10px}.lmode.sm button{min-height:36px;font-size:13px}
+.lmode button{white-space:nowrap}
