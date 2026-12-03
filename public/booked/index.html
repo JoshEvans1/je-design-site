@@ -100,6 +100,9 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .demo{transition:transform .25s,box-shadow .25s,border-color .25s}
 .demo:focus-visible,.demo:active{border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.14),0 24px 60px rgba(13,148,136,.28)}
 @media (hover:hover){.demo:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.14),0 24px 60px rgba(13,148,136,.28)}.demo:hover .meta .dim{color:var(--c2);font-weight:700}}
+.day{text-align:center}.day .lap{max-width:980px;margin:30px auto 0;text-align:left;aspect-ratio:auto}.day .lap img{width:100%;height:auto!important;aspect-ratio:1600/1000;object-fit:cover}.day .ticks li{text-align:left}
+.ticks.inl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:16px 0 0;padding:0}
+@media (max-width:640px){.ticks.inl{flex-direction:column;align-items:flex-start;max-width:300px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -130,11 +133,11 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 </div>
 <div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
 
-<section class="sec alt"><div class="wrap duo">
-<div class="pair"><div class="phn"><img src="img/salon-diary-phone.webp" alt="The diary on a phone" width="585" height="1266"></div><div class="phn"><img src="img/salon-insights.webp" alt="How the business is doing" width="585" height="1266"></div></div>
-<div><h2>Your whole day, on one screen</h2>
-<ul class="ticks"><li>Reminders go out for you</li><li>Deposits stop no-shows</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
-<div class="row" style="margin-top:26px"><a class="btn pri" href="https://demo-salon.je-design.co.uk/admin.html">Open the demo diary →</a></div></div>
+<section class="sec alt"><div class="wrap day">
+<h2>Your whole day, on one screen</h2>
+<ul class="ticks inl"><li>Reminders go out for you</li><li>Deposits stop no-shows</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
+<div class="lap"><div class="bar"><b></b><b></b><b></b></div><img src="img/barber-diary-wide.webp" alt="The diary for a whole team, side by side" width="1600" height="1000" loading="lazy"></div>
+<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary →</a></div>
 </div></section>
 
 <section class="sec" id="features"><div class="wrap"><h2 style="text-align:center">Everything's included</h2>
@@ -152,9 +155,9 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 
 <section class="sec band dk" id="pricing"><div class="wrap"><h2 style="text-align:center">Simple monthly plans</h2><p class="sub" style="margin:12px auto 0;text-align:center">No contract. Cancel any time.</p>
 <div class="prices" id="prices">
-<div class="price"><h3>Solo</h3><span class="amt">£29<small>/month</small></span><p>Your own booking website, diary, client records, email confirmations and card payments with deposits. Made for people who work for themselves.</p><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a></div>
-<div class="price"><h3>Team <span class="tag">Most popular</span></h3><span class="amt">£45<small>/month</small></span><p>Everything in Solo, plus room for you and 3 staff, reviews, gallery, phone calendar sync and your own app.</p><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a></div>
-<div class="price"><h3>Max</h3><span class="amt">£65<small>/month</small></span><p>Everything in Team, plus room for up to 10 people, no-show protection, 150 texts a month and every feature we make.</p><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a></div>
+<div class="price"><h3>Solo</h3><span class="amt">£29<small>/month</small></span><p>Every feature for one person: your booking website, diary, card payments with deposits, reviews, vouchers, offers and your own app.</p><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a></div>
+<div class="price"><h3>Team <span class="tag">Most popular</span></h3><span class="amt">£45<small>/month</small></span><p>Everything in Solo, plus room for you and 3 staff, staff logins, team pay and 50 texts a month.</p><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a></div>
+<div class="price"><h3>Max</h3><span class="amt">£65<small>/month</small></span><p>Everything in Team, plus room for up to 10 people, 150 texts a month, accountant reports and no badge.</p><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a></div>
 </div>
 <p class="small dim" style="text-align:center;margin-top:16px"><a href="https://je-design.co.uk/pricing.html">Extras, offers &amp; yearly prices →</a> · <a href="https://je-design.co.uk/compare.html">Compare with Fresha &amp; Booksy →</a></p></div></section>
 

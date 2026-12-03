@@ -15,7 +15,7 @@
     ["Getting paid", [["take_payments", "QR code and text link payments", "Clients pay on their phone, with tips"], ["payments", "Card machine and deposits", "Stripe card reader, deposits and payment requests"], ["noshow", "No-show protection", "Saved card, with a fee if they don't turn up"], ["vouchers", "Gift vouchers", "Sell and use gift vouchers"], ["packages", "Packages", "Courses of treatments"], ["shop", "Shop", "Sell products, collected in the salon"]]],
     ["Bringing clients back", [["texts", "Text messages", "Confirmations and reminders by text"], ["rebooking", "Rebook reminders", "A nudge when they're due back"], ["waitlist", "Waiting list", "Clients join a list when a day is full"], ["offers", "Offers", "Gap offers and offers to clients"], ["loyalty", "Stamp card", "Money off every few visits"], ["refer", "Refer a friend", "Both get money off"]]],
     ["Clients", [["forms", "Consultation forms", "Forms and patch tests before their visit"], ["photos", "Photos when booking", "Clients add a photo when they book"]]],
-    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide \u201cPowered by JE Design\u201d", "Paid add-on (Solo only)", 1]]]
+    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide \u201cPowered by JE Design\u201d", "Paid add-on (Solo and Team)", 1]]]
   ];
   var FEATS = []; FGROUPS.forEach(function (g) { g[1].forEach(function (x) { FEATS.push(x); }); });
   function featOn(fe, x) { return x[3] ? fe[x[0]] === true : fe[x[0]] !== false; }
@@ -225,7 +225,7 @@
         '<label class="field"><span>Extra discount %</span><input class="inp" name="discount_pct" type="number" min="0" max="100" value="' + c.discount_pct + '"></label>' +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="texts_addon"' + (c.texts_addon ? " checked" : "") + "> Texts add-on</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="reports_addon"' + (c.reports_addon ? " checked" : "") + "> Reports add-on (£5)</label>" +
-        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2, Solo)</label>" +
+        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2, Solo / Team)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
@@ -275,7 +275,7 @@
     if (a === "billing" && f) {
       ["plan_id", "discount_pct", "texts_addon", "reports_addon", "nobadge_addon", "custom_plan", "term"].forEach(function (k) { f[k].addEventListener("change", function () { autoMonthly(f); termHint(f); }); }); termHint(f);
       $('[data-a="signup"]', f) && ($('[data-a="signup"]', f).onclick = async function () { if (c.stripe_subscription_id) return; var r = await J.call("hq-billing", { action: "signup_link", customer_id: c.id }); if (r.error) return say(r.error.message, 1); try { await navigator.clipboard.writeText(r.data.url); say("Sign-up link copied. Send it to them."); } catch (e) { prompt("Copy this sign-up link:", r.data.url); } });
-      $('[data-a="pushplan"]', f).onclick = async function () { var p = plan(f.plan_id.value); if (!p) return say("Pick a plan first.", 1); var feats = Object.assign({}, p.features, { texts: f.texts_addon.checked, reports: !!(f.reports_addon && f.reports_addon.checked) || (p.features || {}).reports === true, no_badge: !!(f.nobadge_addon && f.nobadge_addon.checked) }); var r = await J.call("hq-control", { customer_id: c.id, action: "set_plan", plan: p.id, plan_name: p.name, max_staff: (+f.max_staff.value || p.max_staff || null), features: feats }); if (r.error) return say(r.error.message, 1); if (feats.texts) await J.call("hq-control", { customer_id: c.id, action: "set_config", config: { sms_cap: 150 } }); say("Their site is now on " + p.name + "."); };
+      $('[data-a="pushplan"]', f).onclick = async function () { var p = plan(f.plan_id.value); if (!p) return say("Pick a plan first.", 1); var feats = Object.assign({}, p.features, { texts: f.texts_addon.checked || (p.features || {}).texts === true, reports: !!(f.reports_addon && f.reports_addon.checked) || (p.features || {}).reports === true, no_badge: !!(f.nobadge_addon && f.nobadge_addon.checked) }); var r = await J.call("hq-control", { customer_id: c.id, action: "set_plan", plan: p.id, plan_name: p.name, max_staff: (+f.max_staff.value || p.max_staff || null), features: feats }); if (r.error) return say(r.error.message, 1); if (feats.texts) await J.call("hq-control", { customer_id: c.id, action: "set_config", config: { sms_cap: smsCap(p.id, f.texts_addon.checked) } }); say("Their site is now on " + p.name + "."); };
       f.onsubmit = async function (e) {
         e.preventDefault();
         var row = { max_staff: +f.max_staff.value || null, category: f.category.value, plan_id: f.plan_id.value || null, term: f.term.value, discount_pct: +f.discount_pct.value || 0, texts_addon: f.texts_addon.checked, reports_addon: !!(f.reports_addon && f.reports_addon.checked), nobadge_addon: !!(f.nobadge_addon && f.nobadge_addon.checked), custom_plan: f.custom_plan.checked, custom_name: f.custom_name.value.trim(), monthly_pence: pence(f.monthly.value), setup_fee_pence: pence(f.setup.value), start_date: f.start_date.value || null, contract_end: f.contract_end.value || null, next_payment_date: f.next_payment_date.value || null, balance_due_pence: pence(f.balance.value), payment_status: f.payment_status.value, next_payment_pence: pence(f.monthly.value) };
@@ -327,6 +327,8 @@
       ((st.files || []).length ? '<div class="row" style="flex-wrap:wrap;gap:10px">' + st.files.map(function (f, i) { return urls[i] ? '<a href="' + esc(urls[i]) + '" target="_blank" rel="noopener" class="setupfile" title="' + esc(f.name) + '">' + (/\.pdf$/i.test(f.path) ? '<span>PDF</span>' : '<img src="' + esc(urls[i]) + '" alt="' + esc(f.name) + '">') + "<small>" + esc(f.kind === "logo" ? "Logo" : f.kind === "prices" ? "Price list" : "Photo") + "</small></a>" : ""; }).join("") + "</div>" : "");
   }
   // What a plan (plus their paid add-ons) gives a customer
+  // Texts included: Team 50 a month, Max 150. The £10 add-on takes anyone to 150 (Team: 200).
+  function smsCap(id, addon) { return (id === "pro" ? 150 : id === "plus" ? 50 : 0) + (addon ? 150 : 0) || 150; }
   function planFeats(c, p) { if (!p) return null; return Object.assign({}, p.features || {}, { texts: !!c.texts_addon || (p.features || {}).texts === true, reports: !!c.reports_addon || (p.features || {}).reports === true, no_badge: !!c.nobadge_addon }); }
   // Live-on-Google dot: green and pulsing when showing on Google, red when hidden
   // Site up / down dot, same style
@@ -709,7 +711,7 @@
       var bad = 0, done = 0;
       if (f.push && f.push.checked) for (var cu of D.cust.filter(function (c) { return c.plan_id && c.site_url && c.category !== "prospect"; })) {
         var pp = plan(cu.plan_id); fm.textContent = "Updating " + cu.business_name + "…";
-        var rr = await J.call("hq-control", { customer_id: cu.id, action: "set_plan", plan: pp.id, plan_name: pp.name, max_staff: effCap(cu), features: planFeats(cu, pp) }); if (!rr.error && planFeats(cu, pp).texts) await J.call("hq-control", { customer_id: cu.id, action: "set_config", config: { sms_cap: 150 } });
+        var rr = await J.call("hq-control", { customer_id: cu.id, action: "set_plan", plan: pp.id, plan_name: pp.name, max_staff: effCap(cu), features: planFeats(cu, pp) }); if (!rr.error && planFeats(cu, pp).texts) await J.call("hq-control", { customer_id: cu.id, action: "set_config", config: { sms_cap: smsCap(pp.id, !!cu.texts_addon) } });
         if (rr.error) bad++; else done++;
       }
       bt.disabled = false; fm.className = "msg " + (bad ? "err" : "ok"); fm.textContent = "Saved." + (done ? " " + done + " site" + (done === 1 ? "" : "s") + " updated." : "") + (bad ? " " + bad + " couldn't be reached: try again later." : "");
