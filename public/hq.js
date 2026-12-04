@@ -15,7 +15,7 @@
     ["Getting paid", [["take_payments", "QR code and text link payments", "Clients pay on their phone, with tips"], ["payments", "Card machine and deposits", "Stripe card reader, deposits and payment requests"], ["noshow", "No-show protection", "Saved card, with a fee if they don't turn up"], ["vouchers", "Gift vouchers", "Sell and use gift vouchers"], ["packages", "Packages", "Courses of treatments"], ["shop", "Shop", "Sell products, collected in the salon"]]],
     ["Bringing clients back", [["texts", "Text messages", "Confirmations and reminders by text"], ["rebooking", "Rebook reminders", "A nudge when they're due back"], ["waitlist", "Waiting list", "Clients join a list when a day is full"], ["offers", "Offers", "Gap offers and offers to clients"], ["loyalty", "Stamp card", "Money off every few visits"], ["refer", "Refer a friend", "Both get money off"]]],
     ["Clients", [["forms", "Consultation forms", "Forms and patch tests before their visit"], ["photos", "Photos when booking", "Clients add a photo when they book"]]],
-    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide \u201cPowered by JE Design\u201d", "Paid add-on (any plan)", 1]]]
+    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide the footer credit", "Free", 1]]]
   ];
   var FEATS = []; FGROUPS.forEach(function (g) { g[1].forEach(function (x) { FEATS.push(x); }); });
   function featOn(fe, x) { return x[3] ? fe[x[0]] === true : fe[x[0]] !== false; }
@@ -225,11 +225,11 @@
         '<label class="field"><span>Extra discount %</span><input class="inp" name="discount_pct" type="number" min="0" max="100" value="' + c.discount_pct + '"></label>' +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="texts_addon"' + (c.texts_addon ? " checked" : "") + "> More texts (+150, £12)</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="reports_addon"' + (c.reports_addon ? " checked" : "") + "> Reports add-on (£5)</label>" +
-        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Remove badge (£2)</label>" +
+        '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="nobadge_addon"' + (c.nobadge_addon ? " checked" : "") + "> Hide badge</label>" +
         '<label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" name="custom_plan"' + (c.custom_plan ? " checked" : "") + "> Custom plan</label>" +
         '<label class="field"><span>Custom plan name</span><input class="inp" name="custom_name" value="' + esc(c.custom_name) + '"></label>' +
         '<label class="field"><span>Monthly price £ (worked out for you, or type your own)</span><input class="inp" name="monthly" inputmode="decimal" value="' + pounds(c.monthly_pence) + '"></label>' +
-        '<label class="field"><span>Setup fee £ <span class="dim">(only for done-for-you setup, £149)</span></span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
+        '<label class="field"><span>Setup fee £</span><input class="inp" name="setup" inputmode="decimal" value="' + pounds(c.setup_fee_pence) + '"></label>' +
         '<label class="field"><span>Start date</span><input class="inp" type="date" name="start_date" value="' + (c.start_date || "") + '"></label>' +
         '<label class="field"><span>Contract end</span><input class="inp" type="date" name="contract_end" value="' + (c.contract_end || "") + '"></label>' +
         '<label class="field"><span>Next payment date</span><input class="inp" type="date" name="next_payment_date" value="' + (c.next_payment_date || "") + '"></label>' +
@@ -253,8 +253,8 @@
   };
   function autoMonthly(f) {
     var p = plan(f.plan_id.value); if (!p || f.custom_plan.checked) return;
-    var extra = p.id !== "starter" && p.max_staff && +f.max_staff.value ? Math.max(0, +f.max_staff.value - p.max_staff) : 0;
-    var base = p.monthly_pence + (f.texts_addon.checked ? (D.set && D.set.texts_addon_pence || 1200) : 0) + (f.reports_addon && f.reports_addon.checked && !((p.features || {}).reports === true) ? (D.set && D.set.reports_addon_pence || 500) : 0) + (f.nobadge_addon && f.nobadge_addon.checked ? (D.set && D.set.nobadge_addon_pence != null ? D.set.nobadge_addon_pence : 200) : 0) + extra * (D.set && D.set.staff_addon_pence != null ? D.set.staff_addon_pence : 800);
+    var extra = p.id === "pro" ? Math.max(1, (+f.max_staff.value || 5) - (p.max_staff || 4)) : 0; // Team+: £9 per person over 4
+    var base = p.monthly_pence + extra * (D.set && D.set.staff_addon_pence != null ? D.set.staff_addon_pence : 900);
     var disc = +f.discount_pct.value || 0;
     f.monthly.value = pounds(Math.round(base * (100 - disc) / 100 * termFactor(f.term.value)));
     termHint(f);

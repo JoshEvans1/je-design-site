@@ -182,7 +182,7 @@
     plan: function () {
       if (free()) return '<div class="panel"><p>You\'re on a free plan with everything switched on. Need anything changed? <a href="#messages" class="link">Send us a message</a>.</p></div>';
       var canSwitch = !A.custom_plan && A.has_card;
-      var plans = (A.plans || []).filter(function (p) { return p.id !== "pro" || A.plan_id === "pro"; }).map(function (p) { // Team Plus is reached by adding people, not picked
+      var plans = (A.plans || []).filter(function (p) { return p.id !== "pro" || A.plan_id === "pro"; }).map(function (p) { // Team+ is reached by adding people, not picked
         var price = A.term === "contract12" ? Math.round(p.monthly_pence * (100 - (J.style().contract_discount_pct == null ? 10 : J.style().contract_discount_pct)) / 100) : A.term === "prepaid" ? Math.round(p.monthly_pence * (12 - (J.style().prepaid_months_free == null ? 2 : J.style().prepaid_months_free)) / 12) : p.monthly_pence, cur = p.id === A.plan_id && !A.custom_plan;
         return '<div class="card price' + (cur ? " hot" : "") + '"><strong class="h3 row between">' + J.esc(p.name) + (cur ? ' <span class="chip-solid">Your plan</span>' : "") + '</strong><span class="amt">' + J.money(p.id === "pro" && cur && A.monthly_pence ? A.monthly_pence : price) + "<small>/month</small></span><p>" + J.esc(p.blurb) + "</p>" +
           (canSwitch && !cur ? '<button class="btn" data-switch="' + p.id + '">Switch to ' + J.esc(p.name) + "</button>" : "") + "</div>";
@@ -241,12 +241,10 @@
       '<p class="dim small" style="margin:6px 0 0">Your plan includes ' + per + ' texts a month per person. Running low? Pack texts never expire, and if you do run out, reminders go by email instead.</p>' + paidMsg + '</div>' +
       (a.can_add ? '<span class="row" style="gap:8px">' + packs.map(function (pk, i) { return '<button class="btn' + (i ? " pri" : "") + '" data-pack="' + i + '">' + pk.texts + " for " + J.money(pk.pence) + "</button>"; }).join("") + "</span>" : '<a class="btn" href="#messages">Ask us</a>') +
       '</div><span class="msg" data-xm="texts"></span></div>';
-    var badgeBox = '<div class="panel addon" style="margin-top:12px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>“Powered by JE Design” badge</b> <span class="pill ' + (a.nobadge ? "ok\">Hidden" : "ac\">Showing") + '</span><p class="dim small" style="margin:6px 0 0">The small badge in the corner of your website. Free to switch off.</p></div>' +
-      (a.can_add ? '<button class="btn" data-badge="' + (a.nobadge ? "show" : "hide") + '">' + (a.nobadge ? "Show it" : "Hide it") + "</button>" : '<a class="btn" href="#messages">Ask us</a>') + '</div><span class="msg" data-xm="badge"></span></div>';
-    box.innerHTML = '<h2 class="h3" style="margin:24px 0 4px">Texts, team and extras</h2><p class="dim small" style="margin:0 0 12px">Every feature is included in your plan.</p>' + textsBox + staffBox(a, people) + badgeBox + gbpBox(a);
+    box.innerHTML = '<h2 class="h3" style="margin:24px 0 4px">Texts, team and extras</h2><p class="dim small" style="margin:0 0 12px">Every feature is included in your plan.</p>' + textsBox + staffBox(a, people) + gbpBox(a);
   }
 
-  // Team covers 4 people; each extra person is £9 a month (Team Plus). Solo is for one person.
+  // Team covers 4 people; each extra person is £9 a month (Team+). Solo is for one person.
   function staffBox(a, people) {
     var pp = a.staff_pence == null ? 900 : a.staff_pence;
     if (!a.plan) return "";
