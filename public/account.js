@@ -182,9 +182,9 @@
     plan: function () {
       if (free()) return '<div class="panel"><p>You\'re on a free plan with everything switched on. Need anything changed? <a href="#messages" class="link">Send us a message</a>.</p></div>';
       var canSwitch = !A.custom_plan && A.has_card;
-      var plans = (A.plans || []).map(function (p) {
+      var plans = (A.plans || []).filter(function (p) { return p.id !== "pro" || A.plan_id === "pro"; }).map(function (p) { // Team Plus is reached by adding people, not picked
         var price = A.term === "contract12" ? Math.round(p.monthly_pence * (100 - (J.style().contract_discount_pct == null ? 10 : J.style().contract_discount_pct)) / 100) : A.term === "prepaid" ? Math.round(p.monthly_pence * (12 - (J.style().prepaid_months_free == null ? 2 : J.style().prepaid_months_free)) / 12) : p.monthly_pence, cur = p.id === A.plan_id && !A.custom_plan;
-        return '<div class="card price' + (cur ? " hot" : "") + '"><strong class="h3 row between">' + J.esc(p.name) + (cur ? ' <span class="chip-solid">Your plan</span>' : "") + '</strong><span class="amt">' + J.money(price) + "<small>/month</small></span><p>" + J.esc(p.blurb) + "</p>" +
+        return '<div class="card price' + (cur ? " hot" : "") + '"><strong class="h3 row between">' + J.esc(p.name) + (cur ? ' <span class="chip-solid">Your plan</span>' : "") + '</strong><span class="amt">' + J.money(p.id === "pro" && cur && A.monthly_pence ? A.monthly_pence : price) + "<small>/month</small></span><p>" + J.esc(p.blurb) + "</p>" +
           (canSwitch && !cur ? '<button class="btn" data-switch="' + p.id + '">Switch to ' + J.esc(p.name) + "</button>" : "") + "</div>";
       }).join("");
       return (A.custom_plan ? '<div class="banner info" style="margin-bottom:20px">You\'re on a custom plan (' + J.esc(A.plan_name) + "). To change it, send us a request below and we'll sort it.</div>" : !A.has_card ? '<div class="banner info" style="margin-bottom:20px">Want to change plan? Send us a request below.</div>' : "") +
@@ -230,43 +230,31 @@
     var th = J.$("#thr"); if (th) th.scrollTop = th.scrollHeight;
     if (v === "messages") edits();
   }
-  // Add-ons they can switch on themselves
+  // Everything is included now. What they can do themselves: buy text packs, switch the badge off (free), add people (£9 each over 4)
   async function addons() {
     var box = J.$("#addons"); if (!box || free()) return;
-    var r = await J.sb.rpc("my_addons"), a = (r && r.data) || {}, pf = a.plan_features || {};
-    var X = [
-      ["texts", "More text reminders", "150 extra texts a month, on top of the " + ({ starter: 30, plus: 100, pro: 250 }[a.plan] || 30) + " your plan includes.", a.texts_pence == null ? 1200 : a.texts_pence, !!a.texts, false],
-      ["nobadge", "Remove “Powered by JE Design”", "Hides the small badge in the corner of your website.", a.nobadge_pence == null ? 200 : a.nobadge_pence, !!a.nobadge, false]
-    ];
-    box.innerHTML = '<h2 class="h3" style="margin:24px 0 4px">Your extras</h2><p class="dim small" style="margin:0 0 12px">Switch extras on or off any time. Changes show on your next bill and on your website straight away.</p>' +
-      X.map(function (x) {
-        var want = new RegExp("add=" + x[0]).test(location.search) && !x[4] && !x[5];
-        var pill = x[5] ? '<span class="pill ok">Included in ' + J.esc(a.plan_name || "your plan") + "</span>" : x[4] ? '<span class="pill ok">On · ' + J.money(x[3]) + "/month</span>" : '<span class="pill ac">' + J.money(x[3]) + "/month</span>";
-        var act = x[5] ? "" : !a.can_add ? '<a class="btn" href="#messages">Ask us</a>' : x[4] ? '<button class="btn" data-xoff="' + x[0] + '">Turn off</button>' : '<button class="btn pri" data-xon="' + x[0] + '">Add</button>';
-        return '<div class="panel addon' + (want ? " hl" : "") + '" style="margin-top:12px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>' + x[1] + "</b> " + pill + '<p class="dim small" style="margin:6px 0 0">' + x[2] + "</p></div>" + act + '</div><span class="msg" data-xm="' + x[0] + '"></span></div>';
-      }).join("") + staffBox(a) + gbpBox(a);
-    J.$$("[data-xon],[data-xoff]", box).forEach(function (b) {
-      b.onclick = async function () {
-        var on = !!b.dataset.xon, kind = b.dataset.xon || b.dataset.xoff, x = X.filter(function (y) { return y[0] === kind; })[0];
-        if (!confirm(on ? "Add " + x[1].toLowerCase() + " for " + J.money(x[3]) + " a month? It's added to your monthly bill and switches on straight away." : "Turn off " + x[1].toLowerCase() + "? It comes off your monthly bill and switches off on your website.")) return;
-        var t = b.textContent; b.disabled = true; b.textContent = on ? "Adding…" : "Turning off…";
-        var res = await J.call("hq-billing", { action: on ? "add_addon" : "remove_addon", addon: kind });
-        if (res.error) { b.disabled = false; b.textContent = t; J.$('[data-xm="' + kind + '"]').textContent = res.error.message; return; }
-        J.toast(on ? x[1] + " added." : x[1] + " turned off."); addons();
-      };
-    });
+    var r = await J.sb.rpc("my_addons"), a = (r && r.data) || {};
+    var packs = a.packs || [{ texts: 100, pence: 600 }, { texts: 250, pence: 1200 }], per = a.texts_per_person || 50;
+    var people = a.plan === "pro" ? Math.max(5, a.max_staff || 5) : a.plan === "plus" ? 4 : 1;
+    var paidMsg = /texts=ok/.test(location.search) ? '<p class="msg ok" style="margin:8px 0 0">Thanks! Your texts are being added now.</p>' : "";
+    var textsBox = '<div class="panel addon' + (/add=texts/.test(location.search) ? " hl" : "") + '" style="margin-top:12px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>Extra texts</b> <span class="pill ok">' + (per * people) + ' a month included</span>' +
+      '<p class="dim small" style="margin:6px 0 0">Your plan includes ' + per + ' texts a month per person. Running low? Pack texts never expire, and if you do run out, reminders go by email instead.</p>' + paidMsg + '</div>' +
+      (a.can_add ? '<span class="row" style="gap:8px">' + packs.map(function (pk, i) { return '<button class="btn' + (i ? " pri" : "") + '" data-pack="' + i + '">' + pk.texts + " for " + J.money(pk.pence) + "</button>"; }).join("") + "</span>" : '<a class="btn" href="#messages">Ask us</a>') +
+      '</div><span class="msg" data-xm="texts"></span></div>';
+    var badgeBox = '<div class="panel addon" style="margin-top:12px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>“Powered by JE Design” badge</b> <span class="pill ' + (a.nobadge ? "ok\">Hidden" : "ac\">Showing") + '</span><p class="dim small" style="margin:6px 0 0">The small badge in the corner of your website. Free to switch off.</p></div>' +
+      (a.can_add ? '<button class="btn" data-badge="' + (a.nobadge ? "show" : "hide") + '">' + (a.nobadge ? "Show it" : "Hide it") + "</button>" : '<a class="btn" href="#messages">Ask us</a>') + '</div><span class="msg" data-xm="badge"></span></div>';
+    box.innerHTML = '<h2 class="h3" style="margin:24px 0 4px">Texts, team and extras</h2><p class="dim small" style="margin:0 0 12px">Every feature is included in your plan.</p>' + textsBox + staffBox(a, people) + badgeBox + gbpBox(a);
   }
 
-
-  // Extra team members: £8 a month each on Team (up to 2 more) and Max (up to 5 more). Solo is for one person.
-  function staffBox(a) {
-    var pp = a.staff_pence == null ? 800 : a.staff_pence, base = a.plan_staff || 0, cap = a.max_staff || base, extra = Math.max(0, cap - base), room = a.plan === "plus" ? 2 : a.plan === "pro" ? 5 : 0;
-    if (!a.plan || !base) return "";
-    var body = a.plan === "starter" ? '<p class="dim small" style="margin:6px 0 0">Solo is for one person. Taking someone on? Move to Team for you and 3 staff.</p>' :
-      '<p class="dim small" style="margin:6px 0 0">Your plan has room for ' + cap + ' ' + (cap === 1 ? "person" : "people") + (extra ? " (" + extra + " extra)" : "") + '. Each extra person is ' + J.money(pp) + ' a month' + (a.plan === "plus" ? ". After 2 extra, Max works out cheaper." : ".") + "</p>";
+  // Team covers 4 people; each extra person is £9 a month (Team Plus). Solo is for one person.
+  function staffBox(a, people) {
+    var pp = a.staff_pence == null ? 900 : a.staff_pence;
+    if (!a.plan) return "";
+    var body = a.plan === "starter" ? '<p class="dim small" style="margin:6px 0 0">Solo is for one person. Taking someone on? Switch to Team for up to 4 people.</p>' :
+      '<p class="dim small" style="margin:6px 0 0">Your plan has room for ' + people + ' people. Team covers 4, and each extra person is ' + J.money(pp) + ' a month.</p>';
     var act = a.plan === "starter" ? '<a class="btn" href="#plan">See plans</a>' : !a.can_add ? '<a class="btn" href="#messages">Ask us</a>' :
-      '<span class="row" style="gap:8px">' + (extra ? '<button class="btn" data-staff="-1">Remove one</button>' : "") + (extra < room ? '<button class="btn pri" data-staff="1">Add a team member</button>' : "") + "</span>";
-    return '<div class="panel addon" style="margin-top:12px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>Extra team members</b> <span class="pill ac">' + J.money(pp) + '/month each</span>' + body + "</div>" + act + '</div><span class="msg" data-xm="staff"></span></div>';
+      '<span class="row" style="gap:8px">' + (people > 4 ? '<button class="btn" data-staff="-1">Remove one</button>' : "") + '<button class="btn pri" data-staff="1">Add a person</button></span>';
+    return '<div class="panel addon" style="margin-top:12px"><div class="row between" style="flex-wrap:wrap;gap:12px"><div><b>Team size</b> <span class="pill ac">' + J.money(pp) + '/month per extra person</span>' + body + "</div>" + act + '</div><span class="msg" data-xm="staff"></span></div>';
   }
   function gbpBox(a) {
     var pp = a.gbp_pence == null ? 4900 : a.gbp_pence;
@@ -274,9 +262,20 @@
   }
   document.addEventListener("click", async function (e) {
     var st = e.target.closest && e.target.closest("[data-staff]"), g = e.target.closest && e.target.closest("[data-gbp]");
+    var pk = e.target.closest && e.target.closest("[data-pack]"), bd = e.target.closest && e.target.closest("[data-badge]");
+    if (pk) {
+      pk.disabled = true; var pr = await J.call("hq-billing", { action: "buy_texts", pack: +pk.dataset.pack });
+      if (pr.error || !pr.url) { pk.disabled = false; J.$('[data-xm="texts"]').textContent = (pr.error && pr.error.message) || "Couldn't start the payment. Please try again."; return; }
+      location.href = pr.url; return;
+    }
+    if (bd) {
+      bd.disabled = true; var br = await J.call("hq-billing", { action: bd.dataset.badge === "hide" ? "add_addon" : "remove_addon", addon: "nobadge" });
+      if (br.error) { bd.disabled = false; J.$('[data-xm="badge"]').textContent = br.error.message; return; }
+      J.toast(bd.dataset.badge === "hide" ? "Badge hidden." : "Badge showing again."); addons(); return;
+    }
     if (st) {
       var up = st.dataset.staff === "1";
-      if (!confirm(up ? "Add room for one more team member for £8 a month? It's added to your monthly bill and works straight away." : "Remove one extra team member? It comes off your monthly bill.")) return;
+      if (!confirm(up ? "Add room for one more person for £9 a month? It's added to your monthly bill and works straight away." : "Remove room for one person? It comes off your monthly bill.")) return;
       st.disabled = true; var r = await J.call("hq-billing", { action: up ? "add_staff" : "remove_staff" });
       if (r.error) { st.disabled = false; J.$('[data-xm="staff"]').textContent = r.error.message; return; }
       J.toast(up ? "Done. You can add them in your diary now." : "Removed."); addons(); return;
