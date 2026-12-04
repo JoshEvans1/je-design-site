@@ -233,3 +233,10 @@ i.lg{display:inline-block;width:12px;height:12px;border-left:12px solid;border-r
 .side .brand>div{display:grid}
 .phb{display:flex;gap:10px;align-items:center;margin:2px 0 6px}.phb>div{display:grid}.phb h2{margin:0;font-size:19px}.phb .logo{width:38px;height:38px;border-radius:11px;background:var(--ac);color:#111;display:grid;place-items:center;font-weight:800;flex-shrink:0}
 .phb.sm .logo{width:30px;height:30px;font-size:12px;border-radius:9px}.phb.sm b{font-size:14px;color:#fff}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.pp-col{background:#eef0f4;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:200px}
+.pp-h{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:2px 4px 4px}.pp-h b{font-size:13.5px}.pp-h span{font-size:12px;color:var(--mute);white-space:nowrap}
+.pp-c{background:#fff;border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid transparent}
+.pp-c:hover{border-color:var(--ac)}.pp-c b{font-size:13.5px;line-height:1.3}.pp-c small{font-size:12px;color:var(--mute)}.pp-c small.bad{color:#b42318;font-weight:600}
+.pp-c .btn{align-self:flex-start;margin-top:4px}
+@media(min-width:901px){.app{background:linear-gradient(90deg,var(--side) 232px,transparent 232px)}}

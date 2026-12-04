@@ -26,12 +26,12 @@
       { id: "v3", reg: "WN19 BLD", name: "Van 3", driver: "u6", src: "tracker", mot: day(220), service: day(-6), miles: 102330, today: 12, mpg: 29 }
     ],
     customers: [
-      { id: "c1", name: "Mrs Anne Davies", phone: "07700 900201", email: "anne@example.com", addr: "14 Romilly Road, Barry CF62 6AZ", type: "Home", notes: "Small dog, very friendly. Park on drive." },
+      { id: "c1", name: "Mrs Anne Davies", phone: "07700 900201", email: "anne@example.com", addr: "14 Romilly Road, Barry CF62 6AZ", type: "Home", notes: "Small dog, very friendly. Park on drive.", assets: [{ n: "Boiler: Worcester Greenstar 30i", d: "Fitted 2019 in the kitchen cupboard. Last serviced by us in March.", warranty: day(400) }, { n: "Consumer unit", d: "Hager 10-way, RCBOs. EICR passed 2023." }] },
       { id: "c2", name: "Seaview Lettings", phone: "01446 000 555", email: "jobs@seaview.example", addr: "Office: 3 Vere Street, Barry CF63 2HX", type: "Landlord", notes: "24 properties. Send certificates to compliance@." },
       { id: "c3", name: "Mr Owen Thomas", phone: "07700 900203", email: "owen@example.com", addr: "7 Porthkerry Road, Rhoose CF62 3HE", type: "Home", notes: "" },
       { id: "c4", name: "The Old Bakery Café", phone: "01446 000 777", email: "hi@oldbakery.example", addr: "22 High Street, Barry CF62 7EA", type: "Business", notes: "Only before 9am or after 4pm." },
-      { id: "c5", name: "Mrs Carys Walsh", phone: "07700 900205", email: "carys@example.com", addr: "31 Lakeside, Barry CF62 5SS", type: "Home", notes: "" },
-      { id: "c6", name: "Dinas Powys Rugby Club", phone: "029 2000 0888", email: "sec@dprfc.example", addr: "Murch Field, Dinas Powys CF64 4QE", type: "Business", notes: "Key holder: Alan 07700 900299" }
+      { id: "c5", name: "Mrs Carys Walsh", phone: "07700 900205", email: "carys@example.com", addr: "31 Lakeside, Barry CF62 5SS", type: "Home", notes: "", assets: [{ n: "Boiler: Baxi 600 Combi", d: "Fitted 2012. Quoted for a new Worcester (Q223).", warranty: day(-40) }] },
+      { id: "c6", name: "Dinas Powys Rugby Club", phone: "029 2000 0888", email: "sec@dprfc.example", addr: "Murch Field, Dinas Powys CF64 4QE", type: "Business", notes: "Key holder: Alan 07700 900299", assets: [{ n: "Main distribution board", d: "Plant room behind the bar. 3-phase supply." }] }
     ],
     jobs: [
       { id: "J1041", cust: "c1", dept: "heat", title: "Annual boiler service", type: "Service", who: "u5", start: at(0, "08:30"), mins: 60, status: "done", value: 85, gas: true,
@@ -64,7 +64,10 @@
     quotes: [
       { id: "Q220", cust: "c1", title: "Bathroom: new shower & extractor", dept: "heat", status: "sent", opts: [{ n: "Good", d: "Electric shower and a standard extractor fan", t: 720 }, { n: "Better", d: "Thermostatic bar shower and a timer fan", t: 1012, rec: true }, { n: "Best", d: "Rainfall mixer shower, humidity-sensing fan and new tiling around the shower", t: 1490 }], sent: day(-3), lines: [{ d: "Labour – plumber (1.5 days)", q: 12, p: 55 }, { d: "Thermostatic bar shower", q: 1, p: 189 }, { d: "Extractor fan + timer", q: 1, p: 68 }, { d: "Electrical connection", q: 1, p: 95 }] },
       { id: "Q221", cust: "c4", title: "Rewire café kitchen", dept: "elec", status: "accepted", sent: day(-8), lines: [{ d: "Labour – 2 electricians (3 days)", q: 48, p: 55 }, { d: "Cable, containment & fittings", q: 1, p: 860 }, { d: "Testing & EIC", q: 1, p: 120 }] },
-      { id: "Q222", cust: "c3", title: "Garden room base", dept: "build", status: "draft", sent: null, lines: [{ d: "Labour (3 days, 2 people)", q: 48, p: 38 }, { d: "Concrete & mesh", q: 1, p: 540 }] }
+      { id: "Q222", cust: "c3", title: "Garden room base", dept: "build", status: "draft", sent: null, lines: [{ d: "Labour (3 days, 2 people)", q: 48, p: 38 }, { d: "Concrete & mesh", q: 1, p: 540 }] },
+      { id: "Q223", cust: "c5", title: "Combi boiler swap (Worcester 4000)", dept: "heat", status: "sent", sent: day(-1), lines: [{ d: "Worcester Bosch 4000 30kW + 10yr warranty", q: 1, p: 1650 }, { d: "Labour – 1 day", q: 8, p: 55 }, { d: "Flush, filter & controls", q: 1, p: 290 }] },
+      { id: "Q219", cust: "c6", title: "Clubhouse floodlight upgrade", dept: "elec", status: "accepted", sent: day(-16), lines: [{ d: "LED floodlights x6", q: 6, p: 210 }, { d: "Labour & access tower", q: 1, p: 980 }] },
+      { id: "Q217", cust: "c3", title: "Loft conversion wiring", dept: "elec", status: "declined", sent: day(-21), lines: [{ d: "First & second fix", q: 1, p: 2400 }] }
     ],
     invoices: [
       { id: "INV-2087", cust: "c5", job: "J1039", amount: 936, issued: day(-2), due: day(12), status: "sent" },
@@ -118,7 +121,14 @@
     ],
     times: [["Mon", "07:58", "16:41", 8.2], ["Tue", "08:05", "17:20", 8.75], ["Wed", "07:50", "15:55", 7.6], ["Thu", "08:02", "—", null]],
     suppliers: ["Electrical wholesaler", "Plumbers' merchant", "Builders' merchant"],
-    revenue: [21400, 19800, 24100, 26300, 23900, 28700]
+    revenue: [21400, 19800, 24100, 26300, 23900, 28700],
+    reviews: [
+      { n: "Anne D.", r: 5, t: "Rhys was brilliant, explained everything and left the place spotless.", at: day(-2), job: "Annual boiler service" },
+      { n: "Seaview Lettings", r: 5, t: "Certificates came through the same day. Makes our life so much easier.", at: day(-6), job: "EICR" },
+      { n: "Owen T.", r: 4, t: "Good job, turned up a bit late but kept me updated by text.", at: day(-11), job: "Outside lights" },
+      { n: "Carys W.", r: 5, t: "Fixed the leak first time. Would recommend.", at: day(-19), job: "Leak under sink" }
+    ],
+    complaints: [{ id: "K1", cust: "c3", text: "Outside light flickering again since last week.", at: day(-1), status: "open" }]
   };
   window.GDATA = G; window.GDAY = day;
 })();

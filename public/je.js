@@ -1,4 +1,6 @@
 // JE Design — shared site code (header, footer, animations, database client)
+// Friendlier message when the internet drops mid-request (instead of "TypeError: Failed to fetch")
+(function () { if (!window.fetch || window.fetch.__nice) return; var f = window.fetch; var n = function () { return f.apply(this, arguments).catch(function (e) { if (e && e.name === "AbortError") throw e; var er = new Error("Couldn't connect. Check your internet and try again."); er.name = ""; throw er; }); }; n.__nice = true; window.fetch = n; })();
 window.JE = (function () {
   var C = window.JE_CONFIG || {};
   var ready = !!(C.URL && C.KEY && !/YOUR-/.test(C.URL + C.KEY));
