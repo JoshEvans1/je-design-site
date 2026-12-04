@@ -21,7 +21,7 @@
       var m = priceFor(p.monthly_pence), plus9 = p.id === "pro";
       var hot = p.id === "plus";
       var feats = FEATS[p.id];
-      return '<div class="card price reveal in"><strong class="h3' + (hot ? ' row between' : "") + '">' + J.esc(p.name).replace(/\+$/, '<span style="color:var(--ac)">+</span>') + (hot ? ' <span class="chip-solid">Most popular</span>' : "") + "</strong>" +
+      return '<div class="card price reveal in"><strong class="h3' + (hot ? ' row between' : "") + '">' + J.esc(p.name).replace(/\+$/, '<span style="color:var(--ac)">+</span>') + "" + "</strong>" +
         (plus9 ? '<span class="amt">+£9<small>/extra person</small></span><p class="small dim" style="margin:-6px 0 0">On top of Team. 5 people = ' + J.money(priceFor(p.monthly_pence + 900)) + "/month</p>" :
         '<span class="amt">' + J.money(m) + "<small>/month</small>" + (m !== p.monthly_pence ? '<span class="was">' + J.money(p.monthly_pence) + "</span>" : "") + "</span>") +
         (term === "prepaid" && !plus9 ? '<p class="small dim" style="margin:-6px 0 0">' + J.money(yearOf(p.monthly_pence)) + " a year, paid upfront</p>" : "") +
@@ -107,7 +107,7 @@
     var L = ["starter", "plus", "pro"].map(function (id) { var x = (live || []).filter(function (p) { return p.id === id; })[0]; var d = DEF[id]; x = x ? Object.assign({}, d, x, { features: Object.assign({}, d.features, x.features || {}) }) : Object.assign({ id: id }, d); x.id = id; return x; });
     var cell = function (row, p) { var f = p.features || {}, v = typeof row[2] === "function" ? row[2](p, f) : f[row[2]] !== false && f[row[2]] !== 0; return v === true ? TICK : v === false ? CROSS : '<span class="pmx-t">' + J.esc(v) + "</span>"; };
     MX.innerHTML = '<table class="pmx-t1"><colgroup><col class="c-f"><col class="c-p"><col class="c-p"><col class="c-p"></colgroup><thead><tr><th class="pmx-f"><span class="sr">Feature</span></th>' + L.map(function (p) {
-      return '<th class="pmx-p' + (p.id === "plus" ? " hot" : p.id === "pro" ? " top" : "") + '"><div class="pmx-ph">' + (p.id === "plus" ? '<span class="pmx-pop">Most popular</span>' : p.id === "pro" ? '<span class="pmx-pop pro">5+ people</span>' : "") + "<b>" + J.esc(p.name).replace(/\+$/, '<span style="color:var(--ac)">+</span>') + '</b><span class="pmx-pr">' + (p.id === "pro" ? "+£9<small>/person</small>" : J.money(p.monthly_pence) + "<small>/mo</small>") + "</span></div></th>";
+      return '<th class="pmx-p' + (p.id === "plus" ? " hot" : p.id === "pro" ? " top" : "") + '"><div class="pmx-ph">' + (p.id === "pro" ? '<span class="pmx-pop pro">5+ people</span>' : "") + "<b>" + J.esc(p.name).replace(/\+$/, '<span style="color:var(--ac)">+</span>') + '</b><span class="pmx-pr">' + (p.id === "pro" ? "+£9<small>/person</small>" : J.money(p.monthly_pence) + "<small>/mo</small>") + "</span></div></th>";
     }).join("") + "</tr></thead><tbody>" + ROWS.map(function (g) {
       return '<tr class="pmx-g"><th colspan="4">' + J.esc(g[0]) + "</th></tr>" + g[1].map(function (r) {
         return '<tr><th class="pmx-f"><b>' + J.esc(r[0]) + "</b>" + (r[1] ? "<small>" + J.esc(r[1]) + "</small>" : "") + "</th>" + L.map(function (p) { return '<td class="' + (p.id === "plus" ? "hot" : p.id === "pro" ? "top" : "") + '">' + cell(r, p) + "</td>"; }).join("") + "</tr>";
