@@ -155,52 +155,10 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .byje{position:fixed;right:12px;bottom:12px;z-index:30;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.88);color:#cbd5e1;font-size:12px;text-decoration:none;border-radius:99px;padding:6px 11px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.2);transition:opacity .3s,transform .3s}
 .byje b{display:inline;color:#fff;font-weight:800;letter-spacing:-.02em}
 .byje i{font-style:normal;color:#7c8cff}
-/* Sub-page heroes and help cards */
-.phero{padding:70px 0 40px;text-align:center;background:linear-gradient(180deg,#f2fbf9,#fff)}
-.phero .kick{justify-content:center}.phero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;letter-spacing:-.035em;max-width:820px;margin:10px auto 0}
-.phero h1 span{color:var(--c)}.phero .lede{max-width:640px;margin:18px auto 0}.phero .row{justify-content:center;margin-top:26px}
-.help2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}
-.hcard{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(15,23,42,.06);transition:border-color .2s,box-shadow .2s,transform .2s}
-.hcard:hover,.hcard:focus-visible{border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.12),0 20px 50px rgba(13,148,136,.16);transform:translateY(-3px)}
-.hcard .hk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
-.hcard h3{font-size:24px;letter-spacing:-.02em}.hcard p{color:var(--mute)}
-.hcard ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}.hcard li{display:flex;gap:9px;font-weight:600;font-size:15px}.hcard li:before{content:"✓";color:var(--c);font-weight:900}
-.hcard .go{margin-top:auto;padding-top:6px;color:var(--c2);font-weight:800}
-.fix3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
-.fix3 .gcard .was{font-size:13px;font-weight:700;color:#b45309;background:#fff7ed;border-radius:99px;padding:4px 11px;align-self:flex-start}
-.own{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.own div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.own b{display:block;font-size:17px;margin-bottom:6px}.own p{color:var(--mute);font-size:15px}
-.nav nav a[aria-current]{color:var(--ink)}
-.phero h1,.hcard h3{hyphens:none;-webkit-hyphens:none}.dtext[hidden]{display:none}
-@media (max-width:980px){.help2,.fix3,.own{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
-/* Alternating picture rows */
-.rows{display:grid;gap:84px;margin-top:56px}
-.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
-.rw.flip .rw-pic{order:2}
-.rw-pic{background:linear-gradient(160deg,#f2fbf9,#e1f0ec);border-radius:30px;padding:36px 28px;display:flex;justify-content:center;align-items:center;gap:20px;min-height:440px;position:relative;overflow:hidden}
-.rw-pic:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(13,148,136,.16),transparent);right:-80px;top:-80px}
-.rw-pic .phn{position:relative;flex:0 1 230px;max-width:230px;width:auto}
-.rw-pic .phn+.phn{margin-top:70px}
-.rw-pic .pay,.rw-pic .mail{position:relative;width:100%;max-width:330px}
-.rw-pic .stk{position:relative;display:grid;gap:14px;width:100%;max-width:330px}
-.rw-txt .hk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
-.rw-txt h3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;hyphens:none}
-.rw-txt p{color:var(--mute);font-size:17px}
-.rw-txt ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.rw-txt li{display:flex;gap:10px;font-weight:600}.rw-txt li:before{content:"✓";color:var(--c);font-weight:900}
-.rw-txt .row{margin-top:24px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:13.5px}.opt i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1;margin-top:2px}
-.opt.on{border-color:var(--c);background:#f0fbf9}.opt.on i{border:5px solid var(--c)}.opt b{display:block;font-size:14px}.opt span{color:var(--mute)}
-.tgl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;font-weight:600}.tgl s{width:38px;height:22px;border-radius:99px;background:var(--c);position:relative;text-decoration:none}.tgl s:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
-.price-tease{display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.price-tease h2{font-size:clamp(30px,4vw,44px)}.price-tease .amt{color:var(--c);font-size:clamp(40px,6vw,60px);font-weight:900;letter-spacing:-.04em}
-.tries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;counter-reset:t}
-.tries div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;counter-increment:t}.tries div:before{content:counter(t);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--t);color:var(--c2);font-weight:900;margin-bottom:8px}
-.tries b{display:block}.tries p{color:var(--mute);font-size:15px;margin-top:4px}
-@media (max-width:980px){.rw{grid-template-columns:1fr;gap:26px;max-width:560px;margin:0 auto}.rw.flip .rw-pic{order:0}.rw-pic{min-height:0;padding:28px 18px}.rw-pic .phn{flex-basis:46%}.rows{gap:60px}.tries{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="demos.html">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html">Your clients</a><a href="pricing.html">Pricing</a><a href="#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
 <main id="main">
 <section class="hero"><div class="wrap"><div>
 <p class="kick">For salons, barbers, nails &amp; beauty</p>
@@ -217,22 +175,65 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <a href="https://demo-nails.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#f3dde4,#c98aa0)"><span class="tg">Nails &amp; lashes</span><span class="nm">Studio Nine</span></span><span class="meta"><b data-plan="starter">Solo plan</b><span class="dim">Open →</span></span></a>
 <a href="https://demo-barber.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#2d3640,#12171c)"><span class="tg">Barbers</span><span class="nm">Northgate Barbers</span></span><span class="meta"><b data-plan="plus">Team plan</b><span class="dim">Open →</span></span></a>
 <a href="https://demo-salon.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#e9d8cf,#b88f7c)"><span class="tg">Hair &amp; beauty salon</span><span class="nm">Willow &amp; Ash</span></span><span class="meta"><b data-plan="pro">Max plan</b><span class="dim">Open →</span></span></a>
-</div><p class="small dim" style="text-align:center;margin-top:18px"><a href="demos.html">What to try in the demos →</a></p></div></section>
-<section class="sec" id="help" style="padding-top:20px"><div class="wrap"><h2 style="text-align:center">Built for you <span style="color:var(--c)">and</span> your clients</h2>
-<div class="help2">
-<a class="hcard" href="help-you.html"><span class="hk">For you</span><h3>How we help you</h3><p>Less admin, fewer no-shows and your money sorted.</p><ul><li>Bookings land in your diary 24/7</li><li>Deposits or card saved at booking</li><li>Takings, tips and team pay done for you</li></ul><span class="go">See how →</span></a>
-<a class="hcard" href="help-clients.html"><span class="hk">For your clients</span><h3>How we help your clients</h3><p>Booking that feels effortless, from the first tap.</p><ul><li>Booked in 3 taps, no app or account</li><li>Text &amp; email confirmations and reminders</li><li>Move, cancel or rebook online</li></ul><span class="go">See how →</span></a>
 </div></div></section>
-<section class="sec band dk"><div class="wrap price-tease"><div><h2>Plans from <span class="amt" data-from>£29</span> a month</h2><p class="sub" style="margin-top:10px">Every feature on every plan. No commission, free setup, 7 days free.</p></div><div class="row"><a class="btn pri big" href="pricing.html">See pricing</a><a class="btn big" href="https://je-design.co.uk/trial.html">Start free trial</a></div></div></section>
+
+<section class="sec band dk" id="how"><div class="wrap" style="text-align:center"><h2>Clients book in 3 taps</h2>
+<div class="steps3">
+<div><span class="n">1</span><b>Choose a service</b><div class="phn"><img src="img/salon-book-services.webp" alt="Choosing a service" width="585" height="1266"></div></div>
+<div><span class="n">2</span><b>Choose who with</b><div class="phn"><img src="img/salon-book-who.webp" alt="Choosing who with" width="585" height="1266"></div></div>
+<div><span class="n">3</span><b>Pick a day &amp; time</b><div class="phn"><img src="img/salon-book-time.webp" alt="Picking a day and time" width="585" height="1266"></div></div>
+</div>
+<div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
+
+<section class="sec alt"><div class="wrap day">
+<h2>Your whole day, on one screen</h2>
+<ul class="ticks inl"><li>Reminders go out for you</li><li>Deposits stop no-shows</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
+<div class="lap"><div class="bar"><b></b><b></b><b></b></div><img src="img/barber-diary-wide.webp" alt="The diary for a whole team, side by side" width="1600" height="1000" loading="lazy"></div>
+<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary →</a></div>
+</div></section>
+
+<section class="sec" id="features"><div class="wrap"><h2 style="text-align:center">Everything's included</h2>
+<div class="feats t">
+<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Online booking 24/7</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg></span><h3>Text &amp; email reminders</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Deposits &amp; card payments</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h3>Reviews &amp; Google</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><h3>Gift vouchers</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3.5 2.6 3.5 6"/></svg></span><h3>Staff logins</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Takings &amp; team pay</h3></div>
+<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Your own app</h3></div>
+</div>
+<p class="small dim" style="text-align:center;margin-top:18px"><a href="https://je-design.co.uk/plans.html">See what's in each plan →</a></p></div></section>
+
+<section class="sec band dk" id="pricing"><div class="wrap"><h2 style="text-align:center">Simple monthly plans</h2><p class="sub" style="margin:12px auto 0;text-align:center">No contract. Cancel any time.</p>
+<div class="prices" id="prices">
+<div class="price pl-starter"><div class="ph"><span class="pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span><h3>Solo</h3></div><span class="amt">£29<small>/month</small></span><span class="who">1 person</span><ul class="pt"><li>Every feature included</li><li>Card payments and deposits</li><li>30 texts a month included</li><li>Your own app</li></ul><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a><span class="fine">7 days free · cancel any time</span></div>
+<div class="price pl-plus"><div class="ph"><span class="pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3.2 3.1-5 6-5s5.3 1.8 6 5"/><circle cx="16.5" cy="7.5" r="2.6"/><path d="M15.5 13.2c2.6-.3 4.8 1.3 5.5 4.3"/></svg></span><h3>Team</h3><span class="tag">Most popular</span></div><span class="amt">£45<small>/month</small></span><span class="who">You + 3 staff</span><ul class="pt"><li>Every feature included</li><li>Staff logins and team pay</li><li>100 texts a month included</li><li>3 website changes a month</li></ul><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a><span class="fine">7 days free · cancel any time</span></div>
+<div class="price pl-pro"><div class="ph"><span class="pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="2.8"/><circle cx="5.5" cy="9.5" r="2.2"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M7.5 19.5c.6-3 2.4-4.8 4.5-4.8s3.9 1.8 4.5 4.8"/><path d="M2 18.5c.4-2.2 1.8-3.6 3.5-3.6M22 18.5c-.4-2.2-1.8-3.6-3.5-3.6"/></svg></span><h3>Max</h3></div><span class="amt">£65<small>/month</small></span><span class="who">Up to 10 people</span><ul class="pt"><li>Every feature included</li><li>Staff logins and team pay</li><li>250 texts a month included</li><li>4 website changes a month</li></ul><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a><span class="fine">7 days free · cancel any time</span></div>
+</div>
+<p class="small dim" style="text-align:center;margin-top:16px"><a href="https://je-design.co.uk/pricing.html">Extras, offers &amp; yearly prices →</a> · <a href="https://je-design.co.uk/compare.html">Compare with Fresha &amp; Booksy →</a></p><p class="small dim" style="text-align:center;margin-top:8px">🇬🇧 For UK businesses for now. Somewhere else? <a href="message.html?where=1">Tell us where →</a></p></div></section>
+
+<section class="sec band" style="padding-top:20px"><div class="wrap"><h2>Booking apps take a cut. We don't.</h2>
+<div class="big3"><div><b>0%</b><span>commission, ever</span></div><div><b>£0</b><span>setup fee</span></div><div><b>7 days</b><span>free to try</span></div></div></div></section>
+
 <section class="sec" id="faq"><div class="wrap"><h2 style="text-align:center">Quick questions</h2><p class="sub" style="text-align:center;margin:8px auto 0">Anything else? <a href="contact.html">Get in touch</a> and ask us.</p><div class="faq">
-<details><summary><span>Do I need to be good with tech?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not at all. Pick your type of business and a ready-made price list loads in, then a short checklist walks you through the rest. Or we can do it all for you.</p></details><details><summary><span>Can you move my clients across?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. Upload your client list from Fresha, Booksy, Treatwell, Timely or a spreadsheet and they come straight in. Or let us do it for you with done-for-you setup.</p></details><details><summary><span>Can I use it outside the UK?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not yet. JE Booked is built for UK businesses for now, with prices in pounds and UK texts. Somewhere else? <a href="message.html?where=1">Tell us where</a> and we'll let you know when it's ready for your country. Need a custom website instead? We build those for businesses <a href="https://je-design.co.uk/websites.html">anywhere in the world</a>.</p></details><details><summary><span>Who's behind JE Booked?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>JE Design, a small studio in South Wales, UK. When you get in touch you talk to a real person, not a call centre.</p></details>
+<details><summary><span>Do you take a cut of my bookings?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Never. You pay one monthly price, and card payments go straight into your own bank account.</p></details>
+<details><summary><span>Do I need to be good with tech?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not at all. Pick your type of business and a ready-made price list loads in, then a short checklist walks you through the rest. Or we can do it all for you.</p></details>
+<details><summary><span>Can you move my clients across?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. Upload your client list from Fresha, Booksy, Treatwell, Timely or a spreadsheet and they come straight in. Or let us do it for you with done-for-you setup.</p></details>
+<details><summary><span>What about no-shows?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Every plan can take deposits when clients book, and save their card so you can charge a fee if they don't turn up.</p></details>
+<details><summary><span>What if I take on staff later?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Move up to Team or Max whenever you like, or add an extra person for £8 a month. Everything carries over, and your new staff get their own logins.</p></details>
+<details><summary><span>Is there a contract?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. Pay monthly and cancel any time. Sign up for 12 months to save 10%, or pay yearly and get 2 months free.</p></details>
+<details><summary><span>Is there a setup fee?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No, setup is free. You just pay your monthly plan after 7 days free. If you'd like us to do everything for you, from moving your clients over to loading every photo, done-for-you setup is £149, on any plan.</p></details>
+<details><summary><span>Can I use it outside the UK?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not yet. JE Booked is built for UK businesses for now, with prices in pounds and UK texts. Somewhere else? <a href="message.html?where=1">Tell us where</a> and we'll let you know when it's ready for your country. Need a custom website instead? We build those for businesses <a href="https://je-design.co.uk/websites.html">anywhere in the world</a>.</p></details>
+<details><summary><span>Who's behind JE Booked?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>JE Design, a small studio in South Wales, UK. When you get in touch you talk to a real person, not a call centre.</p></details>
 </div></div></section>
+
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="contact.html" style="background:transparent;color:#fff">Contact us</a></div></div></div></section>
 </main>
 <footer class="bkf"><div class="wrap">
 <div class="bkf-top">
 <div class="bkf-brand"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p>Booking websites for salons, barbers, nails and beauty. No commission, ever.</p><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a></div>
-<div class="bkf-col"><b>JE Booked</b><a href="demos.html">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html">How we help your clients</a><a href="pricing.html">Pricing</a><a href="#faq">Quick questions</a></div>
+<div class="bkf-col"><b>JE Booked</b><a href="#demos">Demos</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Quick questions</a></div>
 <div class="bkf-col"><b>Compare</b><a href="https://je-design.co.uk/plans.html">Compare plans</a><a href="https://je-design.co.uk/compare.html">vs Fresha &amp; Booksy</a><a href="https://je-design.co.uk/pricing.html">Extras &amp; yearly prices</a></div>
 <div class="bkf-col"><b>Help</b><a href="contact.html">Contact us</a><a href="message.html">Send a message</a><a href="https://je-design.co.uk/login.html">Log in</a><a href="https://je-design.co.uk/faq.html">All questions</a></div>
 </div>
@@ -255,7 +256,17 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
   }
   setTimeout(function () { next(); setInterval(next, 4000); }, 3000);
 })();
-
+// Live prices from JE Design HQ (falls back to the prices written above)
+(function () {
+  var HQ = "https://pjpfmxjvovqgmpokawwr.supabase.co", KEY = "sb_publishable_cDD6ESouqEAbBThUDiGaBg_XgkVadE9";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function money(p) { var v = p / 100; return "£" + (v % 1 ? v.toFixed(2) : v); }
+  fetch(HQ + "/rest/v1/hq_plans?select=id,name,monthly_pence,blurb&is_public=eq.true&order=sort", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (plans) {
+    if (!plans || !plans.length) return;
+    plans.forEach(function (p) { var c = document.querySelector("#prices .pl-" + p.id); if (!c) return; c.querySelector("h3").textContent = p.name; c.querySelector(".amt").innerHTML = money(p.monthly_pence) + "<small>/month</small>"; });
+    plans.forEach(function (p) { var b = document.querySelector('[data-plan="' + p.id + '"]'); if (b) b.textContent = p.name + " plan · " + money(p.monthly_pence) + "/mo"; });
+  }).catch(function () {});
+})();
 </script>
 </body>
 </html>
