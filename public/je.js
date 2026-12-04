@@ -198,7 +198,7 @@ window.JE = (function () {
       '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button></div></div>';
     var bg = $(".burger", h), menu = $("#menu");
     bg.onclick = function () { var o = menu.classList.toggle("open"); bg.setAttribute("aria-expanded", o); };
-    var onScroll = function () { h.classList.toggle("solid", window.scrollY > 10 || menu.classList.contains("open")); };
+    var tick = 0, onScroll = function () { if (tick) return; tick = requestAnimationFrame(function () { tick = 0; h.classList.toggle("solid", window.scrollY > 10 || menu.classList.contains("open")); }); };
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
   function footer() {
@@ -246,8 +246,8 @@ window.JE = (function () {
     // Phones: shrink to a small "JE." chip so it never covers buttons or form boxes,
     // grow back to the full pill at the very bottom of the page, and hide while typing
     a.innerHTML = '<span class="jp-l">Powered by </span><b>JE<i>.</i><span class="jp-l"> Design</span></b>';
-    function fit() { var f = document.querySelector("footer.foot"), end = !!f && f.getBoundingClientRect().top < window.innerHeight - 40; a.classList.toggle("away", end); }
-    window.addEventListener("scroll", fit, { passive: true }); window.addEventListener("resize", fit); fit();
+    var ft = 0; function fit() { var f = document.querySelector("footer.foot"), end = !!f && f.getBoundingClientRect().top < window.innerHeight - 40; a.classList.toggle("away", end); }
+    window.addEventListener("scroll", function () { if (!ft) ft = requestAnimationFrame(function () { ft = 0; fit(); }); }, { passive: true }); window.addEventListener("resize", fit); fit();
     document.addEventListener("focusin", function (e) { if (e.target.matches("input,textarea,select")) a.classList.add("typing"); });
     document.addEventListener("focusout", function () { a.classList.remove("typing"); });
   }

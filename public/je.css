@@ -878,3 +878,9 @@ html{overflow-x:clip}
 .fxrow button[aria-pressed=true]{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
 .fxrow small{flex-basis:100%;font-size:12px;color:var(--dim)}
 .cl-prog li{justify-content:center}.cl-prog li i{width:32px;height:32px}.cl-prog li.done i{background:color-mix(in srgb,var(--ac) 18%,var(--sunk));color:var(--ac)}
+/* Speed (Dec 2026): frosted-glass blur and the endless glow were costing frames, mostly on phones */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav.solid{background:rgba(7,8,12,.97)}
+.glow{animation:none!important;opacity:.75}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html body{overflow-x:clip}
