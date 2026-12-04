@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="je.css?v=20261204a">
+<link rel="stylesheet" href="je.css?v=20261204b">
 </head>
 <body>
 <a href="#main" class="btn sm" style="position:absolute;left:-999px;top:8px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
@@ -51,8 +51,10 @@
 <label class="field"><span>What do you do?</span><select class="inp" name="type"><option value="hair">Hair salon</option><option value="barber">Barber</option><option value="nails">Nails, lashes & brows</option><option value="beauty">Beauty & skin</option><option value="other">Something else</option></select></label>
 </div>
 <fieldset class="field"><legend>Pick your colours</legend><div class="tsw" id="tSw"></div></fieldset>
-<fieldset class="field"><legend>Your treatments <span class="dim">(change these to yours, or keep ours)</span></legend>
-<div class="tsv-h dim small"><span>Treatment</span><span>Minutes</span><span>Price £</span></div><div id="tSv"></div><button type="button" class="linkbtn" id="tAdd">+ Add another</button></fieldset>
+<details class="field tsv-d" id="tDet"><summary><span><b>Your treatments</b> <span class="dim" id="tSum"></span></span><span class="linkbtn">Change</span></summary>
+<p class="dim small" style="margin:8px 0 10px">We've added the usual ones for you. Change them to yours, or keep ours for now. You can change everything later.</p>
+<div class="tsv-h dim small"><span>Treatment</span><span>Minutes</span><span>Price £</span></div><div id="tSv"></div><button type="button" class="linkbtn" id="tAdd">+ Add another</button></details>
+<style>.tsv-d{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.tsv-d>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}.tsv-d>summary::-webkit-details-marker{display:none}.tsv-d[open]>summary .linkbtn{display:none}.tsv-d>summary .dim{font-size:13.5px}</style>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <span class="msg" id="tMsg" role="status"></span>
 <button class="btn pri big">Start my free trial</button>
@@ -62,8 +64,8 @@
 </section>
 </main>
 <footer data-je></footer>
-<script src="config.js?v=20261204a"></script>
-<script src="je.js?v=20261204a"></script>
-<script src="trial.js?v=20261204a"></script>
+<script src="config.js?v=20261204b"></script>
+<script src="je.js?v=20261204b"></script>
+<script src="trial.js?v=20261204b"></script>
 </body>
 </html>

@@ -15,9 +15,12 @@
   $("#tSw").addEventListener("click", function (e) { var b = e.target.closest("[data-th]"); if (!b) return; theme = b.dataset.th; J.$$("#tSw [data-th]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); });
   function row(s) { return '<div class="tsv"><input class="inp" data-k="n" maxlength="40" value="' + J.esc(s[0]) + '"><label class="tu"><input class="inp" data-k="m" type="number" min="5" max="480" step="5" value="' + s[1] + '" aria-label="Minutes" title="Minutes"><span>mins</span></label><label class="tu tu-l"><span>£</span><input class="inp" data-k="p" type="number" min="0" max="2000" step="1" value="' + s[2] + '" aria-label="Price £" title="Price £"></label><button type="button" class="linkbtn" data-rm aria-label="Remove">✕</button></div>'; }
   function fill() { sv.innerHTML = SETS[f.type.value].map(row).join(""); if (f.type.value === "barber" && theme === "rosegold") { theme = "slate"; J.$$("#tSw [data-th]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.th === theme)); }); } }
-  f.type.addEventListener("change", fill); fill();
-  $("#tAdd").onclick = function () { if (J.$$(".tsv", sv).length < 12) sv.insertAdjacentHTML("beforeend", row(["", 30, 0])); };
-  sv.addEventListener("click", function (e) { var r = e.target.closest("[data-rm]"); if (r && J.$$(".tsv", sv).length > 1) r.closest(".tsv").remove(); });
+  // One line summary of the treatments (the list itself is tucked away until they tap Change)
+  function sum() { var n = J.$$(".tsv", sv).map(function (r) { return J.$('[data-k="n"]', r).value.trim(); }).filter(Boolean); $("#tSum").textContent = n.length ? n.slice(0, 2).join(", ") + (n.length > 2 ? " +" + (n.length - 2) + " more" : "") : "none yet"; }
+  sv.addEventListener("input", sum);
+  f.type.addEventListener("change", function () { fill(); sum(); }); fill(); sum();
+  $("#tAdd").onclick = function () { if (J.$$(".tsv", sv).length < 12) sv.insertAdjacentHTML("beforeend", row(["", 30, 0])); sum(); };
+  sv.addEventListener("click", function (e) { var r = e.target.closest("[data-rm]"); if (r && J.$$(".tsv", sv).length > 1) { r.closest(".tsv").remove(); sum(); } });
   f.onsubmit = async function (e) {
     e.preventDefault(); var m = $("#tMsg"); m.className = "msg err";
     var name = f.name.value.trim(), owner = f.owner.value.trim(), email = f.email.value.trim();
@@ -25,7 +28,7 @@
     if (owner.length < 2) { m.textContent = "Add your first name."; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = "Check your email address."; return; }
     var svcs = J.$$(".tsv", sv).map(function (r) { return [J.$('[data-k="n"]', r).value.trim().slice(0, 40), Math.max(5, +J.$('[data-k="m"]', r).value || 30), Math.max(0, +J.$('[data-k="p"]', r).value || 0)]; }).filter(function (x) { return x[0]; });
-    if (!svcs.length) { m.textContent = "Add at least one treatment."; return; }
+    if (!svcs.length) { $("#tDet").open = true; m.textContent = "Add at least one treatment."; return; }
     var t = { name: name, owner: owner, theme: theme, svcs: svcs, start: Date.now(), tagline: { hair: "Hair salon", barber: "Barbershop", nails: "Nails, lashes & brows", beauty: "Beauty & skin" }[f.type.value] || "Book online any time" };
     var code = btoa(unescape(encodeURIComponent(JSON.stringify(t)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     var url = "https://demo-salon.je-design.co.uk/#trial=" + code;
