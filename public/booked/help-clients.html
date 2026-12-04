@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>How JE Booked helps your clients | Easy online booking and reminders</title>
-<meta name="description" content="Your clients book in 3 taps with no app or account, then get text and email confirmations, reminders and easy deposits automatically.">
+<meta name="description" content="Your clients book in 3 taps with no app or account, get text and email reminders, pay deposits easily and rebook in one tap.">
 <meta name="theme-color" content="#0d9488">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JE Booked">
 <meta property="og:title" content="How JE Booked helps your clients | Easy online booking and reminders">
-<meta property="og:description" content="Your clients book in 3 taps with no app or account, then get text and email confirmations, reminders and easy deposits automatically.">
+<meta property="og:description" content="Your clients book in 3 taps with no app or account, get text and email reminders, pay deposits easily and rebook in one tap.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d9488%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,11 +221,35 @@ dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% 
 .nav nav a[aria-current]{color:var(--ink)}
 .phero h1,.hcard h3{hyphens:none;-webkit-hyphens:none}.dtext[hidden]{display:none}
 @media (max-width:980px){.help2,.fix3,.own{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+/* Alternating picture rows */
+.rows{display:grid;gap:84px;margin-top:56px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.rw.flip .rw-pic{order:2}
+.rw-pic{background:linear-gradient(160deg,#f2fbf9,#e1f0ec);border-radius:30px;padding:36px 28px;display:flex;justify-content:center;align-items:center;gap:20px;min-height:440px;position:relative;overflow:hidden}
+.rw-pic:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(13,148,136,.16),transparent);right:-80px;top:-80px}
+.rw-pic .phn{position:relative;flex:0 1 230px;max-width:230px;width:auto}
+.rw-pic .phn+.phn{margin-top:70px}
+.rw-pic .pay,.rw-pic .mail{position:relative;width:100%;max-width:330px}
+.rw-pic .stk{position:relative;display:grid;gap:14px;width:100%;max-width:330px}
+.rw-txt .hk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
+.rw-txt h3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;hyphens:none}
+.rw-txt p{color:var(--mute);font-size:17px}
+.rw-txt ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.rw-txt li{display:flex;gap:10px;font-weight:600}.rw-txt li:before{content:"✓";color:var(--c);font-weight:900}
+.rw-txt .row{margin-top:24px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:13.5px}.opt i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1;margin-top:2px}
+.opt.on{border-color:var(--c);background:#f0fbf9}.opt.on i{border:5px solid var(--c)}.opt b{display:block;font-size:14px}.opt span{color:var(--mute)}
+.tgl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;font-weight:600}.tgl s{width:38px;height:22px;border-radius:99px;background:var(--c);position:relative;text-decoration:none}.tgl s:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.price-tease{display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.price-tease h2{font-size:clamp(30px,4vw,44px)}.price-tease .amt{color:var(--c);font-size:clamp(40px,6vw,60px);font-weight:900;letter-spacing:-.04em}
+.tries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;counter-reset:t}
+.tries div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;counter-increment:t}.tries div:before{content:counter(t);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--t);color:var(--c2);font-weight:900;margin-bottom:8px}
+.tries b{display:block}.tries p{color:var(--mute);font-size:15px;margin-top:4px}
+@media (max-width:980px){.rw{grid-template-columns:1fr;gap:26px;max-width:560px;margin:0 auto}.rw.flip .rw-pic{order:0}.rw-pic{min-height:0;padding:28px 18px}.rw-pic .phn{flex-basis:46%}.rows{gap:60px}.tries{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://booked.je-design.co.uk/help-clients.html">
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="/#demos">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html" aria-current="page">Your clients</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="demos.html">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html" aria-current="page">Your clients</a><a href="pricing.html">Pricing</a><a href="/#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
 <main id="main">
 <section class="phero"><div class="wrap">
 <p class="kick">How we help your clients</p>
@@ -240,7 +264,7 @@ dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% 
 <div><span class="n">3</span><b>Pick a day &amp; time</b><div class="phn"><img src="img/salon-book-time.webp" alt="Picking a day and time" width="585" height="1266"></div></div>
 </div>
 <div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
-<section class="sec" id="automatic" style="padding-bottom:70px"><div class="wrap"><h2 style="text-align:center">Everything they need, <span style="color:var(--c)">sent for you</span></h2><p class="sub" style="margin:12px auto 0;text-align:center">The right message at the right time, every time. Included on every plan.</p>
+<section class="sec" id="automatic" style="padding-bottom:80px"><div class="wrap"><h2 style="text-align:center">Everything they need, <span style="color:var(--c)">sent for you</span></h2><p class="sub" style="margin:12px auto 0;text-align:center">The right message at the right time, every time. Included on every plan.</p>
 <div class="get3">
 <div class="gcard"><div class="gstage"><div class="sms-top"><span class="sms-av">W&amp;A</span><div><b>Willow &amp; Ash</b>Text message</div></div>
 <div class="bub">Hi Sarah, you're booked in! Cut &amp; finish, Fri 12 Dec at 10:30 with Hannah. See you then. Manage it: <u>willowandash.co.uk/my</u></div><div class="bub-t">Sent instantly</div>
@@ -254,28 +278,13 @@ dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% 
 <form novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="Your mobile, e.g. 07700 900123" aria-label="Your UK mobile number" required><button class="btn pri" type="submit">Text me the demo</button></form>
 <div class="msg" role="status" aria-live="polite"></div><small>UK mobiles only · one demo text per number · we don't keep your number or contact you again.</small></div>
 </div></section>
-<section class="sec alt" id="autopilot"><div class="wrap"><h2 style="text-align:center">From booking to chair, looked after</h2><p class="sub" style="margin:12px auto 0;text-align:center">Here's what your client gets after they tap Book. You don't have to do any of it.</p>
-<ol class="flow">
-<li><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span class="when">Any time, 24/7</span><b>They book online</b><p>From your website, Instagram or Google, even at midnight.</p></div></li>
-<li><span class="fi"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><span class="when">When they book</span><b>Slot secured</b><p>A deposit or saved card holds their place, if you use them.</p></div></li>
-<li><span class="fi"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><span class="when">Seconds later</span><b>Instant confirmation</b><div class="ch"><span>Text</span><span>Email</span><span>Calendar</span></div><p>Plus an add-to-calendar button.</p></div></li>
-<li><span class="fi"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span><div><span class="when">The day before</span><b>Reminder sent</b><div class="ch"><span>Text</span><span>Email</span></div><p>With a link to change it, so gaps get filled.</p></div></li>
-<li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><span class="when">After their visit</span><b>Review request</b><p>A friendly text asking how it went, so your reviews keep growing.</p></div></li>
-</ol>
-<p class="flow-note">Happy clients who turn up on time, and keep coming back.</p>
-</div></section>
-<section class="sec band" id="easy"><div class="wrap"><h2 style="text-align:center">Easy to come back to</h2><p class="sub" style="margin:12px auto 0;text-align:center">Little things that make clients choose you again.</p>
-<div class="own">
-<div><b>Change plans without calling</b><p>They can move or cancel online, within the notice you set, and the slot opens up for someone else.</p></div>
-<div><b>Rebook in one tap</b><p>“My bookings” keeps their history, so booking the same treatment again takes seconds.</p></div>
-<div><b>Rewards and gift vouchers</b><p>A stamp card for regulars and vouchers they can buy for friends, all on your site.</p></div>
-</div></div></section>
+<section class="sec alt" id="more"><div class="wrap"><h2 style="text-align:center">Reasons to keep coming back</h2><p class="sub" style="margin:12px auto 0;text-align:center">The little things that make clients choose you again.</p><div class="rows"><div class="rw"><div class="rw-pic"><div class="phn"><img src="img/client-my.webp" alt="A client's My bookings page" width="585" height="1266" loading="lazy"></div></div><div class="rw-txt"><span class="hk">My bookings</span><h3>Everything in one place</h3><p>Clients sign in with a link, no password, and see all their appointments. Moving or cancelling is done online, within the notice you set, so the slot opens up for someone else.</p><ul><li>Rebook their usual in one tap</li><li>Free reminders on their phone</li><li>First dibs on last-minute gaps</li></ul></div></div><div class="rw flip"><div class="rw-pic"><div class="stk"><div class="pay"><h4>Willow &amp; Ash stamp card</h4><div style="display:flex;gap:8px;margin:6px 0 10px"><span style="width:30px;height:30px;border-radius:50%;background:#2b2420"></span><span style="width:30px;height:30px;border-radius:50%;background:#2b2420"></span><span style="width:30px;height:30px;border-radius:50%;background:#2b2420"></span><span style="width:30px;height:30px;border-radius:50%;background:#2b2420"></span><span style="width:30px;height:30px;border-radius:50%;background:#2b2420"></span><span style="width:30px;height:30px;border-radius:50%;background:#c9a593;display:grid;place-items:center">🎁</span></div><div class="pay-note" style="text-align:left">Your reward is ready: £10 off your next visit.</div></div><div class="pay"><h4>Give a friend £5 off</h4><div class="pay-cd" style="text-align:left;font-weight:600;font-size:13px;color:var(--mute)">willowandash.co.uk/r/SARAH5</div><div class="pay-ap" style="background:#c9a593">Copy link</div></div></div></div><div class="rw-txt"><span class="hk">Rewards</span><h3>A stamp card that never gets lost</h3><p>Regulars collect a stamp every visit and get a reward when the card is full. They can also share a link and give a friend money off their first visit.</p><ul><li>Rewards you choose</li><li>Refer a friend, both get treated</li><li>All on your website, nothing to download</li></ul></div></div><div class="rw"><div class="rw-pic"><div class="phn"><img src="img/client-vouchers.webp" alt="Buying a gift voucher" width="585" height="1266" loading="lazy"></div></div><div class="rw-txt"><span class="hk">Gift vouchers</span><h3>Gifts they can buy any time</h3><p>Clients can buy a gift voucher from your website in a minute, for any amount, and it's emailed straight to them or the lucky person.</p><ul><li>Spend it on any treatment</li><li>Great for birthdays and Christmas</li><li>Paid straight into your bank</li></ul><div class="row"><a class="btn pri" href="https://demo-salon.je-design.co.uk/vouchers.html">Try it on a demo</a></div></div></div><div class="rw flip"><div class="rw-pic"><div class="stk"><div class="gstage" style="background:#fff;min-height:0;box-shadow:0 10px 30px rgba(15,23,42,.1);border-radius:18px"><div class="sms-top"><span class="sms-av">W&amp;A</span><div><b>Willow &amp; Ash</b>Text message</div></div><div class="bub">Thanks for coming in today, Sarah! How did we do? It takes 20 seconds: <u>willowandash.co.uk/review</u></div><div class="bub-t">After their visit</div><div class="bub me">5 stars, love it! 😍</div></div></div></div><div class="rw-txt"><span class="hk">Feedback</span><h3>Their say counts</h3><p>A friendly text after their visit asks how it went. It takes them seconds, and it shows them you care.</p><ul><li>One tap to leave a star rating</li><li>Kind words can go on your website</li><li>Easy link to review you on Google</li></ul></div></div></div></div></section>
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="contact.html" style="background:transparent;color:#fff">Contact us</a></div></div></div></section>
 </main>
 <footer class="bkf"><div class="wrap">
 <div class="bkf-top">
 <div class="bkf-brand"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p>Booking websites for salons, barbers, nails and beauty. No commission, ever.</p><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a></div>
-<div class="bkf-col"><b>JE Booked</b><a href="/#demos">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html">How we help your clients</a><a href="/#pricing">Pricing</a><a href="/#faq">Quick questions</a></div>
+<div class="bkf-col"><b>JE Booked</b><a href="demos.html">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html">How we help your clients</a><a href="pricing.html">Pricing</a><a href="/#faq">Quick questions</a></div>
 <div class="bkf-col"><b>Compare</b><a href="https://je-design.co.uk/plans.html">Compare plans</a><a href="https://je-design.co.uk/compare.html">vs Fresha &amp; Booksy</a><a href="https://je-design.co.uk/pricing.html">Extras &amp; yearly prices</a></div>
 <div class="bkf-col"><b>Help</b><a href="contact.html">Contact us</a><a href="message.html">Send a message</a><a href="https://je-design.co.uk/login.html">Log in</a><a href="https://je-design.co.uk/faq.html">All questions</a></div>
 </div>

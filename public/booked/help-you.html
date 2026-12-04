@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>How JE Booked helps you | Booking software for salons, barbers and beauty</title>
-<meta name="description" content="Online booking, deposits, no-show protection, takings and team pay in one diary on your phone. Less admin, fewer no-shows, no commission.">
+<meta name="description" content="Bookings while you work, deposits and no-show protection, takings and team pay, reviews and your own branded booking site.">
 <meta name="theme-color" content="#0d9488">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JE Booked">
 <meta property="og:title" content="How JE Booked helps you | Booking software for salons, barbers and beauty">
-<meta property="og:description" content="Online booking, deposits, no-show protection, takings and team pay in one diary on your phone. Less admin, fewer no-shows, no commission.">
+<meta property="og:description" content="Bookings while you work, deposits and no-show protection, takings and team pay, reviews and your own branded booking site.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d9488%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,11 +221,35 @@ dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% 
 .nav nav a[aria-current]{color:var(--ink)}
 .phero h1,.hcard h3{hyphens:none;-webkit-hyphens:none}.dtext[hidden]{display:none}
 @media (max-width:980px){.help2,.fix3,.own{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+/* Alternating picture rows */
+.rows{display:grid;gap:84px;margin-top:56px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.rw.flip .rw-pic{order:2}
+.rw-pic{background:linear-gradient(160deg,#f2fbf9,#e1f0ec);border-radius:30px;padding:36px 28px;display:flex;justify-content:center;align-items:center;gap:20px;min-height:440px;position:relative;overflow:hidden}
+.rw-pic:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(13,148,136,.16),transparent);right:-80px;top:-80px}
+.rw-pic .phn{position:relative;flex:0 1 230px;max-width:230px;width:auto}
+.rw-pic .phn+.phn{margin-top:70px}
+.rw-pic .pay,.rw-pic .mail{position:relative;width:100%;max-width:330px}
+.rw-pic .stk{position:relative;display:grid;gap:14px;width:100%;max-width:330px}
+.rw-txt .hk{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c2)}
+.rw-txt h3{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;hyphens:none}
+.rw-txt p{color:var(--mute);font-size:17px}
+.rw-txt ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}.rw-txt li{display:flex;gap:10px;font-weight:600}.rw-txt li:before{content:"✓";color:var(--c);font-weight:900}
+.rw-txt .row{margin-top:24px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-size:13.5px}.opt i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #cbd5e1;margin-top:2px}
+.opt.on{border-color:var(--c);background:#f0fbf9}.opt.on i{border:5px solid var(--c)}.opt b{display:block;font-size:14px}.opt span{color:var(--mute)}
+.tgl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;font-weight:600}.tgl s{width:38px;height:22px;border-radius:99px;background:var(--c);position:relative;text-decoration:none}.tgl s:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.price-tease{display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.price-tease h2{font-size:clamp(30px,4vw,44px)}.price-tease .amt{color:var(--c);font-size:clamp(40px,6vw,60px);font-weight:900;letter-spacing:-.04em}
+.tries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;counter-reset:t}
+.tries div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;counter-increment:t}.tries div:before{content:counter(t);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--t);color:var(--c2);font-weight:900;margin-bottom:8px}
+.tries b{display:block}.tries p{color:var(--mute);font-size:15px;margin-top:4px}
+@media (max-width:980px){.rw{grid-template-columns:1fr;gap:26px;max-width:560px;margin:0 auto}.rw.flip .rw-pic{order:0}.rw-pic{min-height:0;padding:28px 18px}.rw-pic .phn{flex-basis:46%}.rows{gap:60px}.tries{grid-template-columns:1fr}}
 </style>
 <link rel="canonical" href="https://booked.je-design.co.uk/help-you.html">
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="/#demos">Demos</a><a href="help-you.html" aria-current="page">How we help you</a><a href="help-clients.html">Your clients</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><nav aria-label="Main"><a href="demos.html">Demos</a><a href="help-you.html" aria-current="page">How we help you</a><a href="help-clients.html">Your clients</a><a href="pricing.html">Pricing</a><a href="/#faq">FAQ</a></nav><span class="sp"></span><a class="btn login" href="https://je-design.co.uk/login.html">Log in</a><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free</a></div></header>
 <main id="main">
 <section class="phero"><div class="wrap">
 <p class="kick">How we help you</p>
@@ -233,45 +257,17 @@ dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% 
 <p class="lede">JE Booked looks after the bookings, the reminders and the money side, so your day is spent with clients, not your phone.</p>
 <div class="row"><a class="btn pri big" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a><a class="btn big" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary</a></div>
 </div></section>
-<section class="sec" id="sorted"><div class="wrap"><h2 style="text-align:center">The jobs we take off your plate</h2><p class="sub" style="margin:12px auto 0;text-align:center">The stuff that eats your evenings, done for you.</p>
-<div class="fix3">
-<div class="gcard"><div class="gstage"><div class="pay"><h4>New bookings while you were busy</h4><div class="pay-row"><span>23:47 · Sarah</span><b>Cut &amp; finish</b></div><div class="pay-row"><span>14:12 · Ella</span><b>Gel nails</b></div><div class="pay-row"><span>11:05 · Rhian</span><b>Blow-dry</b></div><div class="pay-row"><span>07:58 · Cerys</span><b>Highlights</b></div><div class="pay-note">Straight into your diary. No replies needed.</div></div></div><div><h3>Bookings while you work</h3><p>Clients book themselves from your website, Instagram or Google, any time of day. Every booking drops straight into your diary, so you're not answering DMs between clients or at midnight.</p></div></div>
-<div class="gcard"><div class="gstage"><div class="pay"><h4>Secure your booking</h4><div class="pay-row"><span>Cut &amp; finish</span><b>Fri 12 Dec, 10:30</b></div><div class="pay-row"><span>Price</span><b>£45.00</b></div><div class="pay-row"><span>Pay on the day</span><b>£33.75</b></div><div class="pay-row tot"><span>Deposit now</span><b>£11.25</b></div><div class="pay-ap">Pay deposit &amp; book</div><div class="pay-note">Your deposit comes off the bill on the day. Your slot is held while you pay.</div></div></div><div><h3>No-shows, covered</h3><p>Choose how you want to protect your time: take a deposit, take full payment, or save their card and charge a fee if they don't turn up. Refunds happen automatically when they cancel in time, or with one tap if you choose.</p></div></div>
-<div class="gcard"><div class="gstage"><div class="pay"><h4>Today</h4><div class="pay-row"><span>Takings</span><b>£385.00</b></div><div class="pay-row"><span>Paid online</span><b>£120.00</b></div><div class="pay-row"><span>Tips</span><b>£24.00</b></div><div class="pay-row"><span>Still to pay</span><b>£45.00</b></div><div class="pay-row tot"><span>Hannah's commission</span><b>£96.25</b></div></div></div><div><h3>Money, sorted</h3><p>See today's takings, what's been paid online and what's still owed. Tips, commission and chair rent are worked out for you, and card payments go straight into your own bank. We never take a cut.</p></div></div>
-</div>
-<div class="row" style="justify-content:center;margin-top:30px"><a class="btn" href="deposits.html">More about deposits &amp; no-show protection →</a></div>
-</div></section>
+<section class="sec" id="sorted" style="padding-top:30px"><div class="wrap"><div class="rows"><div class="rw"><div class="rw-pic"><div class="phn"><img src="img/owner-diary.webp" alt="The owner's diary on a phone" width="585" height="1266" loading="lazy"></div><div class="phn"><img src="img/salon-diary-phone.webp" alt="A day in the diary" width="585" height="1266" loading="lazy"></div></div><div class="rw-txt"><span class="hk">Bookings</span><h3>Bookings come in while you work</h3><p>Clients book themselves from your website, Instagram or Google, day or night. Every booking lands straight in your diary, so you're not answering DMs between clients.</p><ul><li>A ping on your phone for every new booking</li><li>Gaps fill themselves from your waiting list</li><li>Add walk-ins and phone bookings in seconds</li></ul></div></div><div class="rw flip"><div class="rw-pic"><div class="pay"><h4>Protect your time</h4><div class="opt on"><i></i><div><b>Take a deposit</b><span>25% of the price, or set it per treatment</span></div></div><div class="opt"><i></i><div><b>Take full payment</b><span>They pay the lot when they book</span></div></div><div class="opt"><i></i><div><b>Save their card</b><span>Charge a no-show fee in one tap</span></div></div><div class="tgl">Refund if they cancel in time <s></s></div></div></div><div class="rw-txt"><span class="hk">No-shows</span><h3>No-shows, covered</h3><p>Pick how you want to protect your time and JE Booked does the rest. Their slot is held while they pay, and refunds happen automatically if they cancel in time.</p><ul><li>Deposit as a % or a set amount, per treatment</li><li>Or full payment, or a card saved for a no-show fee</li><li>Refund in one tap whenever you choose</li></ul><div class="row"><a class="btn pri" href="deposits.html">More about deposits</a></div></div></div><div class="rw"><div class="rw-pic"><div class="phn"><img src="img/salon-insights.webp" alt="Takings and insights" width="585" height="1266" loading="lazy"></div><div class="stk"><div class="pay"><h4>Today</h4><div class="pay-row"><span>Takings</span><b>£385.00</b></div><div class="pay-row"><span>Paid online</span><b>£120.00</b></div><div class="pay-row"><span>Tips</span><b>£24.00</b></div><div class="pay-row"><span>Still to pay</span><b>£45.00</b></div><div class="pay-row tot"><span>Hannah's commission</span><b>£96.25</b></div></div></div></div><div class="rw-txt"><span class="hk">Money</span><h3>Your money, sorted</h3><p>See today's takings, what's been paid online and what's still owed, without a calculator. Card payments go straight into your own bank.</p><ul><li>Tips, commission and chair rent worked out for you</li><li>Take payment by QR code, text link or card machine</li><li>Monthly and yearly reports for your accountant</li></ul></div></div><div class="rw flip"><div class="rw-pic"><div class="phn"><img src="img/owner-staff.webp" alt="The team in the owner's side" width="585" height="1266" loading="lazy"></div></div><div class="rw-txt"><span class="hk">Your team</span><h3>Run the team, not the rota</h3><p>Everyone gets their own login and their own diary. You choose who sees takings, settings and the rest of the team.</p><ul><li>Each person's hours, breaks and days off</li><li>Clients can pick who they want, or anyone free</li><li>Team pay worked out at the end of the month</li></ul></div></div><div class="rw"><div class="rw-pic"><div class="phn"><img src="img/owner-reviews.webp" alt="Client reviews in the owner's side" width="585" height="1266" loading="lazy"></div></div><div class="rw-txt"><span class="hk">Reviews</span><h3>Reviews that win you new clients</h3><p>After every visit, clients are asked how it went. The good ones show on your website, and happy clients are pointed to Google.</p><ul><li>Ratings for the whole team and each person</li><li>Hide any review from your website</li><li>More reviews, higher up on Google Maps</li></ul></div></div><div class="rw flip"><div class="rw-pic"><div class="phn"><img src="img/salon-home.webp" alt="A salon's own booking website" width="585" height="1266" loading="lazy"></div><div class="phn"><img src="img/barber-home.webp" alt="A barber's own booking website" width="585" height="1266" loading="lazy"></div></div><div class="rw-txt"><span class="hk">Your brand</span><h3>Your business, not a marketplace</h3><p>Your own booking website with your name, logo and colours, not a listing next to the salon down the road. Your client list belongs to you.</p><ul><li>Your own web address</li><li>Clients add it to their phone like an app</li><li>Light or dark, in your own colours</li></ul><div class="row"><a class="btn pri" href="demos.html">See the demos</a></div></div></div></div></div></section>
 <section class="sec alt"><div class="wrap day">
-<h2>Your whole day on one screen</h2><p class="sub" style="margin:12px auto 0">Here's the owner's side in under 20 seconds: the diary, takings and how the business is doing.</p>
-<ul class="ticks inl"><li>Reminders go out for you</li><li>No-show protection</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
+<h2>See the owner's side in 20 seconds</h2><p class="sub" style="margin:12px auto 0">The diary, takings and how the business is doing. Works on your phone, tablet and laptop.</p>
 <div class="lap"><div class="bar"><b></b><b></b><b></b></div><video src="img/diary-tour.mp4" poster="img/diary-tour.webp" autoplay muted loop playsinline preload="metadata" aria-label="A quick tour of the owner's side: the diary, takings and insights" width="1280" height="800"></video></div>
-<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary →</a></div>
 </div></section>
-<section class="sec" id="features"><div class="wrap"><h2 style="text-align:center">Everything you need, on every plan</h2><p class="sub" style="margin:12px auto 0;text-align:center">Tap any feature for a closer look.</p>
-<div class="feats t">
-<button type="button" data-fx="booking" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Online booking 24/7</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="remind" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg></span><h3>Text &amp; email reminders</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="deposit" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Deposits &amp; payments</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="reviews" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h3>Reviews &amp; Google</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="vouchers" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><h3>Gift vouchers</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="staff" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3.5 2.6 3.5 6"/></svg></span><h3>Staff logins</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="takings" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Takings &amp; team pay</h3><span class="mo" aria-hidden="true">+</span></button>
-<button type="button" data-fx="app" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Your own app</h3><span class="mo" aria-hidden="true">+</span></button>
-</div>
-<p class="small dim" style="text-align:center;margin-top:18px"><a href="https://je-design.co.uk/plans.html">See what's in each plan →</a></p></div></section>
-<section class="sec band" id="yours"><div class="wrap"><h2 style="text-align:center">It's yours, not a marketplace</h2><p class="sub" style="margin:12px auto 0;text-align:center">Booking apps put you next to the salon down the road. JE Booked doesn't.</p>
-<div class="own">
-<div><b>Your name, your website</b><p>Your own booking site with your logo, colours and photos. Clients see you, not a list of competitors.</p></div>
-<div><b>Your clients stay yours</b><p>Their details, history and notes belong to you. Take them with you if you ever leave.</p></div>
-<div><b>One price, no commission</b><p>A simple monthly price. Every penny clients pay goes to you, whether it's your first booking or your thousandth.</p></div>
-</div></div></section>
-<dialog class="fx" id="fx" aria-labelledby="fxT"><button class="fx-x" type="button" aria-label="Close">×</button><div class="fx-in"><div class="fx-pic" id="fxP"></div><div class="fx-txt"><h3 id="fxT"></h3><p id="fxD"></p><p class="why" id="fxW"></p><div class="row" id="fxL"></div></div></div></dialog>
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="contact.html" style="background:transparent;color:#fff">Contact us</a></div></div></div></section>
 </main>
 <footer class="bkf"><div class="wrap">
 <div class="bkf-top">
 <div class="bkf-brand"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p>Booking websites for salons, barbers, nails and beauty. No commission, ever.</p><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a></div>
-<div class="bkf-col"><b>JE Booked</b><a href="/#demos">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html">How we help your clients</a><a href="/#pricing">Pricing</a><a href="/#faq">Quick questions</a></div>
+<div class="bkf-col"><b>JE Booked</b><a href="demos.html">Demos</a><a href="help-you.html">How we help you</a><a href="help-clients.html">How we help your clients</a><a href="pricing.html">Pricing</a><a href="/#faq">Quick questions</a></div>
 <div class="bkf-col"><b>Compare</b><a href="https://je-design.co.uk/plans.html">Compare plans</a><a href="https://je-design.co.uk/compare.html">vs Fresha &amp; Booksy</a><a href="https://je-design.co.uk/pricing.html">Extras &amp; yearly prices</a></div>
 <div class="bkf-col"><b>Help</b><a href="contact.html">Contact us</a><a href="message.html">Send a message</a><a href="https://je-design.co.uk/login.html">Log in</a><a href="https://je-design.co.uk/faq.html">All questions</a></div>
 </div>
@@ -282,34 +278,6 @@ dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% 
 <script>
 // Tour video: still image only for people who prefer less motion
 (function(){var v=document.querySelector(".lap video");if(v&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}})();
-// Features: tap for a closer look
-(function () {
-  var dlg = document.getElementById("fx"); if (!dlg) return;
-  var SMS = "<div class=\"gstage\"><div class=\"sms-top\"><span class=\"sms-av\">W&amp;A</span><div><b>Willow &amp; Ash</b>Text message</div></div>\n<div class=\"bub\">Hi Sarah, you're booked in! Cut &amp; finish, Fri 12 Dec at 10:30 with Hannah. See you then. Manage it: <u>willowandash.co.uk/my</u></div><div class=\"bub-t\">Sent instantly</div>\n<div class=\"bub\">Hi Sarah, just a reminder of your Cut &amp; finish tomorrow at 10:30 with Hannah. Need to change it? <u>willowandash.co.uk/my</u></div><div class=\"bub-t\">The day before</div></div>", PAY = "<div class=\"gstage\"><div class=\"pay\"><h4>Secure your booking</h4><div class=\"pay-row\"><span>Cut &amp; finish</span><b>Fri 12 Dec, 10:30</b></div><div class=\"pay-row\"><span>Price</span><b>£45.00</b></div><div class=\"pay-row\"><span>Pay on the day</span><b>£33.75</b></div><div class=\"pay-row tot\"><span>Deposit now</span><b>£11.25</b></div><div class=\"pay-ap\">Pay deposit &amp; book</div><div class=\"pay-note\">Your deposit comes off the bill on the day. Your slot is held while you pay.</div></div></div>";
-  var ph = function (src, alt) { return '<div class="phn"><img src="img/' + src + '" alt="' + alt + '" width="585" height="1266"></div>'; };
-  var F = {
-    booking: ["Online booking, 24/7", "Clients pick a treatment, who with and a time that suits, from your own website. No app to download and no account needed.", "Lots of people book in the evening, after you've closed. Now those bookings land in your diary instead of your DMs.", ph("salon-book-time.webp", "Picking a day and time"), [["Try booking yourself", "https://demo-salon.je-design.co.uk/book.html"]]],
-    remind: ["Text & email reminders", "A confirmation text and email the moment they book, then a reminder the day before, each with a link to change or cancel.", "Fewer forgotten appointments and fewer 'what time was I booked?' messages. 30 to 250 texts a month are included, depending on your plan.", SMS, [["More about reminders", "reminders.html"]]],
-    deposit: ["Deposits & payments", "Take a deposit or full payment when clients book, or save their card and charge a no-show fee in one tap. You can also send a payment link, or take payment in the salon. Money goes straight into your own bank account.", "Clients with something to lose turn up. And if they don't, you're not out of pocket.", PAY, [["More about deposits", "deposits.html"]]],
-    reviews: ["Reviews & Google", "After each visit, clients get a friendly text asking how it went. Ratings show on your website, and you can send clients a link to review you on Google too.", "More reviews means more people choosing you on Google Maps.", ph("salon-reviews.webp", "Reviews on a booking site"), []],
-    vouchers: ["Gift vouchers", "Sell gift vouchers online that clients can buy any time and spend on any treatment. Courses and packages too.", "Extra money in the bank before Christmas, birthdays and Mother's Day, without you lifting a finger.", '<div style="font-size:90px">🎁</div>', [["See it on a demo", "https://demo-salon.je-design.co.uk/vouchers.html"]]],
-    staff: ["Staff logins", "Everyone gets their own login and sees what they need: their own diary, or the whole team's. You choose who sees takings and settings.", "Your team manage their own day, and you stay in control.", '<img class="wide" src="img/barber-diary-wide.webp" alt="A whole team diary">', [["Open the demo diary", "https://demo-barber.je-design.co.uk/admin.html"]]],
-    takings: ["Takings & team pay", "See today's takings, what's been paid online and what's still owed. Commission, tips and chair rent are worked out for you.", "No more end-of-week sums on the back of a receipt.", ph("salon-insights.webp", "Takings and insights"), []],
-    app: ["Your own app", "Your clients can add your booking site to their phone like an app, with your name and logo. You get the diary as an app too, with a ping for every new booking.", "Your business, on their home screen, not a marketplace full of your competitors.", ph("salon-diary-phone.webp", "The diary on a phone"), []]
-  };
-  function open(k) {
-    var f = F[k]; if (!f) return;
-    document.getElementById("fxT").textContent = f[0]; document.getElementById("fxD").textContent = f[1]; document.getElementById("fxW").textContent = f[2];
-    document.getElementById("fxP").innerHTML = typeof f[3] === "function" ? f[3]() : f[3];
-    document.getElementById("fxL").innerHTML = f[4].map(function (l, i) { return '<a class="btn' + (i ? "" : " pri") + '" href="' + l[1] + '">' + l[0] + " →</a>"; }).join("");
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-  }
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-fx]"); if (b) { open(b.dataset.fx); return; }
-    if (e.target === dlg || (e.target.closest && e.target.closest(".fx-x"))) dlg.close();
-    if (e.target.closest && e.target.closest("#fxL a[href^='#']")) dlg.close();
-  });
-})();
 </script>
 </body>
 </html>
