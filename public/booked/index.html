@@ -155,6 +155,61 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .byje{position:fixed;right:12px;bottom:12px;z-index:30;display:inline-flex;align-items:center;gap:5px;background:rgba(15,23,42,.88);color:#cbd5e1;font-size:12px;text-decoration:none;border-radius:99px;padding:6px 11px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.2);transition:opacity .3s,transform .3s}
 .byje b{display:inline;color:#fff;font-weight:800;letter-spacing:-.02em}
 .byje i{font-style:normal;color:#7c8cff}
+
+/* ---------- What your clients get (text, email, deposit mock-ups) ---------- */
+.get3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(15,23,42,.06)}
+.gcard h3{font-size:20px;margin:4px 0 0}.gcard p{color:var(--mute);font-size:15.5px}
+.gstage{background:linear-gradient(180deg,#f2f7f6,#e9f3f1);border-radius:18px;padding:18px 16px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sms-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid #d9e6e3}.sms-av{width:34px;height:34px;border-radius:50%;background:#c9a593;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}.sms-top b{color:var(--ink);font-size:14px;display:block}
+.bub{background:#e5e7eb;color:#111827;border-radius:18px 18px 18px 6px;padding:10px 13px;font-size:14px;line-height:1.45;max-width:92%}.bub u{color:#0b63c5;text-decoration:none}.bub-t{font-size:11.5px;color:#7b8494;margin:2px 0 0 6px}
+.bub.me{align-self:flex-end;background:#0b84ff;color:#fff;border-radius:18px 18px 6px 18px}
+.mail{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.1);overflow:hidden;font-size:13.5px}
+.mail-h{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.mail-h .sms-av{width:30px;height:30px;font-size:12px}.mail-h b{display:block;font-size:13.5px}.mail-h span{color:var(--mute);font-size:12px}
+.mail-b{padding:14px}.mail-b strong{display:block;font-size:16px;margin-bottom:8px}.mail-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}.mail-row span{color:var(--mute)}
+.mail-btns{display:flex;gap:8px;margin-top:12px}.mail-btns span{flex:1;text-align:center;border-radius:9px;padding:8px 6px;font-weight:700;font-size:12.5px;background:#c9a593;color:#fff}.mail-btns span+span{background:#fff;color:#7a5644;border:1px solid #e3d3ca}
+.pay{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(15,23,42,.1);padding:16px;font-size:14px}.pay h4{margin:0 0 10px;font-size:15px}
+.pay-row{display:flex;justify-content:space-between;padding:7px 0}.pay-row span{color:var(--mute)}.pay-row.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:11px;font-weight:800;font-size:16px}.pay-row.tot span{color:var(--ink)}
+.pay-ap{margin-top:12px;border-radius:10px;background:#000;color:#fff;text-align:center;font-weight:700;padding:11px}.pay-cd{margin-top:8px;border-radius:10px;border:1px solid var(--line);text-align:center;font-weight:700;padding:10px;color:var(--ink)}
+.pay-note{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+/* Demo text */
+.dtext{margin:34px auto 0;max-width:760px;background:var(--ink);color:#fff;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center}
+.dtext h3{font-size:20px}.dtext p{color:#b8c2d3;font-size:14.5px;margin-top:4px}
+.dtext form{display:flex;gap:8px;grid-column:1/-1}.dtext input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:#fff;padding:0 14px;font:inherit;font-size:16px}
+.dtext .btn{min-height:48px}.dtext .hp{position:absolute;left:-9999px}
+.dtext .msg{grid-column:1/-1;font-size:14px;font-weight:600;min-height:1px}.dtext .msg.ok{color:#5eead4}.dtext .msg.err{color:#fca5a5}
+.dtext small{grid-column:1/-1;color:#8792a6;font-size:12px}
+/* From booking to chair */
+.flow{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;counter-reset:f}
+.flow:before{content:"";position:absolute;left:10%;right:10%;top:31px;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 14px);opacity:.5}
+.flow li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.flow .fi{width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid var(--c);color:var(--c2);display:grid;place-items:center;box-shadow:0 10px 26px rgba(13,148,136,.18);position:relative;z-index:1}
+.flow .fi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.flow li>div{display:flex;flex-direction:column;align-items:center;gap:6px}.flow b{font-size:16.5px;margin-top:2px}.flow p{color:var(--mute);font-size:14.5px;max-width:210px}
+.flow .when{font-size:12px;font-weight:800;color:var(--c2);background:var(--t);border-radius:99px;padding:3px 10px}
+.flow .ch{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.flow .ch span{font-size:11.5px;font-weight:700;border:1px solid #bfe3de;color:#0f5f58;border-radius:99px;padding:2px 8px;background:#fff}
+.flow-note{text-align:center;margin-top:30px;font-weight:700}
+/* Features: tap for a closer look */
+.feats.t button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff;min-width:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+.feats.t button:hover,.feats.t button:focus-visible{border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.12),0 14px 34px rgba(13,148,136,.16);transform:translateY(-2px)}
+.feats.t button h3{margin:0;font-size:15.5px;flex:1}.feats.t button .mo{color:var(--c);font-weight:800;font-size:18px;flex:none}
+dialog.fx{border:0;border-radius:24px;padding:0;max-width:760px;width:calc(100% - 28px);box-shadow:0 40px 100px rgba(15,23,42,.4)}dialog.fx::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(3px)}
+.fx-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.fx-pic{background:linear-gradient(180deg,#f2f7f6,#e3efec);display:flex;align-items:center;justify-content:center;padding:22px;min-height:320px}
+.fx-pic .phn{max-width:200px}.fx-pic img.wide{width:100%;border-radius:12px;box-shadow:0 16px 40px rgba(15,23,42,.2)}.fx-pic .gstage{background:none;padding:0;min-height:0;width:100%}
+.fx-txt{padding:30px 28px;display:flex;flex-direction:column;gap:12px}.fx-txt h3{font-size:24px}.fx-txt p{color:var(--mute)}.fx-txt .why{color:var(--ink);font-weight:600;background:var(--t);border-radius:12px;padding:12px 14px;font-size:15px}
+.fx-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:20px;cursor:pointer;z-index:2}
+/* No-show calculator */
+.calc{margin:36px auto 0;max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid #d5ece8;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(13,148,136,.1)}
+.calc-in{padding:28px;display:grid;gap:22px}.calc label{display:grid;gap:8px;font-weight:700}.calc label span{display:flex;justify-content:space-between}.calc output{color:var(--c2);font-weight:900}
+.calc input[type=range]{width:100%;accent-color:var(--c);height:28px}
+.calc-out{background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.calc-out .big{font-size:clamp(40px,7vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1;color:#fca5a5}.calc-out p{color:#b8c2d3}.calc-out .keep{color:#5eead4;font-weight:800}
+.calc-out .vs2{margin-top:10px;padding-top:12px;border-top:1px solid #ffffff22;font-size:14px;color:#cbd5e1}
+/* Video tour */
+.lap video{display:block;width:100%;height:auto;aspect-ratio:1600/1000;object-fit:cover;background:#f1f5f9}
+@media (max-width:980px){.get3{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.flow{grid-template-columns:1fr;gap:22px;max-width:460px;margin-left:auto;margin-right:auto}.flow:before{left:30px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--c) 0 8px,transparent 8px 14px)}.flow li{flex-direction:row;text-align:left;align-items:flex-start;gap:14px}.flow li>div{display:flex;flex-direction:column;gap:5px;align-items:flex-start}.flow .fi{flex:none}.flow .ch{justify-content:flex-start}.calc{grid-template-columns:1fr}.fx-in{grid-template-columns:1fr}.fx-pic{min-height:0;max-height:46vh;overflow:hidden}}
+@media (max-width:640px){.dtext{grid-template-columns:1fr;padding:22px}.dtext form{flex-direction:column}.gstage{min-height:0}}
 </style>
 </head>
 <body>
@@ -163,13 +218,39 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <section class="hero"><div class="wrap"><div>
 <p class="kick">For salons, barbers, nails &amp; beauty</p>
 <h1>Your own booking site. <span>No commission.</span></h1>
-<p class="lede">Clients book in seconds. You run the day from your phone.</p>
+<p class="lede">Online booking, <b style="color:var(--ink)">no-show protection</b> and automatic <b style="color:var(--ink)">text &amp; email reminders</b>. Clients book in seconds, you run the day from your phone.</p>
 <div class="row"><a class="btn pri big" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a><a class="btn big" href="#demos">See a demo</a></div>
-<div class="chips"><span>Your own domain</span><span>Free setup</span><span>No card needed</span></div>
+<div class="chips"><span>Text reminders included</span><span>No-show protection</span><span>Free setup</span><span>No card needed</span></div>
 </div>
 <div class="fan" aria-hidden="true"><div class="phn p2 cyc"><img src="img/barber-home.webp" alt="" width="585" height="1266" class="on"><img src="img/barber-book-dark.webp" alt="" width="585" height="1266"></div><div class="phn p3 cyc"><img src="img/nails-home.webp" alt="" width="585" height="1266" class="on"><img src="img/nails-services.webp" alt="" width="585" height="1266"></div><div class="phn p1 cyc"><img src="img/salon-home.webp" alt="" width="585" height="1266" class="on"><img src="img/salon-reviews.webp" alt="" width="585" height="1266"><img src="img/salon-book-services.webp" alt="" width="585" height="1266"><img src="img/salon-diary-phone.webp" alt="" width="585" height="1266"></div></div>
 </div></section>
 
+<section class="sec" id="automatic" style="padding-bottom:70px"><div class="wrap"><h2 style="text-align:center">What your clients get. <span style="color:var(--c)">Automatically.</span></h2><p class="sub" style="margin:12px auto 0;text-align:center">Every booking sends the right message at the right time, without you lifting a finger. Included on every plan.</p>
+<div class="get3">
+<div class="gcard"><div class="gstage"><div class="sms-top"><span class="sms-av">W&amp;A</span><div><b>Willow &amp; Ash</b>Text message</div></div>
+<div class="bub">Hi Sarah, you're booked in! Cut &amp; finish, Fri 12 Dec at 10:30 with Hannah. See you then. Manage it: <u>willowandash.co.uk/my</u></div><div class="bub-t">Sent instantly</div>
+<div class="bub">Hi Sarah, just a reminder of your Cut &amp; finish tomorrow at 10:30 with Hannah. Need to change it? <u>willowandash.co.uk/my</u></div><div class="bub-t">The day before</div></div><div><h3>Text confirmations &amp; reminders</h3><p>A text the moment they book and a reminder the day before, with a link to change or cancel. 30 to 250 texts a month included.</p></div></div>
+<div class="gcard"><div class="gstage"><div class="mail"><div class="mail-h"><span class="sms-av">W&amp;A</span><div><b>Willow &amp; Ash</b><span>Booking confirmed · just now</span></div></div>
+<div class="mail-b"><strong>You're booked in, Sarah ✓</strong><div class="mail-row"><span>Treatment</span><b>Cut &amp; finish</b></div><div class="mail-row"><span>When</span><b>Fri 12 Dec, 10:30</b></div><div class="mail-row"><span>With</span><b>Hannah</b></div><div class="mail-row"><span>Card saved</span><b>✓ Booking held</b></div>
+<div class="mail-btns"><span>Add to calendar</span><span>Change or cancel</span></div></div></div></div><div><h3>Smart confirmation emails</h3><p>All the details, an add-to-calendar button and a link to change or cancel, so they don't need to ring you.</p></div></div>
+<div class="gcard"><div class="gstage"><div class="pay"><h4>Hold your booking</h4><div class="pay-row"><span>Cut &amp; finish</span><b>Fri 12 Dec, 10:30</b></div><div class="pay-row"><span>Price</span><b>£45.00</b></div><div class="pay-row tot"><span>To pay now</span><b>£0.00</b></div>
+<div class="pay-cd" style="text-align:left;font-weight:600;font-size:13px;color:var(--mute)">💳 Card&nbsp;&nbsp;•••• 4242</div><div class="pay-ap">Save card &amp; book</div><div class="pay-note">You won't be charged unless you miss it or cancel with less than 24 hours' notice (then £22.50).</div></div></div><div><h3>No-show protection &amp; deposits</h3><p>Clients save a card to hold their slot, and you only charge your fee if they don't turn up. Need a deposit? Text them a payment link in seconds. Money goes straight to your bank.</p></div></div>
+</div>
+<div class="dtext" id="demotext" hidden><div><h3>Get a real reminder text, right now</h3><p>Pop your mobile in and we'll text you the exact reminder your clients would get.</p></div>
+<form novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="Your mobile, e.g. 07700 900123" aria-label="Your UK mobile number" required><button class="btn pri" type="submit">Text me the demo</button></form>
+<div class="msg" role="status" aria-live="polite"></div><small>UK mobiles only · one demo text per number · we don't keep your number or contact you again.</small></div>
+</div></section>
+
+<section class="sec alt" id="autopilot"><div class="wrap"><h2 style="text-align:center">From booking to chair, on autopilot</h2><p class="sub" style="margin:12px auto 0;text-align:center">Here's everything that happens after a client taps Book. You don't do any of it.</p>
+<ol class="flow">
+<li><span class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><span class="when">Any time, 24/7</span><b>They book online</b><p>From your website, Instagram or Google, even at midnight.</p></div></li>
+<li><span class="fi"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><span class="when">When they book</span><b>Card saved</b><p>Their slot is held. If they don't show, you charge your fee in one tap.</p></div></li>
+<li><span class="fi"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><div><span class="when">Seconds later</span><b>Instant confirmation</b><div class="ch"><span>Text</span><span>Email</span><span>Calendar</span></div><p>And you get a ping on your phone.</p></div></li>
+<li><span class="fi"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span><div><span class="when">The day before</span><b>Reminder sent</b><div class="ch"><span>Text</span><span>Email</span></div><p>With a link to change it, so gaps get filled.</p></div></li>
+<li><span class="fi"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><span class="when">After their visit</span><b>Review request</b><p>A friendly text asking how it went, so your reviews keep growing.</p></div></li>
+</ol>
+<p class="flow-note">Fewer no-shows. Fewer phone calls. More time doing what you're good at.</p>
+</div></section>
 <section class="sec" id="demos" style="padding-top:60px"><div class="wrap"><h2 style="text-align:center">Click around a live demo</h2><p class="sub" style="margin:12px auto 0;text-align:center">Book an appointment, then open the owner's side. No login.</p>
 <div class="demos">
 <a href="https://demo-nails.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#f3dde4,#c98aa0)"><span class="tg">Nails &amp; lashes</span><span class="nm">Studio Nine</span></span><span class="meta"><b data-plan="starter">Solo plan</b><span class="dim">Open →</span></span></a>
@@ -186,25 +267,32 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
 
 <section class="sec alt"><div class="wrap day">
-<h2>Your whole day, on one screen</h2>
-<ul class="ticks inl"><li>Reminders go out for you</li><li>Deposits stop no-shows</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
-<div class="lap"><div class="bar"><b></b><b></b><b></b></div><img src="img/barber-diary-wide.webp" alt="The diary for a whole team, side by side" width="1600" height="1000" loading="lazy"></div>
+<h2>Your whole day, on one screen</h2><p class="sub" style="margin:12px auto 0">Here's the owner's side in under 20 seconds: the diary, takings and how the business is doing.</p>
+<ul class="ticks inl"><li>Reminders go out for you</li><li>No-show protection</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
+<div class="lap"><div class="bar"><b></b><b></b><b></b></div><video src="img/diary-tour.mp4" poster="img/diary-tour.webp" autoplay muted loop playsinline preload="metadata" aria-label="A quick tour of the owner's side: the diary, takings and insights" width="1280" height="800"></video></div>
 <div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary →</a></div>
 </div></section>
 
-<section class="sec" id="features"><div class="wrap"><h2 style="text-align:center">Everything's included</h2>
+<section class="sec" id="features"><div class="wrap"><h2 style="text-align:center">Everything's included</h2><p class="sub" style="margin:12px auto 0;text-align:center">Tap any feature for a closer look.</p>
 <div class="feats t">
-<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Online booking 24/7</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg></span><h3>Text &amp; email reminders</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Deposits &amp; card payments</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h3>Reviews &amp; Google</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><h3>Gift vouchers</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3.5 2.6 3.5 6"/></svg></span><h3>Staff logins</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Takings &amp; team pay</h3></div>
-<div><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Your own app</h3></div>
+<button type="button" data-fx="booking" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Online booking 24/7</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="remind" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg></span><h3>Text &amp; email reminders</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="deposit" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Deposits &amp; card payments</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="reviews" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h3>Reviews &amp; Google</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="vouchers" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7"/></svg></span><h3>Gift vouchers</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="staff" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14c2 .7 3.5 2.6 3.5 6"/></svg></span><h3>Staff logins</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="takings" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Takings &amp; team pay</h3><span class="mo" aria-hidden="true">+</span></button>
+<button type="button" data-fx="app" aria-haspopup="dialog"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Your own app</h3><span class="mo" aria-hidden="true">+</span></button>
 </div>
 <p class="small dim" style="text-align:center;margin-top:18px"><a href="https://je-design.co.uk/plans.html">See what's in each plan →</a></p></div></section>
 
+<section class="sec band" id="noshows"><div class="wrap"><h2 style="text-align:center">What are no-shows costing you?</h2><p class="sub" style="margin:12px auto 0;text-align:center">Move the sliders to match your business.</p>
+<div class="calc"><div class="calc-in">
+<label for="cPrice"><span>Average appointment price <output id="oPrice">£40</output></span><input type="range" id="cPrice" min="10" max="200" step="5" value="40"></label>
+<label for="cNo"><span>No-shows or last-minute cancels a week <output id="oNo">2</output></span><input type="range" id="cNo" min="0" max="10" step="1" value="2"></label>
+<label for="cDep"><span>No-show fee you'd charge <output id="oDep">50%</output></span><input type="range" id="cDep" min="10" max="100" step="5" value="50"></label>
+</div><div class="calc-out"><p>Money lost to empty chairs</p><span class="big" id="rLost">£4,160</span><p>a year</p><p class="keep" id="rKeep"></p><p class="vs2">JE Booked Solo is <b>£348 a year</b>, with no-show protection and text reminders included.</p></div></div>
+</div></section>
 <section class="sec band dk" id="pricing"><div class="wrap"><h2 style="text-align:center">Simple monthly plans</h2><p class="sub" style="margin:12px auto 0;text-align:center">No contract. Cancel any time.</p>
 <div class="prices" id="prices">
 <div class="price pl-starter"><div class="ph"><span class="pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span><h3>Solo</h3></div><span class="amt">£29<small>/month</small></span><span class="who">1 person</span><ul class="pt"><li>Every feature included</li><li>Card payments and deposits</li><li>30 texts a month included</li><li>Your own app</li></ul><a class="btn" href="https://je-design.co.uk/trial.html">Try it free</a><span class="fine">7 days free · cancel any time</span></div>
@@ -220,7 +308,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <details><summary><span>Do you take a cut of my bookings?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Never. You pay one monthly price, and card payments go straight into your own bank account.</p></details>
 <details><summary><span>Do I need to be good with tech?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Not at all. Pick your type of business and a ready-made price list loads in, then a short checklist walks you through the rest. Or we can do it all for you.</p></details>
 <details><summary><span>Can you move my clients across?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Yes. Upload your client list from Fresha, Booksy, Treatwell, Timely or a spreadsheet and they come straight in. Or let us do it for you with done-for-you setup.</p></details>
-<details><summary><span>What about no-shows?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Every plan can take deposits when clients book, and save their card so you can charge a fee if they don't turn up.</p></details>
+<details><summary><span>What about no-shows?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Every plan can save a client's card when they book, so you can charge a no-show fee if they don't turn up. You can also text them a payment link for a deposit.</p></details>
 <details><summary><span>What if I take on staff later?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Move up to Team or Max whenever you like, or add an extra person for £8 a month. Everything carries over, and your new staff get their own logins.</p></details>
 <details><summary><span>Is there a contract?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No. Pay monthly and cancel any time. Sign up for 12 months to save 10%, or pay yearly and get 2 months free.</p></details>
 <details><summary><span>Is there a setup fee?</span><span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>No, setup is free. You just pay your monthly plan after 7 days free. If you'd like us to do everything for you, from moving your clients over to loading every photo, done-for-you setup is £149, on any plan.</p></details>
@@ -230,6 +318,8 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 
 <section class="sec"><div class="wrap"><div class="cta"><h2>Try it with your own treatments</h2><p class="sub">Free for 7 days. No card needed.</p><div class="row" style="justify-content:center"><a class="btn big" href="https://je-design.co.uk/trial.html" style="background:#fff;color:var(--c2)">Start free trial</a><a class="btn big" href="contact.html" style="background:transparent;color:#fff">Contact us</a></div></div></div></section>
 </main>
+<dialog class="fx" id="fx" aria-labelledby="fxT"><button class="fx-x" type="button" aria-label="Close">×</button><div class="fx-in"><div class="fx-pic" id="fxP"></div><div class="fx-txt"><h3 id="fxT"></h3><p id="fxD"></p><p class="why" id="fxW"></p><div class="row" id="fxL"></div></div></div></dialog>
+
 <footer class="bkf"><div class="wrap">
 <div class="bkf-top">
 <div class="bkf-brand"><a class="logo" href="/"><span class="je">JE</span><i>.</i> Booked</a><p>Booking websites for salons, barbers, nails and beauty. No commission, ever.</p><a class="btn pri" href="https://je-design.co.uk/trial.html">Try it free for 7 days</a></div>
@@ -266,6 +356,65 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
     plans.forEach(function (p) { var c = document.querySelector("#prices .pl-" + p.id); if (!c) return; c.querySelector("h3").textContent = p.name; c.querySelector(".amt").innerHTML = money(p.monthly_pence) + "<small>/month</small>"; });
     plans.forEach(function (p) { var b = document.querySelector('[data-plan="' + p.id + '"]'); if (b) b.textContent = p.name + " plan · " + money(p.monthly_pence) + "/mo"; });
   }).catch(function () {});
+})();
+</script>
+<script>
+// "Text me the demo" form → HQ sends one real reminder text
+(function () {
+  var box = document.getElementById("demotext"); if (!box) return;
+  var f = box.querySelector("form"), m = box.querySelector(".msg"), b = f.querySelector("button");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ph = f.phone.value.replace(/[^\d+]/g, "");
+    if (!/^(\+?44|0)7\d{9}$/.test(ph)) { m.className = "msg err"; m.textContent = "Please enter a UK mobile number, e.g. 07700 900123"; f.phone.focus(); return; }
+    b.disabled = true; b.textContent = "Sending…"; m.className = "msg"; m.textContent = "";
+    fetch("https://pjpfmxjvovqgmpokawwr.supabase.co/functions/v1/hq-public", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "demo_text", phone: ph, website: f.website.value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) { if (d && d.ok) { m.className = "msg ok"; m.textContent = "Sent! Check your messages in a few seconds. 📱"; f.reset(); b.textContent = "Sent ✓"; } else { m.className = "msg err"; m.textContent = (d && d.error) || "Sorry, that didn't work. Try again later."; b.disabled = false; b.textContent = "Text me the demo"; } })
+      .catch(function () { m.className = "msg err"; m.textContent = "Sorry, that didn't work. Check your connection and try again."; b.disabled = false; b.textContent = "Text me the demo"; });
+  });
+})();
+// Tour video: still image only for people who prefer less motion
+(function(){var v=document.querySelector(".lap video");if(v&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.controls=true}})();
+// No-show calculator
+(function () {
+  var P = document.getElementById("cPrice"), N = document.getElementById("cNo"), D = document.getElementById("cDep"); if (!P) return;
+  var gbp = function (v) { return "£" + Math.round(v).toLocaleString("en-GB"); };
+  function go() {
+    var p = +P.value, n = +N.value, d = +D.value, lost = p * n * 52, keep = lost * d / 100;
+    document.getElementById("oPrice").textContent = "£" + p; document.getElementById("oNo").textContent = n; document.getElementById("oDep").textContent = d + "%";
+    document.getElementById("rLost").textContent = gbp(lost);
+    document.getElementById("rKeep").textContent = n ? "With a " + d + "% no-show fee you'd get back " + gbp(keep) + " of that, and clients with a card saved are far more likely to turn up." : "Lucky you! Deposits and reminders help keep it that way.";
+  }
+  [P, N, D].forEach(function (x) { x.addEventListener("input", go); }); go();
+})();
+// Features: tap for a closer look
+(function () {
+  var dlg = document.getElementById("fx"); if (!dlg) return;
+  var sms = document.querySelector("#automatic .gcard:nth-child(1) .gstage"), mail = document.querySelector("#automatic .gcard:nth-child(2) .gstage"), pay = document.querySelector("#automatic .gcard:nth-child(3) .gstage");
+  var ph = function (src, alt) { return '<div class="phn"><img src="img/' + src + '" alt="' + alt + '" width="585" height="1266"></div>'; };
+  var F = {
+    booking: ["Online booking, 24/7", "Clients pick a treatment, who with and a time that suits, from your own website. No app to download and no account needed.", "Lots of people book in the evening, after you've closed. Now those bookings land in your diary instead of your DMs.", ph("salon-book-time.webp", "Picking a day and time"), [["Try booking yourself", "https://demo-salon.je-design.co.uk/book.html"]]],
+    remind: ["Text & email reminders", "A confirmation text and email the moment they book, then a reminder the day before, each with a link to change or cancel.", "Fewer forgotten appointments and fewer 'what time was I booked?' messages. 30 to 250 texts a month are included, depending on your plan.", function () { return sms ? sms.outerHTML : ""; }, [["More about reminders", "reminders.html"]]],
+    deposit: ["Deposits & card payments", "Clients save a card when they book to hold their slot, and you charge your no-show fee in one tap if they don't turn up. You can also text a payment link for a deposit, or take payment in the salon. Money goes straight into your own bank account.", "Clients with something to lose turn up. And if they don't, you're not out of pocket.", function () { return pay ? pay.outerHTML : ""; }, [["More about deposits", "deposits.html"]]],
+    reviews: ["Reviews & Google", "After each visit, clients get a friendly text asking how it went. Ratings show on your website, and you can send clients a link to review you on Google too.", "More reviews means more people choosing you on Google Maps.", ph("salon-reviews.webp", "Reviews on a booking site"), []],
+    vouchers: ["Gift vouchers", "Sell gift vouchers online that clients can buy any time and spend on any treatment. Courses and packages too.", "Extra money in the bank before Christmas, birthdays and Mother's Day, without you lifting a finger.", '<div style="font-size:90px">🎁</div>', [["See it on a demo", "https://demo-salon.je-design.co.uk/vouchers.html"]]],
+    staff: ["Staff logins", "Everyone gets their own login and sees what they need: their own diary, or the whole team's. You choose who sees takings and settings.", "Your team manage their own day, and you stay in control.", '<img class="wide" src="img/barber-diary-wide.webp" alt="A whole team diary">', [["Open the demo diary", "https://demo-barber.je-design.co.uk/admin.html"]]],
+    takings: ["Takings & team pay", "See today's takings, what's been paid online and what's still owed. Commission, tips and chair rent are worked out for you.", "No more end-of-week sums on the back of a receipt.", ph("salon-insights.webp", "Takings and insights"), []],
+    app: ["Your own app", "Your clients can add your booking site to their phone like an app, with your name and logo. You get the diary as an app too, with a ping for every new booking.", "Your business, on their home screen, not a marketplace full of your competitors.", ph("salon-diary-phone.webp", "The diary on a phone"), []]
+  };
+  function open(k) {
+    var f = F[k]; if (!f) return;
+    document.getElementById("fxT").textContent = f[0]; document.getElementById("fxD").textContent = f[1]; document.getElementById("fxW").textContent = f[2];
+    document.getElementById("fxP").innerHTML = typeof f[3] === "function" ? f[3]() : f[3];
+    document.getElementById("fxL").innerHTML = f[4].map(function (l, i) { return '<a class="btn' + (i ? "" : " pri") + '" href="' + l[1] + '">' + l[0] + " →</a>"; }).join("");
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-fx]"); if (b) { open(b.dataset.fx); return; }
+    if (e.target === dlg || (e.target.closest && e.target.closest(".fx-x"))) dlg.close();
+    if (e.target.closest && e.target.closest("#fxL a[href^='#']")) dlg.close();
+  });
 })();
 </script>
 </body>
