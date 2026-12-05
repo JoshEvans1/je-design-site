@@ -97,6 +97,12 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 .pair{display:flex;gap:26px;justify-content:center;align-items:flex-start}.pair .phn{max-width:240px}.pair .phn:nth-child(2){margin-top:56px}
 @media (max-width:640px){.pair{gap:14px}.pair .phn{max-width:170px;border-width:6px;border-radius:26px}.pair .phn img{border-radius:20px}.pair .phn:nth-child(2){margin-top:40px}}
 /* demos light up on hover/tap too */
+.dplan{display:flex;gap:6px;width:max-content;max-width:100%;margin:26px auto 0;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(15,23,42,.25)}
+.dplan button{display:grid;gap:1px;min-width:150px;padding:10px 22px;border:0;border-radius:999px;background:none;font:inherit;color:inherit;cursor:pointer;text-align:center;transition:background .2s,color .2s}
+.dplan button b{font-size:16px}.dplan button span{font-size:13px;color:var(--mute)}
+.dplan button[aria-checked=true]{background:var(--ink,#0f172a);color:#fff}.dplan button[aria-checked=true] span{color:rgba(255,255,255,.72)}
+.dplan button span{white-space:nowrap}
+@media (max-width:420px){.dplan{width:100%;max-width:340px}.dplan button{min-width:0;flex:1;padding:9px 10px}.dplan button span{font-size:12.5px}}
 .demo{transition:transform .25s,box-shadow .25s,border-color .25s}
 .demo:focus-visible,.demo:active{border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.14),0 24px 60px rgba(13,148,136,.28)}
 @media (hover:hover){.demo:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 0 0 4px rgba(13,148,136,.14),0 24px 60px rgba(13,148,136,.28)}.demo:hover .meta .dim{color:var(--c2);font-weight:700}}
@@ -172,11 +178,12 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <div class="fan" aria-hidden="true"><div class="phn p2 cyc"><img src="img/barber-home.webp?v=20261205b" alt="A barbershop booking site with its own name and photos" width="585" height="1266" class="on"><img src="img/barber-book-dark.webp?v=20261205b" alt="Booking a skin fade in dark mode" width="585" height="1266"></div><div class="phn p3 cyc"><img src="img/nails-home.webp?v=20261205b" alt="A nail studio home page showing the next free time" width="585" height="1266" class="on"><img src="img/nails-services.webp?v=20261205b" alt="Treatments with photos and prices" width="585" height="1266"></div><div class="phn p1 cyc"><img src="img/salon-home.webp?v=20261205b" alt="A salon home page" width="585" height="1266" class="on"><img src="img/salon-reviews.webp?v=20261205b" alt="Star reviews from real bookings" width="585" height="1266"><img src="img/salon-book-services.webp?v=20261205b" alt="Choosing a treatment" width="585" height="1266"><img src="img/salon-diary-phone.webp?v=20261205b" alt="The owner's diary on a phone" width="585" height="1266"></div></div>
 </div></section>
 
-<section class="sec" id="demos" style="padding-top:60px"><div class="wrap"><h2 style="text-align:center">Click around a live demo</h2><p class="sub" style="margin:12px auto 0;text-align:center">Pick the style closest to yours, then switch between Solo (just you) and Team at any time. Book an appointment, then open the owner's side. No login.</p>
+<section class="sec" id="demos" style="padding-top:60px"><div class="wrap"><h2 style="text-align:center">Click around a live demo</h2><p class="sub" style="margin:12px auto 0;text-align:center">Pick Solo or Team, then the style closest to yours. Book an appointment, then open the owner's side. No login, and you can switch any time.</p>
+<div class="dplan" role="radiogroup" aria-label="Which plan to try"><button type="button" role="radio" aria-checked="false" data-dp="solo"><b>Solo</b><span data-pp="starter">Just you · £29</span></button><button type="button" role="radio" aria-checked="true" data-dp="team"><b>Team</b><span data-pp="plus">Up to 4 · £45</span></button></div>
 <div class="demos">
-<a href="https://demo-nails.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#f3dde4,#c98aa0)"><span class="tg">Nails &amp; lashes</span><span class="nm">Studio Nine</span></span><span class="meta"><b>Solo or Team</b><span class="dim">Open →</span></span></a>
-<a href="https://demo-barber.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#2d3640,#12171c)"><span class="tg">Barbers</span><span class="nm">Northgate Barbers</span></span><span class="meta"><b>Solo or Team</b><span class="dim">Open →</span></span></a>
-<a href="https://demo-salon.je-design.co.uk" class="demo"><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#e9d8cf,#b88f7c)"><span class="tg">Hair &amp; beauty salon</span><span class="nm">Willow &amp; Ash</span></span><span class="meta"><b>Solo or Team</b><span class="dim">Open →</span></span></a>
+<a href="https://demo-nails.je-design.co.uk" class="demo" data-dlink><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#f3dde4,#c98aa0)"><span class="tg">Nails &amp; lashes</span><span class="nm">Studio Nine</span></span><span class="meta"><b class="dwho" data-team="Mia, Chloe &amp; Amy">Team</b><span class="dim">Open →</span></span></a>
+<a href="https://demo-barber.je-design.co.uk" class="demo" data-dlink><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#2d3640,#12171c)"><span class="tg">Barbers</span><span class="nm">Northgate Barbers</span></span><span class="meta"><b class="dwho" data-team="3 barbers">Team</b><span class="dim">Open →</span></span></a>
+<a href="https://demo-salon.je-design.co.uk" class="demo" data-dlink><span class="shot" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=70&auto=format&fit=crop') center/cover,linear-gradient(150deg,#e9d8cf,#b88f7c)"><span class="tg">Hair &amp; beauty salon</span><span class="nm">Willow &amp; Ash</span></span><span class="meta"><b class="dwho" data-team="4 people">Team</b><span class="dim">Open →</span></span></a>
 </div></div></section>
 
 <section class="sec band dk" id="how"><div class="wrap" style="text-align:center"><h2>Clients book in 3 taps</h2>
@@ -185,13 +192,13 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <div><span class="n">2</span><b>Choose who with</b><span class="cap">Ratings and what they’re best at.</span><div class="phn"><img src="img/salon-book-who.webp?v=20261205b" alt="Choosing who with" width="585" height="1266"></div></div>
 <div><span class="n">3</span><b>Pick a day &amp; time</b><span class="cap">Only real free times. Full days say so.</span><div class="phn"><img src="img/salon-book-time.webp?v=20261205b" alt="Picking a day and time" width="585" height="1266"></div></div>
 </div>
-<div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
+<div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" data-dlink href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
 
 <section class="sec alt"><div class="wrap day">
 <h2>Your whole day, on one screen</h2><p class="sub" style="margin:12px auto 0">The whole team side by side. Tap a gap to book it, tap a booking to take payment.</p>
 <ul class="ticks inl"><li>Reminders go out for you</li><li>Deposits stop no-shows</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
 <div class="lap"><div class="bar"><b></b><b></b><b></b></div><img src="img/barber-diary-wide.webp?v=20261205b" alt="The diary for a whole team, side by side" width="1600" height="1000" loading="lazy"></div>
-<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary →</a></div>
+<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html?plan=team">Open the demo diary →</a></div>
 </div></section>
 
 
@@ -210,7 +217,7 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <img src="img/insights-wide.webp?v=20261205b" alt="Insights: takings by week and busiest times" width="1600" height="1000" loading="lazy">
 <img src="img/services-wide.webp?v=20261205b" alt="Services grouped into sections with prices and times" width="1600" height="1000" loading="lazy">
 </div></div>
-<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-salon.je-design.co.uk/admin.html">Try it yourself →</a></div>
+<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" data-dlink href="https://demo-salon.je-design.co.uk/admin.html">Try it yourself →</a></div>
 </div></section>
 <style>
 .tour{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;margin-top:34px}
@@ -293,6 +300,18 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   }
   setTimeout(function () { next(); setInterval(next, 4000); }, 3000);
 })();
+// Solo / Team picker: every demo link carries the plan
+(function () {
+  var cur = "team"; try { cur = sessionStorage.getItem("bk-dplan") || cur; } catch (e) {}
+  function set(m) {
+    cur = m; try { sessionStorage.setItem("bk-dplan", m); } catch (e) {}
+    document.querySelectorAll(".dplan [data-dp]").forEach(function (b) { b.setAttribute("aria-checked", b.dataset.dp === m ? "true" : "false"); });
+    document.querySelectorAll("[data-dlink]").forEach(function (a) { var u = a.getAttribute("href").split("?")[0]; a.setAttribute("href", u + (u.indexOf(".html") < 0 && u.slice(-1) !== "/" ? "/" : "") + "?plan=" + m); });
+    document.querySelectorAll(".dwho").forEach(function (b) { b.textContent = m === "solo" ? "Solo · just you" : "Team · " + b.dataset.team.replace(/&amp;/g, "&"); });
+  }
+  document.querySelectorAll(".dplan [data-dp]").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.dp); }); });
+  set(cur);
+})();
 // Live prices from JE Design HQ (falls back to the prices written above)
 (function () {
   var HQ = "https://pjpfmxjvovqgmpokawwr.supabase.co", KEY = "sb_publishable_cDD6ESouqEAbBThUDiGaBg_XgkVadE9";
@@ -301,7 +320,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   fetch(HQ + "/rest/v1/hq_plans?select=id,name,monthly_pence,blurb&is_public=eq.true&order=sort", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (plans) {
     if (!plans || !plans.length) return;
     plans.forEach(function (p) { var c = document.querySelector("#prices .pl-" + p.id); if (!c) return; c.querySelector("h3").innerHTML = esc(p.name).replace(/\+$/, '<em style="color:var(--c);font-style:normal">+</em>'); if (p.id !== "pro") c.querySelector(".amt").innerHTML = money(p.monthly_pence) + "<small>/month</small>"; });
-    plans.forEach(function (p) { if (p.id === "pro") return; document.querySelectorAll('#demos [data-plan="' + p.id + '"]').forEach(function (b) { b.textContent = p.name + " · " + money(p.monthly_pence); }); });
+    plans.forEach(function (p) { if (p.id === "pro") return; document.querySelectorAll('#demos [data-pp="' + p.id + '"]').forEach(function (b) { b.textContent = b.textContent.split(" · ")[0] + " · " + money(p.monthly_pence); }); });
   }).catch(function () {});
 })();
 </script>
