@@ -289,5 +289,6 @@ function draw(){cards.forEach(function(c){var el=document.querySelector(c[0]);if
  document.getElementById("tNote").textContent=term==="contract12"?"12-month contract, paid monthly: "+D+"% off every month.":term==="prepaid"?"Pay for "+(12-F)+" months, get 12. Paid once a year, up front.":"Pay month by month and cancel any time."}
 document.getElementById("termToggle").addEventListener("click",function(e){var b=e.target.closest("[data-term]");if(!b)return;term=b.dataset.term;[].forEach.call(this.querySelectorAll("[data-term]"),function(x){x.setAttribute("aria-pressed",String(x===b))});draw()});draw()})();
 </script>
+<script src="nav.js?v=20261205a" defer></script>
 </body>
 </html>

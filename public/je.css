@@ -884,3 +884,4 @@ html{overflow-x:clip}
 .glow{animation:none!important;opacity:.75}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 html body{overflow-x:clip}
+.mdd.open .mdd-m{opacity:1;visibility:visible;transform:translate(-50%,0)}.mdd.open>a svg{transform:rotate(180deg)}

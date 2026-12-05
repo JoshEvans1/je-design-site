@@ -184,6 +184,15 @@ window.JE = (function () {
     if (it) { try { localStorage.setItem("je-cur", it.dataset.fx); } catch (x) {} var fb = $(".fx-b"); if (fb) fb.innerHTML = fxLbl(it.dataset.fx); if (m) m.hidden = true; fxSync(); fxRates().then(fx); return; }
     if (m && !m.hidden && !e.target.closest(".fx")) m.hidden = true;
   });
+  // Tablets and touch screens have no hover: the first tap opens a dropdown, the second follows the link
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".nav .mdd>a"); var open = document.querySelectorAll(".nav .mdd.open");
+    if (!a) { if (!(e.target.closest && e.target.closest(".mdd-m"))) Array.prototype.forEach.call(open, function (d) { d.classList.remove("open"); }); return; }
+    var menu = document.getElementById("menu"); if (menu && menu.classList.contains("open")) return; // phone menu: links show in full already
+    if (!window.matchMedia || !matchMedia("(hover: none)").matches) return;
+    var d = a.parentNode; if (d.classList.contains("open")) return;
+    e.preventDefault(); Array.prototype.forEach.call(open, function (x) { x.classList.remove("open"); }); d.classList.add("open");
+  });
   function header() {
     var h = $("header[data-je]"); if (!h) return;
     var cur = here();
