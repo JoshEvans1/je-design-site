@@ -301,7 +301,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   fetch(HQ + "/rest/v1/hq_plans?select=id,name,monthly_pence,blurb&is_public=eq.true&order=sort", { headers: { apikey: KEY, Authorization: "Bearer " + KEY } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (plans) {
     if (!plans || !plans.length) return;
     plans.forEach(function (p) { var c = document.querySelector("#prices .pl-" + p.id); if (!c) return; c.querySelector("h3").innerHTML = esc(p.name).replace(/\+$/, '<em style="color:var(--c);font-style:normal">+</em>'); if (p.id !== "pro") c.querySelector(".amt").innerHTML = money(p.monthly_pence) + "<small>/month</small>"; });
-    plans.forEach(function (p) { var b = document.querySelector('[data-plan="' + p.id + '"]'); if (b) b.textContent = p.name + " plan · " + (p.id === "pro" ? "£9/mo per extra person" : money(p.monthly_pence) + "/mo"); });
+    plans.forEach(function (p) { if (p.id === "pro") return; document.querySelectorAll('#demos [data-plan="' + p.id + '"]').forEach(function (b) { b.textContent = p.name + " · " + money(p.monthly_pence); }); });
   }).catch(function () {});
 })();
 </script>
