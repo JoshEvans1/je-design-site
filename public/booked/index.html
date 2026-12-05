@@ -187,12 +187,47 @@ html{overflow-x:clip}.btn{white-space:normal;text-align:center;max-width:100%}
 <div class="row" style="justify-content:center;margin-top:34px"><a class="btn pri big" href="https://demo-salon.je-design.co.uk/book.html">Try booking yourself →</a></div></div></section>
 
 <section class="sec alt"><div class="wrap day">
-<h2>Your whole day, on one screen</h2>
+<h2>Your whole day, on one screen</h2><p class="sub" style="margin:12px auto 0">The whole team side by side. Tap a gap to book it, tap a booking to take payment.</p>
 <ul class="ticks inl"><li>Reminders go out for you</li><li>Deposits stop no-shows</li><li>Takings at a glance</li><li>Works on phone, tablet and laptop</li></ul>
 <div class="lap"><div class="bar"><b></b><b></b><b></b></div><img src="img/barber-diary-wide.webp" alt="The diary for a whole team, side by side" width="1600" height="1000" loading="lazy"></div>
 <div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-barber.je-design.co.uk/admin.html">Open the demo diary →</a></div>
 </div></section>
 
+
+<section class="sec" id="tour"><div class="wrap"><h2 style="text-align:center">Built for the busy bits of your day</h2><p class="sub" style="margin:12px auto 0;text-align:center">Tap through the owner's side. Every screen fits an iPad without scrolling.</p>
+<div class="tour"><div class="tour-tabs" role="tablist" aria-label="Tour">
+<button type="button" role="tab" aria-selected="true" data-t="0"><b>Add a booking</b><span>Tap a time, pick the client. No typing.</span></button>
+<button type="button" role="tab" aria-selected="false" data-t="1"><b>Every client, one place</b><span>Visits, spend, notes, allergies and no-shows.</span></button>
+<button type="button" role="tab" aria-selected="false" data-t="2"><b>Gift vouchers</b><span>Sell in the salon or online. Balances tracked for you.</span></button>
+<button type="button" role="tab" aria-selected="false" data-t="3"><b>Know your numbers</b><span>Takings, busiest times and ideas to fill quiet days.</span></button>
+<button type="button" role="tab" aria-selected="false" data-t="4"><b>Your price list</b><span>Start from a ready-made list, change any price in seconds.</span></button>
+</div>
+<div class="lap tour-shot"><div class="bar"><b></b><b></b><b></b></div>
+<img src="img/add-booking-wide.webp" alt="Adding a booking: tap a free time and pick the client" width="1600" height="1000" loading="lazy" class="on">
+<img src="img/clients-wide.webp" alt="A client's record with visits, spend and upcoming bookings" width="1600" height="1000" loading="lazy">
+<img src="img/vouchers-wide.webp" alt="Gift vouchers with balances left to spend" width="1600" height="1000" loading="lazy">
+<img src="img/insights-wide.webp" alt="Insights: takings by week and busiest times" width="1600" height="1000" loading="lazy">
+<img src="img/services-wide.webp" alt="Services grouped into sections with prices and times" width="1600" height="1000" loading="lazy">
+</div></div>
+<div class="row" style="justify-content:center;margin-top:30px"><a class="btn pri" href="https://demo-salon.je-design.co.uk/admin.html">Try it yourself →</a></div>
+</div></section>
+<style>
+.tour{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;margin-top:34px}
+.tour-tabs{display:grid;gap:8px}
+.tour-tabs button{display:grid;gap:3px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.tour-tabs button b{font-size:16px}.tour-tabs button span{font-size:14px;color:var(--mute)}
+.tour-tabs button[aria-selected=true]{border-color:var(--teal,#0d9488);box-shadow:0 12px 30px -16px rgba(13,148,136,.55);transform:translateX(4px)}
+.tour-shot{position:relative;aspect-ratio:auto}
+.tour-shot img{display:none;width:100%;height:auto;aspect-ratio:1600/1000;object-fit:cover}.tour-shot img.on{display:block;animation:tIn .35s ease}
+@keyframes tIn{from{opacity:.2}to{opacity:1}}
+@media (max-width:980px){.tour{grid-template-columns:1fr}.tour-tabs{grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.tour-tabs::-webkit-scrollbar{display:none}.tour-tabs button[aria-selected=true]{transform:none}}
+</style>
+<script>
+(function(){var t=document.querySelector('.tour');if(!t)return;var bs=t.querySelectorAll('[data-t]'),im=t.querySelectorAll('.tour-shot img'),i=0,auto=null;
+function show(n){i=n;bs.forEach(function(b,k){b.setAttribute('aria-selected',String(k===n))});im.forEach(function(x,k){x.classList.toggle('on',k===n)})}
+bs.forEach(function(b){b.addEventListener('click',function(){clearInterval(auto);auto=null;show(+b.dataset.t)})});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(function(e){if(e[0].isIntersecting&&auto===null)auto=setInterval(function(){show((i+1)%bs.length)},4500);else if(!e[0].isIntersecting&&auto){clearInterval(auto);auto=null}},{threshold:.4}).observe(t)}})();
+</script>
 <section class="sec" id="features"><div class="wrap"><h2 style="text-align:center">Everything's included</h2>
 <div class="feats t">
 <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Online booking 24/7</h3></div>
