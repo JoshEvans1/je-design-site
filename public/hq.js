@@ -15,7 +15,7 @@
     ["Getting paid", [["take_payments", "QR code and text link payments", "Clients pay on their phone, with tips"], ["payments", "Card machine and deposits", "Stripe card reader, deposits and payment requests"], ["noshow", "No-show protection", "Saved card, with a fee if they don't turn up"], ["vouchers", "Gift vouchers", "Sell and use gift vouchers"], ["packages", "Packages", "Courses of treatments"], ["shop", "Shop", "Sell products, collected in the salon"]]],
     ["Bringing clients back", [["texts", "Text messages", "Confirmations and reminders by text"], ["rebooking", "Rebook reminders", "A nudge when they're due back"], ["waitlist", "Waiting list", "Clients join a list when a day is full"], ["offers", "Offers", "Gap offers and offers to clients"], ["loyalty", "Stamp card", "Money off every few visits"], ["refer", "Refer a friend", "Both get money off"]]],
     ["Clients", [["forms", "Consultation forms", "Forms and patch tests before their visit"], ["photos", "Photos when booking", "Clients add a photo when they book"]]],
-    ["Add-ons", [["reports", "Accountant reports", "Paid add-on", 1], ["no_badge", "Hide the footer credit", "Free", 1]]]
+    ["Add-ons", [["reports", "Accountant reports", "Included in every plan"], ["no_badge", "Hide the footer credit", "Free", 1]]]
   ];
   var FEATS = []; FGROUPS.forEach(function (g) { g[1].forEach(function (x) { FEATS.push(x); }); });
   function featOn(fe, x) { return x[3] ? fe[x[0]] === true : fe[x[0]] !== false; }
@@ -101,6 +101,7 @@
     D.ov = rs[0].data || {}; D.cust = rs[1].data || []; D.plans = rs[2].data || []; D.calls = rs[3].data || []; D.briefs = rs[4].data || []; D.quotes = rs[5].data || []; D.msgs = rs[6].data || []; D.hosts = rs[7].data || []; D.creq = rs[8].error ? null : (rs[8].data || []);
     if (seller()) { var iv = await sb.from("hq_invoices").select("*").order("created_at.desc"); D.inv = iv.data || []; }
     var st = await Promise.all([sb.from("hq_staff").select("*").order("created_at"), admin() ? sb.from("hq_settings").select("*").eq("id", 1).single() : Promise.resolve({ data: null }), sb.from("hq_hours").select("*").order("weekday"), sb.from("hq_blocks").select("*").order("starts_at")]);
+    try { var tp = await sb.from("hq_text_packs").select("*").order("created_at.desc").limit(300); D.packs = tp.error ? [] : (tp.data || []); } catch (e) { D.packs = []; }
     D.staff = st[0].data || []; D.set = st[1].data || D.set || null; D.hours = st[2].data || []; D.blocks = st[3].data || [];
     var nb = D.briefs.filter(function (b) { return b.status === "new"; }).length, nc = D.calls.filter(function (c) { return c.status === "booked" && new Date(c.starts_at) > new Date(); }).length, nm = D.msgs.filter(function (m) { return m.from_customer && !m.read_at; }).length;
     [["#nBriefs", nb], ["#nCalls", nc], ["#nMsgs", nm]].forEach(function (x) { var el = $(x[0]); el.hidden = !x[1]; el.textContent = x[1]; });
@@ -139,14 +140,15 @@
     // Upsell: customers using everything their plan gives them
     D.cust.forEach(function (c) { var s = c.stats || {}; if (c.category !== "paying") return;
       if (s.max_staff && s.staff >= s.max_staff) add("ok", esc(c.business_name) + " is using all " + s.max_staff + " staff", "A good time to offer the next plan up", "#customers/" + c.id);
-      if (s.sms_cap && s.texts_month >= s.sms_cap * 0.9) add("ok", esc(c.business_name) + " has used " + s.texts_month + " of " + s.sms_cap + " texts", "Offer them more texts", "#customers/" + c.id); });
+      if (s.sms_cap && s.texts_month >= s.sms_cap * 0.9) add("ok", esc(c.business_name) + " has used " + s.texts_month + " of " + s.sms_cap + " texts", "They can top up themselves in Settings → Buy texts. Worth a heads-up.", "#customers/" + c.id); });
     var nextCalls = D.calls.filter(function (c) { return c.status === "booked" && new Date(c.starts_at) >= t2; }).slice(0, 4);
     return '<div class="ovgrid"><section class="panel stack"><div class="row between"><h2 class="h3">To do</h2><span class="dim small">' + (T.length ? T.length + " thing" + (T.length > 1 ? "s" : "") : "") + "</span></div>" +
       (T.length ? '<div class="todos">' + T.join("") + "</div>" : '<div class="empty" style="margin:0">All clear. Nothing needs you right now.</div>') + "</section>" +
       '<aside class="stack"><div class="stats one">' +
       '<div class="stat"><span>Monthly income</span><b>' + money(o.mrr_pence) + "</b></div>" +
       '<div class="stat"><span>Customers</span><b>' + (o.paying || 0) + ' <small class="dim" style="font-size:14px">paying · ' + (o.free || 0) + " free</small></b></div>" +
-      '<div class="stat' + (o.unpaid ? " bad" : "") + '"><span>Owed to you</span><b>' + money(o.owed_pence || 0, true) + "</b></div></div>" +
+      '<div class="stat' + (o.unpaid ? " bad" : "") + '"><span>Owed to you</span><b>' + money(o.owed_pence || 0, true) + "</b></div>" +
+      (function () { var m0 = new Date(now.getFullYear(), now.getMonth(), 1), L = (D.packs || []).filter(function (x) { return new Date(x.created_at) >= m0; }); return '<div class="stat"><span>Text packs this month</span><b>' + money(L.reduce(function (t, x) { return t + (+x.pence || 0); }, 0)) + ' <small class="dim" style="font-size:14px">' + L.length + " sold · " + L.reduce(function (t, x) { return t + (+x.texts || 0); }, 0) + " texts</small></b></div>"; })() + "</div>" +
       '<div class="panel stack" style="padding:22px"><h2 class="h3" style="font-size:18px">Later calls</h2>' + (nextCalls.length ? nextCalls.map(function (c) { return '<a class="row between small" href="#calls" style="padding:8px 0;border-top:1px solid var(--line)"><span>' + esc(c.name) + '</span><span class="dim">' + when(c.starts_at) + "</span></a>"; }).join("") : '<p class="dim small" style="margin:0">None booked after tomorrow.</p>') + "</div></aside></div>";
   };
   var ovBase = V.overview; V.overview = function () { return ovBase() + ovCharts(); };
@@ -234,7 +236,7 @@
         '<label class="field"><span>Contract end</span><input class="inp" type="date" name="contract_end" value="' + (c.contract_end || "") + '"></label>' +
         '<label class="field"><span>Next payment date</span><input class="inp" type="date" name="next_payment_date" value="' + (c.next_payment_date || "") + '"></label>' +
         '<label class="field"><span>Balance due £</span><input class="inp" name="balance" inputmode="decimal" value="' + pounds(c.balance_due_pence) + '"></label>' +
-        '<label class="field"><span>People (extra people £8/month each on Team and Max; blank = plan\'s ' + ((plan(c.plan_id) || {}).max_staff || "–") + ')</span><input class="inp" name="max_staff" type="number" min="1" max="500" value="' + (c.max_staff || "") + '"></label>' +
+        '<label class="field"><span>People (Team+: £9/month for each person over 4; blank = plan\'s ' + ((plan(c.plan_id) || {}).max_staff || "–") + ')</span><input class="inp" name="max_staff" type="number" min="1" max="500" value="' + (c.max_staff || "") + '"></label>' +
         '<label class="field"><span>Payment status</span><select class="inp" name="payment_status">' + opts({ none: "No billing", paid: "Paid", due: "Due", overdue: "Overdue", failed: "Failed" }, c.payment_status) + "</select></label></div>" +
         '<p class="dim small">Once they\'re signed up through Stripe, payments, dates and balances update by themselves. You can still change them by hand here.</p>' +
         '<div class="row"><button class="btn pri">Save</button>' + (c.category === "paying" ? '<button type="button" class="btn" data-a="signup">' + (c.stripe_subscription_id ? "Subscription is set up" : "Get their sign-up link") + "</button>" : "") + '<button type="button" class="btn" data-a="pushplan">Apply plan to their site</button><span class="msg" data-m></span></div></form>';
@@ -328,7 +330,7 @@
       ((st.files || []).length ? '<div class="row" style="flex-wrap:wrap;gap:10px">' + st.files.map(function (f, i) { return urls[i] ? '<a href="' + esc(urls[i]) + '" target="_blank" rel="noopener" class="setupfile" title="' + esc(f.name) + '">' + (/\.pdf$/i.test(f.path) ? '<span>PDF</span>' : '<img src="' + esc(urls[i]) + '" alt="' + esc(f.name) + '">') + "<small>" + esc(f.kind === "logo" ? "Logo" : f.kind === "prices" ? "Price list" : "Photo") + "</small></a>" : ""; }).join("") + "</div>" : "");
   }
   // What a plan (plus their paid add-ons) gives a customer
-  // Texts included: Solo 30, Team 100, Max 250 a month. The £10 add-on adds 150 more.
+  // Texts included per month (older plans). Extra texts now come in packs the owner buys from their own diary.
   function smsCap(id, addon) { return (id === "pro" ? 250 : id === "plus" ? 100 : 30) + (addon ? 150 : 0); }
   function planFeats(c, p) { if (!p) return null; return Object.assign({}, p.features || {}, { texts: !!c.texts_addon || (p.features || {}).texts === true, reports: !!c.reports_addon || (p.features || {}).reports === true, no_badge: !!c.nobadge_addon }); }
   // Live-on-Google dot: green and pulsing when showing on Google, red when hidden
@@ -353,6 +355,7 @@
       '<div class="swgrid">' + cards +
       '<section class="swg"><h3>Site settings</h3>' +
         '<label class="swr"><span class="swt"><b>Monthly text limit</b><small>0 means no limit</small></span><input class="inp swn" name="sms_cap" type="number" min="0" step="10" value="' + (+cfg.sms_cap || 0) + '"></label>' +
+        '<div class="swr"><span class="swt"><b>Extra texts left</b><small>From packs they bought in their diary (Settings → Buy texts). Never expire.' + (function () { var L = (D.packs || []).filter(function (x) { return x.customer_id === c.id; }); return L.length ? " Bought " + L.length + " pack" + (L.length > 1 ? "s" : "") + " so far, " + money(L.reduce(function (t, x) { return t + (+x.pence || 0); }, 0)) + ", last on " + day(L[0].created_at) + "." : ""; })() + '</small></span><b class="swn" style="text-align:right">' + (+cfg.sms_bonus || 0) + '</b></div>' +
         swRow(["lock_name", "Lock their business name", "They can't change it in Settings"], !!cfg.lock_name, null) +
         ("search_visible" in cfg ? swRow(["search_visible", "Show their site on Google", admin() ? "Turn on once the site is finished" : "Only an owner or admin can change this"], !!cfg.search_visible, null, admin() ? "" : " disabled").replace("</b>", "</b>" + gdot(!!cfg.search_visible)) : "") +
       "</section></div>" +
@@ -604,7 +607,7 @@
       D.plans.map(function (p) { return '<div class="form2 planrow" data-plan="' + p.id + '"><label class="field"><span>Name</span><input class="inp" data-k="name" value="' + esc(p.name) + '"></label><label class="field"><span>£ per month</span><input class="inp" data-k="price" value="' + pounds(p.monthly_pence) + '"></label><label class="field"><span>Website changes a month</span><input class="inp" data-k="edits_per_month" type="number" min="0" max="50" value="' + (p.edits_per_month == null ? "" : p.edits_per_month) + '"></label><label class="field"><span>Staff included</span><input class="inp" data-k="max_staff" type="number" min="1" max="500" value="' + (p.max_staff || "") + '" placeholder="No limit"></label><label class="row small" style="align-self:end;min-height:50px"><input type="checkbox" data-k="is_public"' + (p.is_public ? " checked" : "") + "> Show on website</label><label class=\"field full\"><span>Description</span><input class=\"inp\" data-k=\"blurb\" value=\"" + esc(p.blurb) + '"></label></div>'; }).join("") +
         '<div class="row"><button class="btn pri">Save plans</button></div>') + "</form>" +
       // What's in each plan: one switch per feature per plan
-      '<form id="featF">' + sec("feats", "What's in each plan", "Switch features on or off for Solo, Team and Max",
+      '<form id="featF">' + sec("feats", "What's in each plan", "Switch features on or off for Solo, Team and Team+",
         '<p class="dim small" style="margin:0">This is what a customer gets when you put them on a plan. Paid add-ons (texts, accountant reports, hiding the badge) are set on each customer.</p>' +
         '<div class="scroll"><table class="pm"><thead><tr><th></th>' + D.plans.map(function (p) { return "<th>" + esc(p.name) + "</th>"; }).join("") + "</tr></thead><tbody>" +
         FGROUPS.filter(function (g) { return g[0] !== "Add-ons"; }).map(function (g) {
