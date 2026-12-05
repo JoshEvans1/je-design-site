@@ -199,6 +199,7 @@
   // One quiet mention of the next plan, only once they've run out, and hidden for the month if they say "Not now"
   function nudge(e) {
     var n = e.next, k = "je-nudge-" + new Date().toISOString().slice(0, 7);
+    return ""; // no change allowances on booking plans any more
     if (!n || !A.has_card || A.custom_plan) return "";
     try { if (localStorage.getItem(k)) return ""; } catch (x) {}
     return '<div class="row between small" id="edNudge" style="gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px"><span>Need changes often? ' + J.esc(n.name) + " includes " + n.edits + " a month" + (n.extra_pence > 0 ? ", for " + J.money(n.extra_pence) + " more a month" : "") + '.</span><span class="row" style="gap:8px"><a class="btn" href="#plan">See plans</a><button type="button" class="btn ghost" id="edNo">Not now</button></span></div>';
@@ -206,6 +207,7 @@
   // Website changes included in their plan each month
   async function edits() {
     var box = J.$("#edBox"); if (!box) return;
+    if (!A.custom_plan) { box.remove(); return; } // booking plans: no monthly change allowance, updates are rolled out to everyone
     var r = await J.sb.rpc("my_edits"), e = r.data;
     if (r.error || !e) { box.remove(); return; }
     var left = Math.max(0, e.allowed - e.used), unl = e.allowed >= 99;
