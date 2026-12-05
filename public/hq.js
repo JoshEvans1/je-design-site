@@ -355,12 +355,17 @@
       '<div class="swgrid">' + cards +
       '<section class="swg"><h3>Site settings</h3>' +
         '<label class="swr"><span class="swt"><b>Monthly text limit</b><small>0 means no limit</small></span><input class="inp swn" name="sms_cap" type="number" min="0" step="10" value="' + (+cfg.sms_cap || 0) + '"></label>' +
-        '<div class="swr"><span class="swt"><b>Extra texts left</b><small>From packs they bought in their diary (Settings → Buy texts). Never expire.' + (function () { var L = (D.packs || []).filter(function (x) { return x.customer_id === c.id; }); return L.length ? " Bought " + L.length + " pack" + (L.length > 1 ? "s" : "") + " so far, " + money(L.reduce(function (t, x) { return t + (+x.pence || 0); }, 0)) + ", last on " + day(L[0].created_at) + "." : ""; })() + '</small></span><b class="swn" style="text-align:right">' + (+cfg.sms_bonus || 0) + '</b></div>' +
+        '<div class="swr"><span class="swt"><b>Extra texts left</b><small>From packs they bought in their diary (Settings → Buy texts). Never expire.' + (function () { var L = (D.packs || []).filter(function (x) { return x.customer_id === c.id; }); return L.length ? " Bought " + L.length + " pack" + (L.length > 1 ? "s" : "") + " so far, " + money(L.reduce(function (t, x) { return t + (+x.pence || 0); }, 0)) + ", last on " + day(L[0].created_at) + "." : ""; })() + '</small></span><span class="row" style="gap:8px;justify-content:flex-end"><b data-bonus>' + (+cfg.sms_bonus || 0) + '</b>' + (admin() ? '<button type="button" class="btn sm" data-gift>Add texts</button>' : '') + '</span></div>' +
         swRow(["lock_name", "Lock their business name", "They can't change it in Settings"], !!cfg.lock_name, null) +
         ("search_visible" in cfg ? swRow(["search_visible", "Show their site on Google", admin() ? "Turn on once the site is finished" : "Only an owner or admin can change this"], !!cfg.search_visible, null, admin() ? "" : " disabled").replace("</b>", "</b>" + gdot(!!cfg.search_visible)) : "") +
       "</section></div>" +
       '<div class="swbar"><span class="msg" data-m>No changes yet</span><button class="btn pri" disabled>Save to their site</button></div></form>';
     var f = $("form", pane), btn = $(".swbar button", f), m = $("[data-m]", f);
+    var gb = $("[data-gift]", f); if (gb) gb.onclick = async function () {
+      var n = Math.floor(+prompt("How many texts to add for free? (they never expire)", "50") || 0); if (!n || n < 1) return;
+      gb.disabled = true; var r = await J.call("hq-control", { customer_id: c.id, action: "gift_texts", texts: Math.min(5000, n) }); gb.disabled = false;
+      if (r.error) return J.toast(r.error); var bb = $("[data-bonus]", f); if (bb) bb.textContent = (+bb.textContent || 0) + Math.min(5000, n); J.toast(n + " texts added to " + c.business_name);
+    };
     if (f.search_visible) f.search_visible.addEventListener("change", function () { var d = $(".gdot", f); if (d) d.outerHTML = gdot(f.search_visible.checked); });
     var snap = function () { return JSON.stringify(Array.prototype.map.call(f.querySelectorAll("input"), function (i) { return i.type === "checkbox" ? i.checked : i.value; })); }, base = snap();
     var mark = function () { // refresh the "different from plan" notes and the save bar
